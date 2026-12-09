@@ -167,6 +167,40 @@ export class XPManager {
   }
 
   /**
+   * Applies a transaction that was already saved elsewhere (the database
+   * records quest, habit, focus and journal XP itself). Emits the same
+   * change and level-up events as awardXP, but never re-applies multipliers.
+   */
+  ingest(transaction: XPTransaction): XPResult {
+    if (this.transactions.some((t) => t.id === transaction.id)) {
+      return { transaction, awardedXP: 0, totalXP: this.totalXP }
+    }
+    const previousTotal = this.totalXP
+    this.totalXP = Math.max(0, this.totalXP + transaction.amount)
+    this.transactions.push(transaction)
+    this.trimTransactions()
+
+    const previousLevel = calculateLevelFromXP(previousTotal)
+    const newLevel = calculateLevelFromXP(this.totalXP)
+    const result: XPResult = { transaction, awardedXP: transaction.amount, totalXP: this.totalXP }
+
+    this.emitXPChange(previousTotal, result, previousLevel, newLevel)
+    this.runEventHooks(transaction, result)
+    if (newLevel > previousLevel) {
+      this.emitLevelUp({
+        previousLevel,
+        newLevel,
+        levelsGained: newLevel - previousLevel,
+        reachedMaxLevel: newLevel >= MAX_LEVEL,
+        transaction: { id: transaction.id, amount: transaction.amount, source: transaction.source },
+        at: transaction.createdAt
+      })
+      this.runEventHooks(transaction, result, 'level-up')
+    }
+    return result
+  }
+
+  /**
    * Deducts XP from the player (penalties, corrections).
    */
   deductXP(amount: number, reason = 'XP deduction'): XPResult {
@@ -252,12 +286,10 @@ export class XPManager {
   // History
   // ---------------------------------------------------------------------------
 
-  /** Get all transactions */
+  /** Get transactions, newest first */
   getHistory(limit?: number): XPTransaction[] {
-    if (limit) {
-      return this.transactions.slice(0, limit)
-    }
-    return [...this.transactions]
+    const newestFirst = [...this.transactions].reverse()
+    return limit ? newestFirst.slice(0, limit) : newestFirst
   }
 
   /** Get history entries with period context */
@@ -360,7 +392,8 @@ export class XPManager {
   exportState(): { totalXP: number; transactions: XPTransaction[] } {
     return {
       totalXP: this.totalXP,
-      transactions: this.getHistory()
+      // Oldest first, the order hydrate() expects
+      transactions: [...this.transactions]
     }
   }
 
