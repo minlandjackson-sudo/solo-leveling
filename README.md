@@ -4,6 +4,7 @@
 
 **Transform your life into an RPG game where every action earns XP, unlocks skills, and levels up the player.**
 
+[![CI](https://github.com/minlandjackson-sudo/solo-leveling/actions/workflows/ci.yml/badge.svg)](https://github.com/minlandjackson-sudo/solo-leveling/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Electron](https://img.shields.io/badge/Electron-31-47848F?logo=electron&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
@@ -52,7 +53,7 @@ A cross-platform, local-first desktop app that turns personal growth into a game
 ### Installation
 
 ```bash
-git clone https://github.com/<your-username>/solo-leveling.git
+git clone https://github.com/minlandjackson-sudo/solo-leveling.git
 cd solo-leveling
 npm install
 cp .env.example .env

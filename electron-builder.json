@@ -61,7 +61,7 @@
   },
   "publish": {
     "provider": "github",
-    "owner": "solo-leveling",
+    "owner": "minlandjackson-sudo",
     "repo": "solo-leveling",
     "releaseType": "release"
   }
