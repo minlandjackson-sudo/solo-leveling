@@ -17,8 +17,7 @@ import { join } from 'path'
 import { mkdir, readFile, writeFile, rename as fsRename, rm, stat } from 'fs/promises'
 import { existsSync } from 'fs'
 import { storageManager } from '../storage/storageManager'
-import { dbInitializer } from '../../../src/database/initializer'
-import { dbConnection } from '../../../src/database/connection'
+import { dbConnection } from '../database'
 import { createZip, extractZip, type ZipFileInput, type ZipEntry } from './zip'
 import { BackupError, BackupIntegrityError } from './errors'
 import type {
@@ -61,11 +60,10 @@ async function sha256File(filePath: string): Promise<string> {
  * so we can safely copy the file.
  */
 async function checkpointDatabase(): Promise<void> {
-  if (dbConnection.isConnected()) {
+  if (dbConnection.isOpen()) {
     try {
-      const client = dbConnection.getClient()
       // Force WAL checkpoint and truncate
-      await client.$executeRawUnsafe('PRAGMA wal_checkpoint(TRUNCATE)')
+      dbConnection.get().pragma('wal_checkpoint(TRUNCATE)')
     } catch {
       // Best-effort — proceed even if checkpoint fails
     }
@@ -97,7 +95,7 @@ export async function buildBackup(
 
     // 2. Get database path and checkpoint
     emit({ percent: 10, message: 'Checkpointing database...' })
-    const dbPath = dbInitializer.getDatabasePath()
+    const dbPath = dbConnection.getPath()
     await checkpointDatabase()
 
     // 3. Compute file sizes for progress estimation
