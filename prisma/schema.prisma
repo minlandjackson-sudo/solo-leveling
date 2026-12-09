@@ -1,0 +1,162 @@
+// =============================================================================
+// SOLO LEVELING - Prisma Schema
+// =============================================================================
+// This is the database schema for the SOLO LEVELING application.
+// It uses SQLite as the database provider (embedded, local-first).
+//
+// The schema is intentionally minimal for Phase 1 (Foundation).
+// It will be expanded in subsequent phases to include:
+// - Character, XP, Levels, Quests, Achievements
+// - Skills, Attributes, Inventory
+// - Habits, Learning, Projects, Career, Finance
+// - Health, Fitness, Relationships
+// - Calendar, Notes, Knowledge Base
+// - AI Mentor conversations, Analytics, Reports
+// ==========================================================================
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/database/generated"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// -----------------------------------------------------------------------------
+// Core Models (Phase 1 Foundation)
+// -----------------------------------------------------------------------------
+
+/// The main user profile. Single-user application, but structured for
+/// future multi-user support if cloud sync is added.
+// -----------------------------------------------------------------------------
+// XP System Models
+// -----------------------------------------------------------------------------
+
+/// Individual XP transaction (award, deduction, adjustment)
+model XpTransaction {
+  id           String   @id @default(cuid())
+  userId       String
+  amount       Int
+  sourceId     String
+  sourceName   String
+  sourceBaseXP Int      @default(0)
+  reason       String?
+  multiplier   Float    @default(1.0)
+  createdAt    DateTime @default(now())
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("xp_transactions")
+  @@index([userId, createdAt])
+}
+
+/// Precomputed XP summary for a time period
+model XpPeriodSummary {
+  id             String   @id @default(cuid())
+  userId         String
+  period         String   // day | week | month
+  periodStart    DateTime
+  periodEnd      DateTime
+  totalXP        Int      @default(0)
+  transactionCount Int    @default(0)
+  bySource       String   // JSON: { sourceId: amount }
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, period, periodStart])
+  @@map("xp_period_summaries")
+}
+
+// Update User model relations
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  displayName  String
+  email        String?
+  avatar       String?
+  level        Int      @default(1)
+  totalXP      Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  settings     UserSettings?
+  preferences  UserPreferences?
+  transactions XpTransaction[]
+  summaries    XpPeriodSummary[]
+
+  @@map("users")
+}
+
+/// User application settings (theme, language, notifications, etc.)
+model UserSettings {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  theme        String   @default("dark")
+  language     String   @default("en")
+  notifications Boolean  @default(true)
+  aiModel      String   @default("llama3.1")
+  aiHost       String   @default("http://localhost:11434")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}
+
+/// User preferences for gamification and UX customization
+model UserPreferences {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  xpMultiplier    Float    @default(1.0)
+  difficultyMode  String   @default("normal") // easy | normal | hard | extreme
+  showTutorials   Boolean  @default(true)
+  soundEnabled    Boolean  @default(true)
+  reducedMotion   Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+// -----------------------------------------------------------------------------
+// System Models
+// -----------------------------------------------------------------------------
+
+/// Application metadata and version tracking
+model AppMeta {
+  id           String   @id @default(cuid())
+  key          String   @unique
+  value        String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("app_meta")
+}
+
+// -----------------------------------------------------------------------------
+// Campaign Foundation Models
+// -----------------------------------------------------------------------------
+
+/// A campaign (narrative quest arc) the player can undertake.
+/// Supports lifecycle states: active → paused → completed → archived.
+model Campaign {
+  id           String   @id @default(cuid())
+  title        String
+  description  String?
+  status       String   @default("active") // active | paused | completed | archived
+  difficulty   String   @default("normal")  // easy | normal | hard | extreme
+  startDate    DateTime @default(now())
+  endDate      DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("campaigns")
+  @@index([status, createdAt])
+}

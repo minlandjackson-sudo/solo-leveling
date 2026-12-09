@@ -1,0 +1,199 @@
+/* =============================================================================
+   SOLO LEVELING - Global Styles
+   =============================================================================
+   This file is the entry point for all CSS in the application.
+   It includes:
+   1. Tailwind CSS directives (base, components, utilities)
+   2. CSS custom properties (design tokens) for theming
+   3. Base element styles
+   4. Custom scrollbar styles
+   5. Selection styles
+   ========================================================================== */
+
+/* -----------------------------------------------------------------------------
+   Tailwind CSS Directives
+   ----------------------------------------------------------------------------- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -----------------------------------------------------------------------------
+   Design Tokens - Dark Theme (Default)
+   -----------------------------------------------------------------------------
+   These CSS variables define the color system used by shadcn/ui and Tailwind.
+   Values are in HSL format (without the hsl() wrapper) for Tailwind compatibility.
+   The dark theme is the default; light theme overrides are below.
+   -------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+
+    /* Cards */
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+
+    /* Popovers */
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Brand Colors */
+    --primary: 265 89% 66%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 14%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 5% 14%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 265 89% 66%;
+    --accent-foreground: 0 0% 100%;
+
+    /* States */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders & Inputs */
+    --border: 240 5% 14%;
+    --input: 240 5% 18%;
+    --ring: 265 89% 66%;
+
+    /* Radius */
+    --radius: 0.5rem;
+  }
+
+  /* -----------------------------------------------------------------------------
+     Light Theme Overrides
+     -------------------------------------------------------------------------- */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 4%;
+
+    --primary: 265 89% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 4%;
+
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 5% 40%;
+
+    --accent: 265 89% 96%;
+    --accent-foreground: 265 89% 56%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 5% 90%;
+    --input: 240 5% 90%;
+    --ring: 265 89% 56%;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   Theme Transitions
+   -------------------------------------------------------------------------- */
+@layer base {
+  /* Smooth theme transitions */
+  *,
+  *::before,
+  *::after {
+    transition: background-color 0.3s ease,
+                border-color 0.3s ease,
+                color 0.3s ease,
+                fill 0.3s ease,
+                stroke 0.3s ease,
+                box-shadow 0.3s ease;
+  }
+
+  /* Disable transitions on page load */
+  .preload * {
+    transition: none !important;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Ensure the root element fills the viewport */
+  #root {
+    @apply min-h-screen;
+  }
+
+  /* Focus visible styles for keyboard navigation */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   Custom Scrollbar
+   -------------------------------------------------------------------------- */
+@layer utilities {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-muted-foreground/30;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+
+  /* Selection color */
+  ::selection {
+    @apply bg-primary/30 text-foreground;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   Rank Animations
+   -------------------------------------------------------------------------- */
+@layer utilities {
+  .rank-pulse-border {
+    animation: pulse-border 2s ease-in-out infinite;
+  }
+
+  .rank-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--rank-color) / 0.1) 0%,
+      hsl(var(--rank-color) / 0.35) 50%,
+      hsl(var(--rank-color) / 0.1) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+@keyframes pulse-border {
+  0%, 100% { border-color: hsl(var(--rank-color) / 0.4); }
+  50% { border-color: hsl(var(--rank-color)); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

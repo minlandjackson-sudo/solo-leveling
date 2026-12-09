@@ -1,0 +1,26 @@
+# Build output
+out
+dist
+build
+
+# Dependencies
+node_modules
+
+# Prisma generated client
+prisma/migrations
+
+# Lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Minified files
+*.min.js
+*.min.css
+
+# Generated files
+src/components/ui/index.ts
+
+# Logs
+*.log
+npm-debug.log*
