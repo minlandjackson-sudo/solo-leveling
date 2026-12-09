@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Categories
+ * Ascendant - Statistics Categories
  *
  * All available statistic categories.
  * Additional categories can be registered at runtime via the StatisticsManager.

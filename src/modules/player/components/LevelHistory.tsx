@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - LevelHistory Component
+ * Ascendant - LevelHistory Component
  *
  * Displays a scrollable list of level-up events with timestamps,
  * level changes, and XP gained. Animated entries with history context.

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Hooks Barrel
+ * Ascendant - Statistics Hooks Barrel
  *
  * Central export point for all statistics-domain hooks.
  */

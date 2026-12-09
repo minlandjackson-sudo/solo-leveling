@@ -24,7 +24,8 @@
     "electron/**/*.ts",
     "electron/**/*.d.ts",
     "shared/**/*.ts",
-    "src/database/**/*.ts",
-    "electron.vite.config.ts"
+    "tests/**/*.ts",
+    "electron.vite.config.ts",
+    "vitest.config.mts"
   ]
 }

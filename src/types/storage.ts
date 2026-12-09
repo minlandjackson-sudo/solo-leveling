@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - File Storage Types
+ * Ascendant - File Storage Types
  *
  * Renderer-facing type definitions for the file storage system.
  * These types describe the IPC contract between the renderer and

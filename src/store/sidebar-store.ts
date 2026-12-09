@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Sidebar Store
+ * Ascendant - Sidebar Store
  *
  * Zustand store for managing sidebar state including:
  * - Collapsed/expanded state
@@ -158,7 +158,7 @@ export const useSidebarStore = create<SidebarStore>()(
       }
     }),
     {
-      name: 'solo-leveling-sidebar',
+      name: 'ascendant-sidebar',
       partialize: (state) => ({
         collapsed: state.collapsed,
         favoriteIds: Array.from(state.favoriteIds),

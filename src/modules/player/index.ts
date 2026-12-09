@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Module Barrel
+ * Ascendant - Player Module Barrel
  *
  * Central export point for the entire Player module.
  * Consumers can import from this barrel or drill into specific

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Settings Pages
+ * Ascendant - Settings Pages
  *
  * All 10 settings category pages using reusable components.
  * Each page reads from and writes to the settings store automatically.
@@ -13,7 +13,7 @@ import {
   RotateCcw
 } from 'lucide-react'
 import { useSettingsStore } from '@/store/settings-store'
-import { useThemeStore } from '@/store/theme-store'
+import { toast } from '@/components/toast'
 import { SettingsSection } from './SettingsSection'
 import { SettingsRow } from './SettingsRow'
 import {
@@ -24,7 +24,6 @@ import {
   SettingsKeybind,
   SettingsButton
 } from './SettingsControls'
-import { THEME_DEFINITIONS } from '@/config/themes'
 import type { Settings } from '@/types/settings'
 
 // ===========================================================================
@@ -104,95 +103,6 @@ export function GeneralSettings() {
               { value: 3.0, label: '3.0x (Insane)' }
             ]}
             onChange={(v) => updateSetting('xpMultiplier', v as Settings['xpMultiplier'])}
-          />
-        </SettingsRow>
-      </SettingsSection>
-    </div>
-  )
-}
-
-// ===========================================================================
-// Appearance Settings
-// ===========================================================================
-export function AppearanceSettings() {
-  const { settings, updateSetting } = useSettingsStore()
-  const { setTheme } = useThemeStore()
-
-  return (
-    <div className="space-y-6">
-      <SettingsSection title="Theme" description="Choose your visual theme">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {Object.values(THEME_DEFINITIONS).map((def) => (
-            <button
-              key={def.id}
-              onClick={() => {
-                setTheme(def.id)
-                updateSetting('theme', def.id)
-              }}
-              className={`flex flex-col items-center gap-2 rounded-lg border p-3 transition-all duration-200 ${
-                settings.theme === def.id
-                  ? 'border-primary bg-primary/10'
-                  : 'border-border/30 hover:border-border/60 hover:bg-secondary/50'
-              }`}
-            >
-              <div
-                className="h-12 w-full rounded-md"
-                style={{
-                  background: `hsl(${def.tokens.background})`,
-                  border: `1px solid hsl(${def.tokens.border})`
-                }}
-              >
-                <div
-                  className="m-1 h-3 rounded"
-                  style={{ background: `hsl(${def.tokens.primary})` }}
-                />
-              </div>
-              <span className="text-xs font-medium text-foreground">{def.name}</span>
-            </button>
-          ))}
-        </div>
-      </SettingsSection>
-
-      <SettingsSection title="Display" description="Layout and display preferences">
-        <SettingsRow label="Font Size" description="Text size throughout the app">
-          <SettingsSelect
-            value={settings.fontSize}
-            options={[
-              { value: 'sm', label: 'Small' },
-              { value: 'md', label: 'Medium' },
-              { value: 'lg', label: 'Large' },
-              { value: 'xl', label: 'Extra Large' }
-            ]}
-            onChange={(v) => updateSetting('fontSize', v as Settings['fontSize'])}
-          />
-        </SettingsRow>
-        <SettingsRow label="Animations" description="UI animation level">
-          <SettingsSelect
-            value={settings.animations}
-            options={[
-              { value: 'none', label: 'None' },
-              { value: 'reduced', label: 'Reduced' },
-              { value: 'full', label: 'Full' }
-            ]}
-            onChange={(v) => updateSetting('animations', v as Settings['animations'])}
-          />
-        </SettingsRow>
-        <SettingsRow label="Compact Mode" description="Reduce padding and spacing">
-          <SettingsToggle
-            checked={settings.compactMode}
-            onChange={(v) => updateSetting('compactMode', v)}
-          />
-        </SettingsRow>
-        <SettingsRow label="Show Avatars" description="Display user avatars">
-          <SettingsToggle
-            checked={settings.showAvatars}
-            onChange={(v) => updateSetting('showAvatars', v)}
-          />
-        </SettingsRow>
-        <SettingsRow label="Reduced Motion" description="Minimize motion for accessibility">
-          <SettingsToggle
-            checked={settings.reducedMotion}
-            onChange={(v) => updateSetting('reducedMotion', v)}
           />
         </SettingsRow>
       </SettingsSection>
@@ -522,12 +432,15 @@ export function BackupSettings() {
         </SettingsRow>
       </SettingsSection>
 
-      <SettingsSection title="Manual" description="Manual backup operations">
+      <SettingsSection
+        title="Manual"
+        description="One-click backup and restore arrive in a later update"
+      >
         <div className="flex gap-2">
-          <SettingsButton onClick={() => console.log('[Settings] Backup now')}>
+          <SettingsButton disabled>
             <Download className="h-3.5 w-3.5" /> Backup Now
           </SettingsButton>
-          <SettingsButton variant="outline" onClick={() => console.log('[Settings] Restore')}>
+          <SettingsButton variant="outline" disabled>
             <Upload className="h-3.5 w-3.5" /> Restore
           </SettingsButton>
         </div>
@@ -731,13 +644,21 @@ export function DeveloperSettings() {
 
       <SettingsSection title="Actions" description="Developer quick actions">
         <div className="flex flex-wrap gap-2">
-          <SettingsButton variant="outline" onClick={() => console.log('[Dev] Clear cache')} disabled={disabled}>
+          <SettingsButton
+            variant="outline"
+            onClick={async () => {
+              const removed = await window.ascendant?.storage.clearCache()
+              toast.success(`Cache cleared (${removed ?? 0} file(s) removed)`)
+            }}
+            disabled={disabled}
+          >
             <Trash2 className="h-3.5 w-3.5" /> Clear Cache
           </SettingsButton>
-          <SettingsButton variant="outline" onClick={() => console.log('[Dev] Export logs')} disabled={disabled}>
-            <Download className="h-3.5 w-3.5" /> Export Logs
-          </SettingsButton>
-          <SettingsButton variant="outline" onClick={() => console.log('[Dev] Open DevTools')} disabled={disabled}>
+          <SettingsButton
+            variant="outline"
+            onClick={() => window.ascendant?.app.toggleDevTools()}
+            disabled={disabled}
+          >
             <Code2 className="h-3.5 w-3.5" /> Open DevTools
           </SettingsButton>
         </div>

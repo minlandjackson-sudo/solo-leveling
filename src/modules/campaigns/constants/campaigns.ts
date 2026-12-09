@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Campaigns Module Constants
+ * Ascendant - Campaigns Module Constants
  *
  * Static configuration: difficulty metadata, default filter values,
  * and initial empty state shapes.
@@ -21,7 +21,7 @@ export const CAMPAIGN_DIFFICULTIES: {
   { id: 'easy', name: 'Easy', description: 'Relaxed pace, minimal pressure', color: '#22c55e', order: 1 },
   { id: 'normal', name: 'Normal', description: 'Standard difficulty, balanced challenge', color: '#3b82f6', order: 2 },
   { id: 'hard', name: 'Hard', description: 'Demanding, requires discipline', color: '#f59e0b', order: 3 },
-  { id: 'extreme', name: 'Extreme', description: 'Only for elite hunters', color: '#ef4444', order: 4 }
+  { id: 'extreme', name: 'Extreme', description: 'Only for the most committed', color: '#ef4444', order: 4 }
 ]
 
 export const CAMPAIGN_DIFFICULTY_MAP = new Map(

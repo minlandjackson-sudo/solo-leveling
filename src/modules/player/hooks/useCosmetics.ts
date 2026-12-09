@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useCosmetics Hook
+ * Ascendant - useCosmetics Hook
  *
  * Composable hook for avatar customization.
  */

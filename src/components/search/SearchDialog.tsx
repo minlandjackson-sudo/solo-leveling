@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Global Search Dialog Component
+ * Ascendant - Global Search Dialog Component
  *
  * Full-screen overlay dialog for the global search system.
  * Features:
@@ -13,6 +13,7 @@
 
 import { useEffect, useRef, useCallback } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
 import { Search, X } from 'lucide-react'
 import { cn } from '@/utils/cn'
 import { useSearchStore } from '@/store/search-store'
@@ -28,7 +29,7 @@ import type { SearchResult } from '@/types/search'
 const KEYBOARD_SHORTCUT = 'k'
 
 /**
- * Global keyboard shortcut listener (⌘K / Ctrl+K).
+ * Global keyboard shortcut listener (Ctrl+K).
  */
 function useKeyboardShortcut(onOpen: () => void) {
   useEffect(() => {
@@ -82,6 +83,7 @@ export function SearchDialog() {
     selectFocused,
     clear
   } = useSearchStore()
+  const navigate = useNavigate()
 
   const inputRef = useRef<HTMLInputElement>(null)
   const resultsContainerRef = useRef<HTMLDivElement>(null)
@@ -99,6 +101,22 @@ export function SearchDialog() {
       return () => clearTimeout(timer)
     }
   }, [isOpen])
+
+  // Handle result selection
+  const handleSelect = useCallback(
+    (result: SearchResult) => {
+      if (query.trim()) {
+        addRecentSearch(query)
+      }
+      clear()
+      close()
+
+      if (result.href) {
+        navigate(result.href)
+      }
+    },
+    [query, addRecentSearch, clear, close, navigate]
+  )
 
   // Scroll focused item into view
   useEffect(() => {
@@ -136,25 +154,7 @@ export function SearchDialog() {
         }
       }
     },
-    [close, navigateFocus, selectFocused]
-  )
-
-  // Handle result selection
-  const handleSelect = useCallback(
-    (result: SearchResult) => {
-      if (query.trim()) {
-        addRecentSearch(query)
-      }
-      clear()
-      close()
-
-      // If the result has an href, navigate there
-      if (result.href) {
-        // In a real app, this would use the router
-        console.info('[Search] Navigate to:', result.href)
-      }
-    },
-    [query, addRecentSearch, clear, close]
+    [close, navigateFocus, selectFocused, handleSelect]
   )
 
   // Handle recent search selection
@@ -287,7 +287,7 @@ export function SearchDialog() {
               {!hasResults && !isSearching && query.length > 0 && !error && (
                 <div className="px-3 py-8 text-center">
                   <p className="text-sm text-muted-foreground/60">
-                    No results for "<span className="font-medium text-foreground/80">{query}</span>"
+                    No results for &ldquo;<span className="font-medium text-foreground/80">{query}</span>&rdquo;
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground/40">
                     Try a different search term or browse categories

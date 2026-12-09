@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Filter Utilities
+ * Ascendant - Collections Filter Utilities
  *
  * Pure functions for filtering collection items by search query,
  * category, rarity, unlock status, and favorites. Case-insensitive

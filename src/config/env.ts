@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Environment Configuration
+ * Ascendant - Environment Configuration
  *
  * This module provides typed access to environment variables in the
  * renderer process. Variables are accessed via Vite's import.meta.env
@@ -14,7 +14,7 @@
  */
 export const env = {
   /** Application name */
-  appName: import.meta.env.VITE_APP_NAME ?? 'SOLO LEVELING',
+  appName: import.meta.env.VITE_APP_NAME ?? 'Ascendant',
 
   /** Application version */
   appVersion: import.meta.env.VITE_APP_VERSION ?? '1.0.0',
@@ -46,7 +46,7 @@ export const aiConfig = {
  * Database configuration
  */
 export const dbConfig = {
-  url: process?.env?.DATABASE_URL ?? 'file:./solo-leveling.db'
+  url: process?.env?.DATABASE_URL ?? 'file:./ascendant.db'
 } as const
 
 export type Env = typeof env

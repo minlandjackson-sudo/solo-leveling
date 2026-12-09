@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Module Routes
+ * Ascendant - Player Module Routes
  *
  * Defines the route configuration for the Player module.
  * Pages are lazy-loaded via React.lazy for code splitting.

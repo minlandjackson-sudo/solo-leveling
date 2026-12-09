@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - CollectionGrid Component
+ * Ascendant - CollectionGrid Component
  *
  * Responsive grid of CollectionCards for the collections page.
  */

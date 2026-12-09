@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Achievement Constants
+ * Ascendant - Player Achievement Constants
  *
  * Configuration-driven definitions for the Achievement System.
  * Every achievement is data: category, rewards, difficulty, rarity,
@@ -60,7 +60,7 @@ export const ACHIEVEMENT_CATEGORIES: AchievementCategory[] = [
   {
     id: 'special',
     name: 'Special',
-    description: 'Rare and unique milestones of a true Hunter.',
+    description: 'Rare and unique milestones.',
     icon: 'Trophy',
     order: 7
   },
@@ -309,7 +309,7 @@ export const DEFAULT_ACHIEVEMENTS: AchievementDefinition[] = [
   // ---------------------------------------------------------------------------
   {
     id: 'health-first-workout',
-    title: 'Awakening',
+    title: 'First Step',
     description: 'Complete your first workout.',
     category: 'health',
     icon: 'Dumbbell',
@@ -565,7 +565,7 @@ export const DEFAULT_ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'spec-twenty-five',
-    title: 'Hunter of Feats',
+    title: 'Feat Collector',
     description: 'Unlock 25 achievements.',
     category: 'special',
     icon: 'Trophy',
@@ -629,7 +629,7 @@ export const DEFAULT_ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'spec-level-hundred',
-    title: 'Monarch',
+    title: 'Summit',
     description: 'Reach level 100.',
     category: 'special',
     icon: 'Crown',
@@ -645,7 +645,7 @@ export const DEFAULT_ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'spec-xp-thousand',
-    title: 'Mana Surge',
+    title: 'Power Surge',
     description: 'Earn a total of 1,000 XP.',
     category: 'special',
     icon: 'Zap',

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - CollectionCard Component
+ * Ascendant - CollectionCard Component
  *
  * Displays a single collection item: icon, name, description, rarity
  * glow, unlock status, favorite toggle, unlock hint, and future-unlock

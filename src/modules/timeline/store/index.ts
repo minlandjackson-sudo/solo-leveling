@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Store Barrel
+ * Ascendant - Timeline Store Barrel
  *
  * Central export point for all timeline-domain stores.
  */

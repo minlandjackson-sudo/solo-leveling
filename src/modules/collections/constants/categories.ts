@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Module Constants
+ * Ascendant - Collections Module Constants
  *
  * Static metadata for the 9 collection categories: id, name, description,
  * Lucide icon name, accent color, and order. Also exports rarity tiers
@@ -49,7 +49,7 @@ export const COLLECTION_CATEGORIES: CollectionCategory[] = [
   {
     id: 'weapons',
     name: 'Weapons',
-    description: 'Arsenal pieces wielded by a true Hunter.',
+    description: 'Gear for the long climb.',
     icon: 'Swords',
     color: '0 84% 60%',
     order: 5
@@ -81,7 +81,7 @@ export const COLLECTION_CATEGORIES: CollectionCategory[] = [
   {
     id: 'icons',
     name: 'Icons',
-    description: 'Distinct avatars to represent your Hunter.',
+    description: 'Distinct avatars to represent you.',
     icon: 'User',
     color: '190 95% 50%',
     order: 9

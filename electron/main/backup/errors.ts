@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Backup & Restore Error Handling
+ * Ascendant - Backup & Restore Error Handling
  *
  * Structured error hierarchy for the backup system.
  * Mirrors the storage (electron/main/storage/errors.ts) and database

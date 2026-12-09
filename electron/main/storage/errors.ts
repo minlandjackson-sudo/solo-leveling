@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - File Storage Error Handling
+ * Ascendant - File Storage Error Handling
  *
  * Custom error types and error handling utilities for the storage layer.
  * Mirrors the database error pattern (src/database/errors.ts) with

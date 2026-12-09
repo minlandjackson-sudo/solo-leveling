@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - PlayerProfileForm Component
+ * Ascendant - PlayerProfileForm Component
  *
  * Full-featured editable form for all player profile fields.
  * Uses the reusable profile form field components.
@@ -142,7 +142,7 @@ export function PlayerProfileForm({
         <div>
           <h3 className="text-base font-semibold text-foreground">Edit Profile</h3>
           <p className="text-xs text-muted-foreground/70">
-            Update your hunter profile — changes are saved automatically.
+            Update your profile — changes are saved automatically.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -224,7 +224,7 @@ export function PlayerProfileForm({
             value={form.displayName}
             onChange={(displayName) => setField('displayName', displayName)}
             error={errors.displayName}
-            placeholder="Shadow Monarch"
+            placeholder="Your name"
             maxLength={PROFILE_LIMITS.displayName}
             required
             disabled={allDisabled}
@@ -234,7 +234,7 @@ export function PlayerProfileForm({
             value={form.username}
             onChange={(username) => setField('username', username)}
             error={errors.username}
-            placeholder="shadow_monarch"
+            placeholder="your_handle"
             maxLength={PROFILE_LIMITS.username}
             required
             disabled={allDisabled}

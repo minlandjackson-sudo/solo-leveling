@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Backup Compressor / Archive Builder
+ * Ascendant - Backup Compressor / Archive Builder
  *
  * Builds and extracts backup archives using the minimal ZIP codec.
  *
@@ -17,8 +17,7 @@ import { join } from 'path'
 import { mkdir, readFile, writeFile, rename as fsRename, rm, stat } from 'fs/promises'
 import { existsSync } from 'fs'
 import { storageManager } from '../storage/storageManager'
-import { dbInitializer } from '../../../src/database/initializer'
-import { dbConnection } from '../../../src/database/connection'
+import { dbConnection } from '../database'
 import { createZip, extractZip, type ZipFileInput, type ZipEntry } from './zip'
 import { BackupError, BackupIntegrityError } from './errors'
 import type {
@@ -61,11 +60,10 @@ async function sha256File(filePath: string): Promise<string> {
  * so we can safely copy the file.
  */
 async function checkpointDatabase(): Promise<void> {
-  if (dbConnection.isConnected()) {
+  if (dbConnection.isOpen()) {
     try {
-      const client = dbConnection.getClient()
       // Force WAL checkpoint and truncate
-      await client.$executeRawUnsafe('PRAGMA wal_checkpoint(TRUNCATE)')
+      dbConnection.get().pragma('wal_checkpoint(TRUNCATE)')
     } catch {
       // Best-effort — proceed even if checkpoint fails
     }
@@ -92,12 +90,12 @@ export async function buildBackup(
     emit({ percent: 5, message: 'Gathering metadata...' })
     const timestamp = new Date()
     const timestampStr = timestamp.toISOString().replace(/[:.]/g, '-')
-    const archiveName = `backup-${timestampStr}.solo.bak`
+    const archiveName = `backup-${timestampStr}.ascendant-backup`
     const archivePath = storageManager.resolve('backups', archiveName)
 
     // 2. Get database path and checkpoint
     emit({ percent: 10, message: 'Checkpointing database...' })
-    const dbPath = dbInitializer.getDatabasePath()
+    const dbPath = dbConnection.getPath()
     await checkpointDatabase()
 
     // 3. Compute file sizes for progress estimation
@@ -122,7 +120,7 @@ export async function buildBackup(
     // 4. Build manifest
     emit({ percent: 20, message: 'Creating manifest...' })
     const manifest: BackupManifest = {
-      format: 'solo-leveling-backup',
+      format: 'ascendant-backup',
       version: 1,
       appVersion: '1.0.0',
       schemaVersion: '1.0.0',
@@ -218,7 +216,7 @@ export async function buildBackup(
 
     // Rewrite manifest with correct data
     const manifestFinal = JSON.stringify(manifest, null, 2)
-    const manifestPath = archivePath.replace(/\.solo\.bak$/, '.manifest.json')
+    const manifestPath = archivePath.replace(/\.ascendant-backup$/, '.manifest.json')
     await writeFile(manifestPath, manifestFinal, 'utf-8')
 
     // Write the archive atomically

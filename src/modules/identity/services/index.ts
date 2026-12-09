@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Module Services Barrel
+ * Ascendant - Identity Module Services Barrel
  *
  * Central export point for all identity-domain services.
  */

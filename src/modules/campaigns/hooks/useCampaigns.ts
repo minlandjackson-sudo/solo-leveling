@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useCampaigns Hook
+ * Ascendant - useCampaigns Hook
  *
  * Composable hook exposing the Campaigns System to React components:
  * campaigns list, filters, progress, and all mutations. Automatically
@@ -17,7 +17,6 @@
 
 import { useCallback, useEffect } from 'react'
 import { useCampaignsStore } from '../store'
-import type { CampaignFilterStatus, CampaignFilterDifficulty } from '../types'
 import { campaignService } from '../services'
 
 export function useCampaigns() {

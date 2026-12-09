@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Settings Types
+ * Ascendant - Settings Types
  *
  * Type definitions for the settings system.
  * Supports all 10 settings categories with typed values.
@@ -128,7 +128,7 @@ export const DEFAULT_SETTINGS: Settings = {
   xpMultiplier: 1.0,
 
   // Appearance
-  theme: Theme.Dark,
+  theme: Theme.Obsidian,
   fontSize: 'md',
   animations: 'full',
   sidebarCollapsed: false,

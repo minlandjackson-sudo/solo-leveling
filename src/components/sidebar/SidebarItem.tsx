@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Sidebar Navigation Item Component
+ * Ascendant - Sidebar Navigation Item Component
  *
  * A single navigation item with icon, label, active indicator,
  * badge support, and favorite toggle. Supports both link and
@@ -51,11 +51,6 @@ export function SidebarItem({
 
     setActiveItem(item.id)
     addRecentItem(item.id)
-
-    if (item.href) {
-      // Navigation will be handled by the router later
-      console.log(`[Sidebar] Navigate to: ${item.href}`)
-    }
 
     onClick?.(item)
   }, [item, setActiveItem, addRecentItem, onClick])

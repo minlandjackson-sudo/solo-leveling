@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Leveling Store
+ * Ascendant - Leveling Store
  *
  * Zustand store managing the player's level, rank, class, prestige,
  * history, milestones, and rewards progression state.
@@ -208,7 +208,7 @@ export const useLevelingStore = create<LevelingStore>()(
       }
     }),
     {
-      name: 'solo-leveling-leveling-store',
+      name: 'ascendant-leveling-store',
       partialize: (state) => ({
         level: state.level,
         totalXP: state.totalXP,

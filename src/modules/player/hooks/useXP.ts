@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useXP Hook
+ * Ascendant - useXP Hook
  *
  * Composable hook that exposes XP state and actions.
  * Other modules can use this to award XP reactively.

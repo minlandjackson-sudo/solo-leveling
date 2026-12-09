@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Drag & Drop Utilities
+ * Ascendant - Identity Drag & Drop Utilities
  *
  * Pure helpers for reordering identity entries within a section
  * and moving entries between sections.

@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
-  "appId": "com.solo-leveling.app",
-  "productName": "SOLO LEVELING",
-  "copyright": "Copyright © 2026 SOLO LEVELING",
+  "appId": "com.ascendant.app",
+  "productName": "Ascendant",
+  "copyright": "Copyright © 2026 Ascendant",
   "directories": {
     "output": "release",
     "buildResources": "resources"
@@ -12,19 +12,20 @@
     "resources/**/*",
     "package.json"
   ],
-  "extraResources": [
-    {
-      "from": "prisma",
-      "to": "prisma",
-      "filter": ["*.prisma"]
-    }
+  "asarUnpack": [
+    "**/*.node"
   ],
   "win": {
     "target": [
-      { "target": "nsis", "arch": ["x64"] }
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
     ],
     "icon": "resources/icon.ico",
-    "artifactName": "SOLO-LEVELING-Setup-${version}.${ext}"
+    "artifactName": "Ascendant-Setup-${version}.${ext}"
   },
   "nsis": {
     "oneClick": false,
@@ -32,32 +33,56 @@
     "perMachine": false,
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
-    "shortcutName": "SOLO LEVELING"
+    "shortcutName": "Ascendant"
   },
   "mac": {
     "target": [
-      { "target": "dmg", "arch": ["x64", "arm64"] }
+      {
+        "target": "dmg",
+        "arch": [
+          "x64",
+          "arm64"
+        ]
+      }
     ],
     "icon": "resources/icon.icns",
     "category": "public.app-category.productivity",
-    "artifactName": "SOLO-LEVELING-${version}.${ext}"
+    "artifactName": "Ascendant-${version}.${ext}"
   },
   "dmg": {
-    "title": "SOLO LEVELING ${version}",
+    "title": "Ascendant ${version}",
     "contents": [
-      { "x": 130, "y": 220 },
-      { "x": 410, "y": 220, "type": "link", "path": "/Applications" }
+      {
+        "x": 130,
+        "y": 220
+      },
+      {
+        "x": 410,
+        "y": 220,
+        "type": "link",
+        "path": "/Applications"
+      }
     ]
   },
   "linux": {
     "target": [
-      { "target": "AppImage", "arch": ["x64"] },
-      { "target": "deb", "arch": ["x64"] }
+      {
+        "target": "AppImage",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "deb",
+        "arch": [
+          "x64"
+        ]
+      }
     ],
     "icon": "resources/icon.png",
     "category": "Productivity",
-    "maintainer": "SOLO LEVELING",
-    "artifactName": "SOLO-LEVELING-${version}.${ext}"
+    "maintainer": "Ascendant",
+    "artifactName": "Ascendant-${version}.${ext}"
   },
   "publish": {
     "provider": "github",

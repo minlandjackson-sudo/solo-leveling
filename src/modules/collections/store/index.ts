@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Module Store Barrel
+ * Ascendant - Collections Module Store Barrel
  *
  * Central export point for all collections-domain Zustand stores.
  */

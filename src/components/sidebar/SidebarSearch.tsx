@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Sidebar Search Component
+ * Ascendant - Sidebar Search Component
  *
  * An animated search input for filtering sidebar navigation items.
  * Collapses to a search icon when the sidebar is collapsed.

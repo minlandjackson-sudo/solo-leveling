@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections System Types
+ * Ascendant - Collections System Types
  *
  * Complete type system for the Collections module: 9 collectible
  * categories (badges, titles, frames, themes, weapons, pets, music,

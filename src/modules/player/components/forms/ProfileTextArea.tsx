@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - ProfileTextArea Component
+ * Ascendant - ProfileTextArea Component
  *
  * Reusable multiline text area for the player profile form.
  * Supports labels, descriptions, validation errors, and

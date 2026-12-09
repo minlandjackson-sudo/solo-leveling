@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Page
+ * Ascendant - Statistics Page
  *
  * Main page for the statistics module.
  * Lazy-loaded via React.lazy in the route configuration.

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - usePlayer Hook
+ * Ascendant - usePlayer Hook
  *
  * Composable hook that exposes the player profile and actions
  * from the player store. Provides a clean API surface for

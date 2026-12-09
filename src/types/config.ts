@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Configuration Manager Types (Renderer)
+ * Ascendant - Configuration Manager Types (Renderer)
  *
  * Re-exports the shared configuration domain types from `shared/config.ts`
  * and extends them with renderer-specific ergonomics:

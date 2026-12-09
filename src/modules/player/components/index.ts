@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Module Components Barrel
+ * Ascendant - Player Module Components Barrel
  *
  * Central export point for all player-domain UI components.
  */

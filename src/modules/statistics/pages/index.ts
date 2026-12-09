@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Pages Barrel
+ * Ascendant - Statistics Pages Barrel
  *
  * Default exports for React.lazy code splitting.
  */

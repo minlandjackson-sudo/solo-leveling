@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Module Routes
+ * Ascendant - Statistics Module Routes
  *
  * Defines the route configuration for the Statistics module.
  * Pages are lazy-loaded via React.lazy for code splitting.

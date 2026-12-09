@@ -1,12 +1,12 @@
 /**
- * SOLO LEVELING - PlayerLevelBar Component
+ * Ascendant - PlayerLevelBar Component
  *
  * Horizontal progress bar showing the player's XP progress
  * toward the next level. Automatically reads from the leveling
  * store by default, or accepts override props.
  *
  * The bar is animated with framer-motion and tinted with the
- * player's current rank color (E-Rank gray → Shadow Monarch purple).
+ * player's current rank color (E-Rank gray → Ascendant gold).
  *
  * @example
  * 

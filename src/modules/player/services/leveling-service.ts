@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Leveling Service
+ * Ascendant - Leveling Service
  *
  * Handles level calculations, rank progression, prestige, milestones,
  * rewards, and level history. Uses configurable formulas from XP_CONFIG.
@@ -44,10 +44,10 @@ const DEFAULT_PRESTIGE_CONFIG: PrestigeConfig = XP_CONFIG.prestige
 
 const DEFAULT_MILESTONES: Milestone[] = [
   { id: 'ms-5', name: 'Apprentice', description: 'Reach level 5', level: 5, prestigeLevel: 0, unlocked: false, unlockedAt: null },
-  { id: 'ms-10', name: 'Novice Hunter', description: 'Reach level 10', level: 10, prestigeLevel: 0, unlocked: false, unlockedAt: null },
+  { id: 'ms-10', name: 'Novice', description: 'Reach level 10', level: 10, prestigeLevel: 0, unlocked: false, unlockedAt: null },
   { id: 'ms-25', name: 'Experienced', description: 'Reach level 25', level: 25, prestigeLevel: 0, unlocked: false, unlockedAt: null },
   { id: 'ms-50', name: 'Veteran', description: 'Reach level 50', level: 50, prestigeLevel: 0, unlocked: false, unlockedAt: null },
-  { id: 'ms-75', name: 'Elite Hunter', description: 'Reach level 75', level: 75, prestigeLevel: 0, unlocked: false, unlockedAt: null },
+  { id: 'ms-75', name: 'Elite', description: 'Reach level 75', level: 75, prestigeLevel: 0, unlocked: false, unlockedAt: null },
   { id: 'ms-100', name: 'National Level', description: 'Reach level 100', level: 100, prestigeLevel: 0, unlocked: false, unlockedAt: null }
 ]
 
@@ -56,7 +56,7 @@ const DEFAULT_REWARDS: LevelReward[] = [
   { id: 'rw-10', name: '10 Level Reward', description: 'Reward for reaching level 10', type: 'xp', value: 1000, claimed: false, claimedAt: null },
   { id: 'rw-25', name: '25 Level Reward', description: 'Reward for reaching level 25', type: 'xp', value: 2500, claimed: false, claimedAt: null },
   { id: 'rw-50', name: '50 Level Reward', description: 'Reward for reaching level 50', type: 'xp', value: 5000, claimed: false, claimedAt: null },
-  { id: 'rw-100', name: '100 Level Reward', description: 'Reward for reaching level 100', type: 'cosmetic', value: 'shadow-monarch-aura', claimed: false, claimedAt: null }
+  { id: 'rw-100', name: '100 Level Reward', description: 'Reward for reaching level 100', type: 'cosmetic', value: 'ascendant-aura', claimed: false, claimedAt: null }
 ]
 
 // -----------------------------------------------------------------------------

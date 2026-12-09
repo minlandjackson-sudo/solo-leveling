@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 /**
- * SOLO LEVELING - Tailwind CSS Configuration
+ * Ascendant - Tailwind CSS Configuration
  *
  * Design System Foundation:
  * - Dark mode via class strategy (enables theme switching)
@@ -55,7 +55,8 @@ module.exports = {
           foreground: 'hsl(var(--popover-foreground))'
         },
         card: {
-          DEFAULT: 'hsl(var(--card))',
+          // --surface-alpha < 1 makes every card translucent in glass mode
+          DEFAULT: 'hsl(var(--card) / calc(<alpha-value> * var(--surface-alpha, 1)))',
           foreground: 'hsl(var(--card-foreground))'
         }
       },
@@ -65,8 +66,9 @@ module.exports = {
         sm: 'calc(var(--radius) - 4px)'
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace']
+        sans: ['"Inter Variable"', 'Inter', '"Segoe UI"', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk Variable"', '"Inter Variable"', '"Segoe UI"', 'sans-serif'],
+        mono: ['"Cascadia Code"', 'Consolas', 'monospace']
       },
       keyframes: {
         'accordion-down': {

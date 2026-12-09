@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - CollectionEmptyState Component
+ * Ascendant - CollectionEmptyState Component
  * Empty-state placeholder for the collection grid.
  */
 import type { FC } from 'react'

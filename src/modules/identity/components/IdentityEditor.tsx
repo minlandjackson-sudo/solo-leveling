@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - IdentityEditor Component
+ * Ascendant - IdentityEditor Component
  *
  * Modal editor for creating and editing identity entries.
  * Supports title, rich text description (with formatting toolbar),

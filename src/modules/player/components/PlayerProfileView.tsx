@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - PlayerProfileView Component
+ * Ascendant - PlayerProfileView Component
  *
  * Read-only display of the player profile. Shows all fields
  * in a clean, organized layout with avatar, banner, and
@@ -137,7 +137,7 @@ export function PlayerProfileView({
         <Award className="mx-auto h-10 w-10 text-muted-foreground/40" />
         <p className="mt-3 text-sm font-medium text-foreground">No Profile Yet</p>
         <p className="mt-1 text-xs text-muted-foreground/70">
-          Create your hunter profile to start tracking your journey.
+          Create your profile to start tracking your journey.
         </p>
       </div>
     )

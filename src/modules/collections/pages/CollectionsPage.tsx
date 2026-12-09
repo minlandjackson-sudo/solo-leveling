@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - CollectionsPage
+ * Ascendant - CollectionsPage
  *
  * Main collections page: overview stats, toolbar (search/filter/sort),
  * and category-grouped item grids. Hydrates the inventory on mount.

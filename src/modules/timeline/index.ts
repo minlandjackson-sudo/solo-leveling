@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Module Barrel
+ * Ascendant - Timeline Module Barrel
  *
  * Central export point for the entire Timeline module.
  * Consumers can import from this barrel or drill into specific
@@ -20,7 +20,6 @@ export {
   TIMELINE_CATEGORIES,
   TIMELINE_CATEGORY_MAP
 } from './constants'
-export type { TimelineCategory } from './constants'
 
 // -----------------------------------------------------------------------------
 // Types

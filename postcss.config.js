@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - PostCSS Configuration
+ * Ascendant - PostCSS Configuration
  *
  * Processes Tailwind CSS utilities and vendor prefixes.
  * Used by Vite to transform CSS during bundling.

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - CollectionsOverview Component
+ * Ascendant - CollectionsOverview Component
  *
  * Summary stats for the collections page: overall progress bar and
  * per-category progress chips.

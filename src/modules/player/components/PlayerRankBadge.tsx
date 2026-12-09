@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - PlayerRankBadge Component
+ * Ascendant - PlayerRankBadge Component
  *
  * Displays the player's current rank as a colored badge.
  * All visual properties (color, icon, animation) come from
@@ -7,7 +7,7 @@
  *
  * @example
  * <PlayerRankBadge rankId="s-rank" />
- * <PlayerRankBadge rankId="monarch" size="lg" />
+ * <PlayerRankBadge rankId="legend" size="lg" />
  */
 
 import type { FC } from 'react'
@@ -17,7 +17,7 @@ import { PLAYER_RANKS } from '../constants'
 import type { RankAnimation } from '../types'
 
 export interface PlayerRankBadgeProps {
-  /** Rank identifier (e.g. 's-rank', 'monarch') */
+  /** Rank identifier (e.g. 's-rank', 'legend') */
   rankId: string
   /** Badge size variant */
   size?: 'sm' | 'md' | 'lg'
@@ -61,7 +61,7 @@ const ANIMATION_CLASSES: Record<RankAnimation, string> = {
 }
 
 /**
- * Colored rank badge with the player's current hunter rank.
+ * Colored rank badge with the player's current rank.
  * Driven entirely by PLAYER_RANKS configuration.
  */
 export const PlayerRankBadge: FC<PlayerRankBadgeProps> = ({
@@ -92,7 +92,7 @@ export const PlayerRankBadge: FC<PlayerRankBadgeProps> = ({
         borderColor: `hsl(${hsl} / 0.4)`,
         ...(isShimmer ? {} : { backgroundColor: `hsl(${hsl} / 0.1)` }),
         boxShadow: `0 0 12px hsl(${hsl} / 0.2)`,
-        '--rank-color': hsl
+        ['--rank-color' as string]: hsl
       }}
       data-rank-theme={theme}
       title={`${name} (Level ${rank?.minLevel ?? 1}+)`}

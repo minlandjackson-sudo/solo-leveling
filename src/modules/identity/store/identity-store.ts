@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Store
+ * Ascendant - Identity Store
  *
  * Central Zustand store for the Identity module.
  * Orchestrates the identity document lifecycle and coordinates
@@ -267,7 +267,7 @@ export const useIdentityStore = create<IdentityStore>()(
       }
     }),
     {
-      name: 'solo-leveling-identity-store',
+      name: 'ascendant-identity-store',
       partialize: (state) => ({
         document: state.document,
         searchQuery: state.searchQuery,

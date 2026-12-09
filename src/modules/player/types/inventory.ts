@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Inventory Types
+ * Ascendant - Player Inventory Types
  *
  * Inventory item, slot, and rarity types
  * for the future inventory system.

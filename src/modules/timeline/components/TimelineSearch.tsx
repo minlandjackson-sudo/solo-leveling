@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - TimelineSearch Component
+ * Ascendant - TimelineSearch Component
  *
  * Search input for the timeline view.
  */

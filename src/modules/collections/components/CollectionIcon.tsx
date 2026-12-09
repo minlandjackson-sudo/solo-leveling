@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collection Icon Map
+ * Ascendant - Collection Icon Map
  *
  * Maps catalog icon names to lucide-react components.
  * Extend this map when adding new icons to the catalog.

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - XP Store
+ * Ascendant - XP Store
  *
  * Zustand store wrapping the XP Manager.
  * Tracks current XP, period summaries, history, and level progress.
@@ -143,10 +143,12 @@ export const useXPStore = create<XPStore>()(
       }
     }),
     {
-      name: 'solo-leveling-xp',
+      name: 'ascendant-xp',
+      // XP history lives in SQLite (see services/xp-sync.ts); only a cached
+      // total is kept here so the first frame shows the right level.
+      // Older versions stored `transactions` too; they are read once and imported.
       partialize: (state) => ({
         currentXP: state.currentXP,
-        transactions: xpManager.exportState().transactions,
         hydrated: state.hydrated
       }),
       onRehydrateStorage: () => {

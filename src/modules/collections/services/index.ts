@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Module Services Barrel
+ * Ascendant - Collections Module Services Barrel
  *
  * Central export point for all collections-domain services.
  */

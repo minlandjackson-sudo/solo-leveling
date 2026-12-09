@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Module Constants Barrel
+ * Ascendant - Player Module Constants Barrel
  *
  * Central export point for all player-domain constants.
  */
