@@ -32,8 +32,8 @@ Ascendant is under active development. See the [roadmap](#roadmap).
 | Profile, levels, ranks (E → Ascendant), XP engine | ✅ Built |
 | Achievements, collections, identity, timeline, campaigns | ✅ Built |
 | Local SQLite database with versioned migrations | ✅ Built |
-| Themes, 4 layouts, custom background | 🚧 Next |
-| Quests, habits, focus timer, journal, penalty quests | 🚧 Planned |
+| 7 themes, 4 layouts, custom background, widget dashboard | ✅ Built |
+| Quests, habits, focus timer, journal, penalty quests | 🚧 Next |
 | Skill tree, data-driven challenges, party rewards | 🚧 Planned |
 | Demo mode, Windows installer | 🚧 Planned |
 | AI mentor (local, via Ollama) | 💤 Later |
@@ -99,7 +99,8 @@ ascendant/
 ├── scripts/            # Build helpers (icon generator)
 └── src/                # React renderer
     ├── app/            # Route map and app-level pages
-    ├── components/     # Shell: sidebar, top bar, search, settings, toasts
+    ├── components/     # Sidebar, top bar, dashboard widgets, search, settings, toasts
+    ├── layouts/        # Classic, Top Nav, Compact Rail and HUD layouts
     ├── modules/        # Features, each with components/hooks/pages/services/store/types
     ├── config/         # App config, themes, feature flags
     ├── store/          # Global Zustand stores
@@ -109,11 +110,13 @@ ascendant/
 - **Security:** context isolation on, Node integration off. The renderer can only reach the database through a whitelist of named operations (`electron/main/database/dispatch.ts`).
 - **Migrations:** each schema change is appended to `electron/main/database/migrations.ts`. Applied migrations are tracked in SQLite's `user_version`.
 - **Navigation:** `src/app/navigation.tsx` is the single source for the sidebar, routes, page titles and `Ctrl+1…9` shortcuts.
+- **Layouts:** `src/layouts/` holds four layouts (Classic, Top Nav, Compact Rail, HUD). They share one `useShell()` hook, so routes, shortcuts and dialogs behave the same in every layout.
+- **Custom backgrounds:** the chosen image is copied into the app-data folder and served through a private `ascendant-media://` protocol that only reads from that folder. The renderer never sees a file path.
 
 ## Roadmap
 
 1. **Foundation**: working database, zero type and lint errors, rebrand, CI ✅
-2. **Design system**: premium themes, 4 switchable layouts, custom background with blend controls
+2. **Design system**: premium themes, 4 switchable layouts, custom background with blend controls ✅
 3. **Core loop**: quests (with penalty quests), habits, focus timer as proof, journal
 4. **Progression**: skill tree, challenges generated from your data, party rewards, live statistics
 5. **Showcase**: demo mode, Windows installer, screenshots
