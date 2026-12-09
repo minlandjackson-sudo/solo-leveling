@@ -123,8 +123,8 @@ export function QuestsPage() {
   const [creating, setCreating] = useState<QuestCadence | null>(null)
   const [completing, setCompleting] = useState<QuestDTO | null>(null)
 
-  if (!ready || !board) {
-    return <PageHeader title="Quests" description="Loading…" />
+  if (!board) {
+    return <PageHeader title="Quests" description={ready ? 'Quests could not be loaded.' : 'Loading…'} />
   }
 
   const today = board.day

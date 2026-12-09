@@ -17,12 +17,14 @@ import type {
   RolloverResult
 } from '@shared/core/types'
 import type { XPTransactionDTO } from '@shared/database'
-import { coreApi } from '@/lib/core-api'
+import { coreApi, errorMessage } from '@/lib/core-api'
 import { ingestFromDatabase, startXPSync } from '@/modules/player/services/xp-sync'
 import { toast } from '@/components/toast'
 
 interface CoreState {
   ready: boolean
+  /** Set when the database could not be reached; cleared by a successful retry */
+  error: string | null
   board: QuestBoard | null
   habits: HabitWithStats[]
   focus: FocusSummary | null
@@ -31,6 +33,8 @@ interface CoreState {
 interface CoreActions {
   /** Load XP, run the daily rollover, load everything. Safe to call more than once. */
   bootstrap: () => Promise<void>
+  /** Try the startup sequence again after a failure */
+  retry: () => Promise<void>
   /** Re-run the rollover (e.g. after midnight) and reload */
   newDay: () => Promise<void>
   refreshBoard: () => Promise<void>
@@ -71,6 +75,7 @@ function announceRollover(result: RolloverResult): void {
 
 export const useCoreStore = create<CoreState & CoreActions>()((set, get) => ({
   ready: false,
+  error: null,
   board: null,
   habits: [],
   focus: null,
@@ -81,14 +86,19 @@ export const useCoreStore = create<CoreState & CoreActions>()((set, get) => ({
       try {
         await startXPSync()
         announceRollover(await coreApi.rollover())
+        await get().refreshAll()
+        set({ ready: true, error: null })
       } catch (error) {
         console.error('[Core] Startup failed', error)
+        // Pages stop showing "Loading…"; the banner explains and offers a retry
+        set({ ready: true, error: errorMessage(error) })
+        bootstrapping = null
       }
-      await get().refreshAll()
-      set({ ready: true })
     })()
     return bootstrapping
   },
+
+  retry: () => get().bootstrap(),
 
   newDay: async () => {
     announceRollover(await coreApi.rollover())

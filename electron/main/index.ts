@@ -6,6 +6,7 @@ import { windowStateManager } from './windowState'
 import { storageManager } from './storage'
 import { dbConnection, handleDatabaseQuery } from './database'
 import { registerBackgroundHandlers, registerMediaScheme } from './appearance/background'
+import { logError } from './log'
 
 /**
  * Ascendant - Electron Main Process
@@ -33,6 +34,19 @@ if (process.env['ASCENDANT_USER_DATA']) {
 }
 
 registerMediaScheme()
+
+// One running copy only: opening Ascendant again brings the existing window forward
+const isPrimaryInstance = app.requestSingleInstanceLock()
+if (!isPrimaryInstance) {
+  app.quit()
+} else {
+  app.on('second-instance', () => {
+    if (!mainWindow) return
+    if (mainWindow.isMinimized()) mainWindow.restore()
+    mainWindow.show()
+    mainWindow.focus()
+  })
+}
 
 /**
  * Application info returned to the renderer via `app:get-info`.
@@ -521,6 +535,8 @@ function registerIpcHandlers(): void {
  * create the window. Some APIs can only be used after this event.
  */
 app.whenReady().then(async () => {
+  if (!isPrimaryInstance) return
+
   // Initialize window state manager after app is ready
   // (screen module and app.getPath require the 'ready' event)
   windowStateManager.initialize()
@@ -530,7 +546,7 @@ app.whenReady().then(async () => {
   try {
     await storageManager.initialize()
   } catch (error) {
-    console.error('[Main] Storage initialization failed:', error)
+    logError('Storage', error)
     // Continue starting the app - file storage features will be unavailable
     // but the UI will still load and show an error state
   }
@@ -539,7 +555,7 @@ app.whenReady().then(async () => {
   try {
     dbConnection.initialize()
   } catch (error) {
-    console.error('[Main] Database initialization failed:', error)
+    logError('Database', error)
     // Continue starting the app - database features will be unavailable
     // but the UI will still load and show an error state
   }

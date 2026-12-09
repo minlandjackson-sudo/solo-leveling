@@ -12,6 +12,9 @@
     "resources/**/*",
     "package.json"
   ],
+  "asarUnpack": [
+    "**/*.node"
+  ],
   "win": {
     "target": [
       {

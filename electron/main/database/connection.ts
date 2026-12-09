@@ -21,9 +21,14 @@ export interface InitializationResult {
   duration: number
 }
 
+/** How long to wait before retrying a database that failed to open */
+const RETRY_AFTER_MS = 3000
+
 class DatabaseConnection {
   private db: Database.Database | null = null
   private path = ''
+  private lastError: unknown = null
+  private lastAttempt = 0
 
   /** Location of the database file inside the user's app-data folder */
   getPath(): string {
@@ -39,16 +44,34 @@ class DatabaseConnection {
 
   /** Opens the database (creating it if needed) and applies migrations. */
   initialize(): InitializationResult {
+    this.lastAttempt = Date.now()
+    try {
+      const result = this.open()
+      this.lastError = null
+      return result
+    } catch (error) {
+      this.lastError = error
+      throw error
+    }
+  }
+
+  private open(): InitializationResult {
     const started = Date.now()
     const path = this.getPath()
     mkdirSync(dirname(path), { recursive: true })
 
     const db = new Database(path)
-    db.pragma('journal_mode = WAL')
-    db.pragma('foreign_keys = ON')
-
-    const created = (db.pragma('user_version', { simple: true }) as number) === 0
-    const migrationsApplied = runMigrations(db)
+    let migrationsApplied: number
+    let created: boolean
+    try {
+      db.pragma('journal_mode = WAL')
+      db.pragma('foreign_keys = ON')
+      created = (db.pragma('user_version', { simple: true }) as number) === 0
+      migrationsApplied = runMigrations(db)
+    } catch (error) {
+      db.close()
+      throw error
+    }
 
     const now = new Date().toISOString()
     db.prepare(
@@ -75,10 +98,21 @@ class DatabaseConnection {
     return result
   }
 
-  /** Returns the open connection or throws if initialization failed. */
+  /**
+   * Returns the open connection. If opening failed earlier (for example an
+   * antivirus scan briefly locking a file at first launch), tries again.
+   */
   get(): Database.Database {
+    if (!this.db && Date.now() - this.lastAttempt >= RETRY_AFTER_MS) {
+      try {
+        this.initialize()
+      } catch (error) {
+        console.error('[Database] Retry failed:', error)
+      }
+    }
     if (!this.db) {
-      throw new DatabaseError('Database is not available', 'DB_NOT_OPEN')
+      const reason = this.lastError instanceof Error ? `: ${this.lastError.message}` : ''
+      throw new DatabaseError(`Database is not available${reason}`, 'DB_NOT_OPEN')
     }
     return this.db
   }

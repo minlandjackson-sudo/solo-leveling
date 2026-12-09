@@ -13,6 +13,7 @@ import { ToastViewport } from '@/components/toast'
 import { SearchDialog } from '@/components/search'
 import { AppLayout } from '@/layouts/AppLayout'
 import { CoreRuntime } from '@/components/core/CoreRuntime'
+import { DatabaseErrorBanner } from '@/components/core/DatabaseErrorBanner'
 
 function App(): JSX.Element {
   return (
@@ -23,6 +24,7 @@ function App(): JSX.Element {
         <AppLayout />
         <SettingsDialog />
         <SearchDialog />
+        <DatabaseErrorBanner />
         <ToastViewport />
       </AppearanceEffects>
     </HashRouter>

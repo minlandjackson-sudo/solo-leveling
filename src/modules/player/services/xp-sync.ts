@@ -50,7 +50,6 @@ function toCreateInput(t: XPTransaction) {
 /** Load XP from SQLite (importing legacy localStorage XP once), then start writing new XP through */
 export async function startXPSync(): Promise<void> {
   if (started) return
-  started = true
 
   let rows = await coreApi.xp.all()
   if (rows.length === 0) {
@@ -67,6 +66,8 @@ export async function startXPSync(): Promise<void> {
   xpManager.hydrate({ totalXP: transactions.reduce((sum, t) => sum + t.amount, 0), transactions })
   useXPStore.getState().refresh()
 
+  // Only mark as started once loading worked, so a failed start can be retried
+  started = true
   xpManager.onXPChange((event) => {
     const t = event.transaction
     if (!t || t.id === 'hydrate' || t.id === 'reset' || persisted.has(t.id) || t.amount === 0) return
