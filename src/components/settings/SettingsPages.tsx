@@ -13,6 +13,7 @@ import {
   RotateCcw
 } from 'lucide-react'
 import { useSettingsStore } from '@/store/settings-store'
+import { toast } from '@/components/toast'
 import { useThemeStore } from '@/store/theme-store'
 import { SettingsSection } from './SettingsSection'
 import { SettingsRow } from './SettingsRow'
@@ -522,12 +523,15 @@ export function BackupSettings() {
         </SettingsRow>
       </SettingsSection>
 
-      <SettingsSection title="Manual" description="Manual backup operations">
+      <SettingsSection
+        title="Manual"
+        description="One-click backup and restore arrive in a later update"
+      >
         <div className="flex gap-2">
-          <SettingsButton onClick={() => console.log('[Settings] Backup now')}>
+          <SettingsButton disabled>
             <Download className="h-3.5 w-3.5" /> Backup Now
           </SettingsButton>
-          <SettingsButton variant="outline" onClick={() => console.log('[Settings] Restore')}>
+          <SettingsButton variant="outline" disabled>
             <Upload className="h-3.5 w-3.5" /> Restore
           </SettingsButton>
         </div>
@@ -731,13 +735,21 @@ export function DeveloperSettings() {
 
       <SettingsSection title="Actions" description="Developer quick actions">
         <div className="flex flex-wrap gap-2">
-          <SettingsButton variant="outline" onClick={() => console.log('[Dev] Clear cache')} disabled={disabled}>
+          <SettingsButton
+            variant="outline"
+            onClick={async () => {
+              const removed = await window.ascendant?.storage.clearCache()
+              toast.success(`Cache cleared (${removed ?? 0} file(s) removed)`)
+            }}
+            disabled={disabled}
+          >
             <Trash2 className="h-3.5 w-3.5" /> Clear Cache
           </SettingsButton>
-          <SettingsButton variant="outline" onClick={() => console.log('[Dev] Export logs')} disabled={disabled}>
-            <Download className="h-3.5 w-3.5" /> Export Logs
-          </SettingsButton>
-          <SettingsButton variant="outline" onClick={() => console.log('[Dev] Open DevTools')} disabled={disabled}>
+          <SettingsButton
+            variant="outline"
+            onClick={() => window.ascendant?.app.toggleDevTools()}
+            disabled={disabled}
+          >
             <Code2 className="h-3.5 w-3.5" /> Open DevTools
           </SettingsButton>
         </div>

@@ -25,8 +25,6 @@
 import { useState, useCallback } from 'react'
 import { cn } from '@/utils/cn'
 import { TopBarBreadcrumbs } from './TopBarBreadcrumbs'
-import { TopBarSearch } from './TopBarSearch'
-import { TopBarQuickActions } from './TopBarQuickActions'
 import { TopBarThemeSwitcher } from './TopBarThemeSwitcher'
 import { TopBarCommandPalette } from './TopBarCommandPalette'
 import { TopBarNotifications } from './TopBarNotifications'
@@ -47,10 +45,6 @@ interface TopBarProps {
   avatar?: string
   /** Callback when a breadcrumb is clicked */
   onBreadcrumbNavigate?: (item: BreadcrumbItem) => void
-  /** Callback when search changes */
-  onSearchChange?: (value: string) => void
-  /** Callback when search is submitted */
-  onSearchSubmit?: (value: string) => void
   /** Callback when command palette is triggered */
   onCommandPalette?: () => void
   /** Callback when profile is clicked */
@@ -84,8 +78,6 @@ export function TopBar({
   userEmail,
   avatar,
   onBreadcrumbNavigate,
-  onSearchChange,
-  onSearchSubmit,
   onCommandPalette,
   onProfileClick,
   onSettingsClick,
@@ -133,20 +125,11 @@ export function TopBar({
 
       {/* Right section: Actions */}
       <div className="flex items-center gap-1.5">
-        {/* Global Search */}
-        <TopBarSearch
-          onChange={onSearchChange}
-          onSubmit={onSearchSubmit}
-        />
-
-        {/* Command Palette */}
+        {/* Global search (opens the search dialog) */}
         <TopBarCommandPalette onClick={onCommandPalette} />
 
         {/* Divider */}
         <div className="mx-1 h-5 w-px bg-border/30" />
-
-        {/* Quick Actions */}
-        <TopBarQuickActions />
 
         {/* Theme Switcher */}
         <TopBarThemeSwitcher />

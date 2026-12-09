@@ -52,11 +52,6 @@ export function SidebarItem({
     setActiveItem(item.id)
     addRecentItem(item.id)
 
-    if (item.href) {
-      // Navigation will be handled by the router later
-      console.log(`[Sidebar] Navigate to: ${item.href}`)
-    }
-
     onClick?.(item)
   }, [item, setActiveItem, addRecentItem, onClick])
 

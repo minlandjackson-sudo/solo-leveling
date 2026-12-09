@@ -29,7 +29,7 @@ import type { SearchResult } from '@/types/search'
 const KEYBOARD_SHORTCUT = 'k'
 
 /**
- * Global keyboard shortcut listener (⌘K / Ctrl+K).
+ * Global keyboard shortcut listener (Ctrl+K).
  */
 function useKeyboardShortcut(onOpen: () => void) {
   useEffect(() => {

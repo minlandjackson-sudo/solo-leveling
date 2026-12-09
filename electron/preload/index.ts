@@ -114,7 +114,8 @@ const api = {
   app: {
     getInfo: (): Promise<AppInfo> => ipcRenderer.invoke('app:get-info'),
     getVersion: (): Promise<string> => ipcRenderer.invoke('app:get-version'),
-    relaunch: (): Promise<void> => ipcRenderer.invoke('app:relaunch')
+    relaunch: (): Promise<void> => ipcRenderer.invoke('app:relaunch'),
+    toggleDevTools: (): Promise<void> => ipcRenderer.invoke('app:toggle-devtools')
   },
 
   /**

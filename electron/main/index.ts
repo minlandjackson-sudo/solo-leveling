@@ -242,6 +242,10 @@ function registerIpcHandlers(): void {
 
   ipcMain.handle('app:get-version', (): string => app.getVersion())
 
+  ipcMain.handle('app:toggle-devtools', () => {
+    mainWindow?.webContents.toggleDevTools()
+  })
+
   ipcMain.handle('app:relaunch', () => {
     app.relaunch()
     app.quit()
