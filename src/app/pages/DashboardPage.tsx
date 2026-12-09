@@ -1,46 +1,30 @@
 /**
- * Ascendant - Home dashboard: a greeting and a grid of live widgets
+ * Ascendant - Dashboard: a grid of live widgets
  * that can be rearranged, hidden and restored.
  */
 
 import { useState } from 'react'
 import { Check, LayoutGrid, RotateCcw } from 'lucide-react'
 import { WidgetGrid } from '@/components/dashboard/WidgetGrid'
-import { usePlayer, useXPStore } from '@/modules/player'
+import { useXPStore } from '@/modules/player'
 import { useAppearanceStore } from '@/store/appearance-store'
 import { cn } from '@/utils/cn'
 
-function greeting(hour: number): string {
-  if (hour < 5) return 'Burning the midnight oil'
-  if (hour < 12) return 'Good morning'
-  if (hour < 18) return 'Good afternoon'
-  return 'Good evening'
-}
-
 export function DashboardPage() {
-  const { profile } = usePlayer()
   const dailyXP = useXPStore((s) => s.dailyXP)
   const resetWidgets = useAppearanceStore((s) => s.resetWidgets)
   const [editing, setEditing] = useState(false)
-
-  const now = new Date()
-  const name = profile?.displayName?.split(' ')[0]
 
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
-            {now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}
-          </p>
-          <h1 className="mt-1 text-3xl font-bold text-foreground">
-            {greeting(now.getHours())}
-            {name ? `, ${name}` : ''}.
-          </h1>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">Overview</p>
+          <h1 className="mt-1 text-3xl font-bold text-foreground">Dashboard</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {dailyXP > 0
-              ? `You've earned ${dailyXP.toLocaleString()} XP today. Keep the momentum.`
-              : 'No XP yet today. Every level starts with one small win.'}
+              ? `${dailyXP.toLocaleString()} XP earned today. Arrange these widgets with Customize.`
+              : 'Your stats at a glance. Arrange these widgets with Customize.'}
           </p>
         </div>
 

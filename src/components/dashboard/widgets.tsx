@@ -343,7 +343,7 @@ export function ProfileWidget() {
 
 export function JumpWidget() {
   const navigate = useNavigate()
-  const routes = APP_ROUTES.filter((route) => route.id !== 'dashboard' && !route.badge)
+  const routes = APP_ROUTES.filter((route) => route.id !== 'dashboard' && route.id !== 'home' && !route.badge)
 
   return (
     <>

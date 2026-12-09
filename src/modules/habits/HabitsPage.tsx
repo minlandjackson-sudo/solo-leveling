@@ -71,7 +71,7 @@ function NewHabitDialog({ open, onClose }: { open: boolean; onClose: () => void 
   )
 }
 
-function CheckInDialog({ habit, onClose }: { habit: HabitWithStats | null; onClose: () => void }) {
+export function CheckInDialog({ habit, onClose }: { habit: HabitWithStats | null; onClose: () => void }) {
   const checkInHabit = useCoreStore((s) => s.checkInHabit)
   const [note, setNote] = useState('')
   const [error, setError] = useState<string | null>(null)

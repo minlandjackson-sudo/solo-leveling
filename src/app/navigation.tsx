@@ -9,6 +9,7 @@ import type { ComponentType, ReactElement } from 'react'
 import {
   BarChart3,
   BookOpen,
+  Home,
   Repeat2,
   Target,
   Timer,
@@ -23,6 +24,7 @@ import {
   UserCheck
 } from 'lucide-react'
 import { DashboardPage } from '@/app/pages/DashboardPage'
+import { HomePage } from '@/modules/home/HomePage'
 import { ComingSoonPage } from '@/app/pages/ComingSoonPage'
 import { PlayerDashboardPage, PlayerLevelingPage, AchievementsPage } from '@/modules/player/pages'
 import { IdentityPage } from '@/modules/identity/pages'
@@ -49,9 +51,17 @@ export interface AppRoute {
 
 export const APP_ROUTES: AppRoute[] = [
   {
+    id: 'home',
+    label: 'Home',
+    path: '/',
+    icon: Home,
+    element: <HomePage />,
+    section: 'today'
+  },
+  {
     id: 'dashboard',
     label: 'Dashboard',
-    path: '/',
+    path: '/dashboard',
     icon: LayoutDashboard,
     element: <DashboardPage />,
     section: 'today'

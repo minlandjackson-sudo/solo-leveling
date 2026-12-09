@@ -12,7 +12,7 @@ export function TopNavLayout({ shell }: { shell: ShellContext }) {
   return (
     <div className="flex h-screen flex-col overflow-hidden">
       <header className="chrome-surface z-40 flex h-14 shrink-0 items-center gap-4 border-b border-border/50 px-4">
-        <button onClick={() => shell.go('/')} className="flex shrink-0 items-center gap-2.5" aria-label="Dashboard">
+        <button onClick={() => shell.go('/')} className="flex shrink-0 items-center gap-2.5" aria-label="Home">
           <AscendantLogo size={30} />
           <span className="font-display text-[15px] font-semibold tracking-tight text-foreground">Ascendant</span>
         </button>

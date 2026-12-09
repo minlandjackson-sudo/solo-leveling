@@ -15,7 +15,7 @@ export function RailLayout({ shell }: { shell: ShellContext }) {
         aria-label="Main navigation"
         className="chrome-surface z-40 flex w-[68px] flex-col items-center border-r border-border/50 py-3"
       >
-        <button onClick={() => shell.go('/')} aria-label="Dashboard" className="mb-4">
+        <button onClick={() => shell.go('/')} aria-label="Home" className="mb-4">
           <AscendantLogo size={34} />
         </button>
 

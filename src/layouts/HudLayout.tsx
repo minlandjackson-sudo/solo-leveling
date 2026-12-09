@@ -78,7 +78,7 @@ export function HudLayout({ shell }: { shell: ShellContext }) {
     <div className="flex h-screen flex-col overflow-hidden">
       <header className="chrome-surface z-40 flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border/50 px-4">
         <div className="flex min-w-0 items-center gap-3">
-          <button onClick={() => shell.go('/')} aria-label="Dashboard">
+          <button onClick={() => shell.go('/')} aria-label="Home">
             <AscendantLogo size={30} />
           </button>
           <div className="min-w-0">
