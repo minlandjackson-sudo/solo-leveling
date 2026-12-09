@@ -127,7 +127,7 @@ const initialState: CollectionsState = {
 
 export const useCollectionsStore = create<CollectionsStore>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       ...initialState,
 
       loadInventory: async () => {

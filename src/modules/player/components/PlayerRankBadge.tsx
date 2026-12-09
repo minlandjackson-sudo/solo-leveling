@@ -92,7 +92,7 @@ export const PlayerRankBadge: FC<PlayerRankBadgeProps> = ({
         borderColor: `hsl(${hsl} / 0.4)`,
         ...(isShimmer ? {} : { backgroundColor: `hsl(${hsl} / 0.1)` }),
         boxShadow: `0 0 12px hsl(${hsl} / 0.2)`,
-        '--rank-color': hsl
+        ['--rank-color' as string]: hsl
       }}
       data-rank-theme={theme}
       title={`${name} (Level ${rank?.minLevel ?? 1}+)`}

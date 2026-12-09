@@ -54,3 +54,8 @@ electron-builder.yaml
 # Temporary files
 *.tmp
 *.temp
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+*.db-journal

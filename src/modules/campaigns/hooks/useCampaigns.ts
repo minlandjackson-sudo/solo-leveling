@@ -17,7 +17,6 @@
 
 import { useCallback, useEffect } from 'react'
 import { useCampaignsStore } from '../store'
-import type { CampaignFilterStatus, CampaignFilterDifficulty } from '../types'
 import { campaignService } from '../services'
 
 export function useCampaigns() {

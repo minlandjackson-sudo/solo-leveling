@@ -130,7 +130,6 @@ function setupListeners(): void {
     timelineManager.recordEvent(timelineEvent)
 
     if (rankChanged && newRank) {
-      currentRankId = newRank.id
       const rankEvent = toTimelineEvent(
         'rank_up',
         `Promoted to ${newRank.name}`,

@@ -49,7 +49,8 @@ import type {
   CategoryAggregations,
   StatisticAggregation,
   AggregationType,
-  StatisticDataPoint
+  StatisticDataPoint,
+  StatisticCategory
 } from '../types'
 import { STATISTIC_CATEGORIES, STATISTIC_CATEGORY_MAP } from '../constants'
 import {
@@ -62,7 +63,7 @@ import {
 // Configuration
 // -----------------------------------------------------------------------------
 
-const DEFAULT_CONFIG: StatisticsManagerConfig = {
+const DEFAULT_CONFIG: Required<StatisticsManagerConfig> = {
   maxEntriesPerProvider: 1000,
   defaultLimit: 50,
   enableAutoTracking: true
@@ -75,7 +76,7 @@ const DEFAULT_CONFIG: StatisticsManagerConfig = {
 export class StatisticsManager {
   private providers = new Map<string, StatisticProvider>()
   private listeners = new Set<(event: StatisticEvent) => void>()
-  private config: StatisticsManagerConfig
+  private config: Required<StatisticsManagerConfig>
 
   constructor(config: StatisticsManagerConfig = {}) {
     this.config = { ...DEFAULT_CONFIG, ...config }

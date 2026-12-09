@@ -24,7 +24,8 @@ export const TimelineFilters: FC<TimelineFiltersProps> = ({
   sourceIds = [],
   className
 }) => {
-  const { filter, setTypeFilter, setDateRange, resetFilters, categories } = useTimeline()
+  const { filter, setTypeFilter, setDateRange, setSourceFilter, resetFilters, categories } =
+    useTimeline()
 
   const selectedTypes = filter.types ?? []
 
@@ -97,7 +98,7 @@ export const TimelineFilters: FC<TimelineFiltersProps> = ({
             value={filter.sources ?? []}
             onChange={(e) => {
               const selected = Array.from(e.target.selectedOptions).map((o) => o.value)
-              useTimeline.getState().setSourceFilter(selected)
+              setSourceFilter(selected)
             }}
             className="rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground"
           >

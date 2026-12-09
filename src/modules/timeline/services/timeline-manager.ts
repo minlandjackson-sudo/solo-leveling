@@ -48,7 +48,8 @@ import type {
   TimelineQueryResult,
   TimelineManagerConfig,
   TimelineStats,
-  TimelineEventType
+  TimelineEventType,
+  TimelineCategory
 } from '../types'
 import { TIMELINE_CATEGORIES, TIMELINE_CATEGORY_MAP } from '../constants'
 import {
@@ -60,7 +61,7 @@ import {
 // Configuration
 // -----------------------------------------------------------------------------
 
-const DEFAULT_CONFIG: TimelineManagerConfig = {
+const DEFAULT_CONFIG: Required<TimelineManagerConfig> = {
   defaultLimit: 20,
   maxEventsPerProvider: 5000,
   deduplicate: true
@@ -74,7 +75,7 @@ export class TimelineManager {
   private providers = new Map<string, TimelineProvider>()
   private events: TimelineEvent[] = []
   private listeners = new Set<(event: TimelineEvent) => void>()
-  private config: TimelineManagerConfig
+  private config: Required<TimelineManagerConfig>
 
   constructor(config: TimelineManagerConfig = {}) {
     this.config = { ...DEFAULT_CONFIG, ...config }

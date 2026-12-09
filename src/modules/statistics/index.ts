@@ -20,7 +20,6 @@ export {
   STATISTIC_CATEGORIES,
   STATISTIC_CATEGORY_MAP
 } from './constants'
-export type { StatisticCategory } from './constants'
 
 // -----------------------------------------------------------------------------
 // Types

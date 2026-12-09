@@ -20,8 +20,7 @@ import type {
   AchievementDefinition,
   AchievementEventType,
   AchievementProgress,
-  AchievementState,
-  AchievementUnlockEvent
+  AchievementState
 } from '../types'
 import type { ID } from '@/types'
 

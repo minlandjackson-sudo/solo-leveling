@@ -20,7 +20,6 @@ export {
   TIMELINE_CATEGORIES,
   TIMELINE_CATEGORY_MAP
 } from './constants'
-export type { TimelineCategory } from './constants'
 
 // -----------------------------------------------------------------------------
 // Types

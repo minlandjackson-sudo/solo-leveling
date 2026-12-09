@@ -134,13 +134,13 @@ export function AvatarCustomization({ isOpen, onClose, className }: AvatarCustom
                   Slots
                 </p>
                 <div className="flex flex-col gap-1">
-                  {slots.map((slot: string) => {
-                    const meta = cosmeticAssetRegistry.getSlotMeta(slot as any)
+                  {slots.map((slot) => {
+                    const meta = cosmeticAssetRegistry.getSlotMeta(slot)
                     const equipped = loadout[slot as keyof typeof loadout]
                     return (
                       <button
                         key={slot}
-                        onClick={() => selectSlot(slot as any)}
+                        onClick={() => selectSlot(slot)}
                         className={cn(
                           'flex items-center gap-2 rounded-lg px-2 py-2 text-left text-xs transition-colors',
                           selectedSlot === slot

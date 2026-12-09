@@ -5,7 +5,14 @@
  * Persists via the same storage bridge as the player profile.
  */
 
-import type { AvatarLoadout, CosmeticUnlocks, CosmeticAsset, CosmeticUpdateEvent, CosmeticProgress } from '../types'
+import type {
+  AvatarLoadout,
+  CosmeticUnlocks,
+  CosmeticAsset,
+  CosmeticUpdateEvent,
+  CosmeticProgress,
+  CosmeticSlot
+} from '../types'
 import { DEFAULT_AVATAR_LOADOUT } from '../types'
 import { cosmeticAssetRegistry } from '../constants/cosmetics'
 
@@ -53,8 +60,8 @@ export class CosmeticService {
     return cosmeticAssetRegistry.getById(id)
   }
 
-  getAssetsBySlot(slot: string): CosmeticAsset[] {
-    return cosmeticAssetRegistry.getBySlot(slot as any)
+  getAssetsBySlot(slot: CosmeticSlot): CosmeticAsset[] {
+    return cosmeticAssetRegistry.getBySlot(slot)
   }
 
   getAllAssets(): CosmeticAsset[] {
@@ -77,12 +84,14 @@ export class CosmeticService {
     return {
       totalAssets: all.length,
       unlockedCount: unlocked.length,
-      bySlot: bySlot as any,
-      byRarity: byRarity as any
+      bySlot: bySlot as CosmeticProgress['bySlot'],
+      byRarity: byRarity as CosmeticProgress['byRarity']
     }
   }
 
-  hydrateFromProfile(profile: any): void {
+  hydrateFromProfile(
+    profile: { avatarLoadout?: Partial<AvatarLoadout>; cosmeticUnlocks?: Partial<CosmeticUnlocks> } | null
+  ): void {
     if (profile?.avatarLoadout) {
       this.currentLoadout = { ...DEFAULT_AVATAR_LOADOUT, ...profile.avatarLoadout }
     }

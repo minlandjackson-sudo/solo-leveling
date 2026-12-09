@@ -217,7 +217,7 @@ export default function IdentityPage() {
           >
             <h3 className="text-sm font-semibold text-foreground">Delete Entry</h3>
             <p className="mt-2 text-xs text-muted-foreground">
-              Are you sure you want to delete "{deleteConfirm.entry.title || 'Untitled'}"? This action cannot be undone.
+              Are you sure you want to delete &ldquo;{deleteConfirm.entry.title || 'Untitled'}&rdquo;? This action cannot be undone.
             </p>
             <div className="mt-4 flex items-center justify-end gap-2">
               <button

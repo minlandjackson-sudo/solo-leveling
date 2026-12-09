@@ -10,13 +10,7 @@ export { TimelineFilters } from './TimelineFilters'
 export { TimelineSearch } from './TimelineSearch'
 export { TimelineList } from './TimelineList'
 
-export type {
-  TimelineDashboardProps,
-  TimelineEventCardProps,
-  TimelineFiltersProps,
-  TimelineSearchProps,
-  TimelineListProps
-} from './TimelineDashboard'
+export type { TimelineDashboardProps } from './TimelineDashboard'
 export type { TimelineEventCardProps } from './TimelineEventCard'
 export type { TimelineFiltersProps } from './TimelineFilters'
 export type { TimelineSearchProps } from './TimelineSearch'

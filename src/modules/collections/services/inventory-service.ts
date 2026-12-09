@@ -25,13 +25,12 @@
  * ```
  */
 
-import type { ID, ISODateString } from '@/types'
+import type { ID } from '@/types'
 import type {
   CollectionCategoryId,
   CollectionFavorites,
   CollectionItem,
   CollectionProgress,
-  CollectionRarity,
   CollectionState,
   CollectionUnlocks,
   CollectionUpdateEvent

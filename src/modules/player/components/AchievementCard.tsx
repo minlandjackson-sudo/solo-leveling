@@ -22,7 +22,6 @@ import {
   Flame,
   BookOpen,
   Timer,
-  CalendarCheck,
   Briefcase,
   Wallet,
   Heart,

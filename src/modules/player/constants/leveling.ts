@@ -13,7 +13,7 @@
  */
 
 import { XP_CONFIG } from '@/config/app.config'
-import type { RankAnimation } from '@/modules/player/types'
+import type { PlayerRank } from '@/modules/player/types'
 
 // -----------------------------------------------------------------------------
 // Leveling
@@ -33,7 +33,7 @@ export const BASE_XP = XP_CONFIG.baseXP
 // -----------------------------------------------------------------------------
 
 /** Rank tiers a player advances through as they level up */
-export const PLAYER_RANKS = [
+export const PLAYER_RANKS: PlayerRank[] = [
   {
     id: 'e-rank',
     name: 'E-Rank',
@@ -44,7 +44,7 @@ export const PLAYER_RANKS = [
     unlocks: ['Daily Quests', 'Hunter Chat Access', 'Basic Inventory'],
     rankColor: '0 0% 65%',
     rankTheme: 'muted',
-    rankAnimation: 'none' as RankAnimation,
+    rankAnimation: 'none',
     badge: { icon: 'shield', label: 'E' }
   },
   {
@@ -57,7 +57,7 @@ export const PLAYER_RANKS = [
     unlocks: ['D-Rank Gate Access', 'Team Formation', 'Basic Crafting'],
     rankColor: '142 71% 45%',
     rankTheme: 'secondary',
-    rankAnimation: 'float' as RankAnimation,
+    rankAnimation: 'float',
     badge: { icon: 'shield', label: 'D' }
   },
   {
@@ -70,7 +70,7 @@ export const PLAYER_RANKS = [
     unlocks: ['C-Rank Gate Access', 'Skill Tree Expansion', 'Guild Recruitment'],
     rankColor: '199 89% 48%',
     rankTheme: 'primary',
-    rankAnimation: 'pulse-border' as RankAnimation,
+    rankAnimation: 'pulse-border',
     badge: { icon: 'shield', label: 'C' }
   },
   {
@@ -83,7 +83,7 @@ export const PLAYER_RANKS = [
     unlocks: ['B-Rank Gate Access', 'Hunter Association Requests', 'Elite Dungeons'],
     rankColor: '262 83% 58%',
     rankTheme: 'accent',
-    rankAnimation: 'shimmer' as RankAnimation,
+    rankAnimation: 'shimmer',
     badge: { icon: 'shield', label: 'B' }
   },
   {
@@ -96,7 +96,7 @@ export const PLAYER_RANKS = [
     unlocks: ['A-Rank Gate Access', 'Association Quests', 'Shadow Army Command'],
     rankColor: '330 81% 60%',
     rankTheme: 'destructive',
-    rankAnimation: 'breathe' as RankAnimation,
+    rankAnimation: 'breathe',
     badge: { icon: 'shield', label: 'A' }
   },
   {
@@ -109,7 +109,7 @@ export const PLAYER_RANKS = [
     unlocks: ['S-Rank Gate Access', 'National Defense Contracts', 'Shadow Monarch Legacy'],
     rankColor: '45 93% 47%',
     rankTheme: 'primary',
-    rankAnimation: 'glow-pulse' as RankAnimation,
+    rankAnimation: 'glow-pulse',
     badge: { icon: 'star', label: 'S' }
   },
   {
@@ -122,7 +122,7 @@ export const PLAYER_RANKS = [
     unlocks: ['SS-Rank Gate Access', 'Monarch-level Contracts', 'Dimension Rift Mastery'],
     rankColor: '25 95% 53%',
     rankTheme: 'accent',
-    rankAnimation: 'float' as RankAnimation,
+    rankAnimation: 'float',
     badge: { icon: 'zap', label: 'SS' }
   },
   {
@@ -135,7 +135,7 @@ export const PLAYER_RANKS = [
     unlocks: ['SSS-Rank Gate Access', 'Global Defense Council', 'Ancient Power Awakening'],
     rankColor: '0 84% 60%',
     rankTheme: 'destructive',
-    rankAnimation: 'pulse-border' as RankAnimation,
+    rankAnimation: 'pulse-border',
     badge: { icon: 'flame', label: 'SSS' }
   },
   {
@@ -148,7 +148,7 @@ export const PLAYER_RANKS = [
     unlocks: ['National Level Gates', 'Global Hunter Council Seat', 'Shadow Army General Command'],
     rankColor: '0 72% 51%',
     rankTheme: 'destructive',
-    rankAnimation: 'shimmer' as RankAnimation,
+    rankAnimation: 'shimmer',
     badge: { icon: 'trophy', label: 'NTL' }
   },
   {
@@ -161,7 +161,7 @@ export const PLAYER_RANKS = [
     unlocks: ['Monarch Gates', 'Shadow Monarch Title', 'Reality Warping'],
     rankColor: '270 95% 60%',
     rankTheme: 'primary',
-    rankAnimation: 'breathe' as RankAnimation,
+    rankAnimation: 'breathe',
     badge: { icon: 'crown', label: 'MON' }
   },
   {
@@ -174,10 +174,10 @@ export const PLAYER_RANKS = [
     unlocks: ['All Gates Unlocked', 'System Control Panel', 'Creator Status'],
     rankColor: '45 100% 70%',
     rankTheme: 'primary',
-    rankAnimation: 'glow-pulse' as RankAnimation,
+    rankAnimation: 'glow-pulse',
     badge: { icon: 'sparkles', label: 'DIV' }
   }
-] as const
+]
 
 // -----------------------------------------------------------------------------
 // Class Tiers (Progression path)

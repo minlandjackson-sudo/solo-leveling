@@ -24,7 +24,7 @@ export function useIdentitySearch() {
   const searchQuery = useIdentityStore((s) => s.searchQuery)
   const setSearchQuery = useIdentityStore((s) => s.setSearchQuery)
 
-  const sections = document?.sections ?? []
+  const sections = useMemo(() => document?.sections ?? [], [document])
 
   // Filtered sections derived from the query
   const filteredSections = useMemo(

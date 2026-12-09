@@ -5,4 +5,3 @@
  */
 
 export { TIMELINE_CATEGORIES, TIMELINE_CATEGORY_MAP } from './categories'
-export type { TimelineCategory } from './categories'

@@ -65,6 +65,7 @@ export type {
   AchievementCategory,
   AchievementDifficulty,
   AchievementDifficultyInfo,
+  AchievementRarity,
   AchievementRarityInfo,
   AchievementEventType,
   AchievementRequirement,

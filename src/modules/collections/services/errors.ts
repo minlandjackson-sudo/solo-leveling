@@ -6,8 +6,8 @@
 
 /** Base error for the collections inventory service */
 export class InventoryServiceError extends Error {
-  constructor(message: string) {
-    super(message)
+  constructor(message: string, cause?: unknown) {
+    super(message, cause === undefined ? undefined : { cause })
     this.name = 'InventoryServiceError'
   }
 }

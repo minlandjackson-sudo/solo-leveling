@@ -18,7 +18,6 @@ import { persist } from 'zustand/middleware'
 import type { ID } from '@/types'
 import type {
   Achievement,
-  AchievementCategoryId,
   AchievementDefinition,
   AchievementEventType,
   AchievementProgress,

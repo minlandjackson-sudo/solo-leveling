@@ -50,6 +50,17 @@ import {
 } from './app.config'
 import { dbConfig } from './env'
 
+/** Optional config bridge a future main-process config store can expose */
+interface ConfigBridge {
+  get(): Promise<ConfigSnapshot>
+  getEntries(): Promise<ConfigEntry[]>
+  set(key: ConfigKey, value: unknown): Promise<ConfigUpdateResult>
+  resetAll(): Promise<ConfigUpdateResult>
+  onChange(
+    callback: (event: { keys: string[]; values: Record<string, unknown>; source: string }) => void
+  ): () => void
+}
+
 // -----------------------------------------------------------------------------
 // Fallback defaults (used when IPC is unavailable)
 // -----------------------------------------------------------------------------
@@ -152,7 +163,7 @@ class ConfigManager {
       try {
         const snapshot = await ipc.get()
         const entries = await ipc.getEntries()
-        this.entries = new Map(entries.map((e: { key: string; value: unknown }) => [e.key, e as ConfigEntry]))
+        this.entries = new Map(entries.map((e) => [e.key, e]))
         setConfigSnapshot(snapshot as ConfigSnapshot)
         this.registerIPCEventListener()
       } catch (error) {
@@ -390,8 +401,10 @@ class ConfigManager {
   // Internals
   // ---------------------------------------------------------------------------
 
-  private getIPC() {
-    return typeof window !== 'undefined' ? (window.soloLeveling as any)?.config ?? null : null
+  private getIPC(): ConfigBridge | null {
+    if (typeof window === 'undefined') return null
+    const bridge = window.soloLeveling as unknown as { config?: ConfigBridge } | undefined
+    return bridge?.config ?? null
   }
 
   private assertInitialized(): void {
