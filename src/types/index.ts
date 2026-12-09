@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Shared Type Definitions
+ * Ascendant - Shared Type Definitions
  *
  * This file contains shared TypeScript types and interfaces used across
  * the renderer process. Domain-specific types will be added in their
@@ -31,19 +31,13 @@ export type Timestamp = number
 
 /** Available application themes */
 export enum Theme {
-  Dark = 'dark',
-  Light = 'light',
-  ShadowMonarch = 'shadow-monarch',
-  Cyber = 'cyber',
-  Emerald = 'emerald',
-  RoyalGold = 'royal-gold',
+  Obsidian = 'obsidian',
+  Aurum = 'aurum',
   Crimson = 'crimson',
-  Forest = 'forest',
-  Ocean = 'ocean',
-  Galaxy = 'galaxy',
-  Ice = 'ice',
-  Sunset = 'sunset',
-  Midnight = 'midnight'
+  VoidViolet = 'void-violet',
+  Emerald = 'emerald',
+  Monochrome = 'monochrome',
+  Arctic = 'arctic'
 }
 
 /** Difficulty modes affecting XP multipliers and quest complexity */

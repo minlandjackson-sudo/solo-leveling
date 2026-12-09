@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player XP Types
+ * Ascendant - Player XP Types
  *
  * XP transaction, source, and multiplier types
  * for the XP economy system.

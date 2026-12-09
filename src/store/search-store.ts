@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Global Search Store
+ * Ascendant - Global Search Store
  *
  * Zustand store managing the global search dialog state.
  * Coordinates query input, results, category filtering, recent searches,
@@ -263,7 +263,7 @@ export const useSearchStore = create<SearchStore>()(
       }
     }),
     {
-      name: 'solo-leveling-search-store',
+      name: 'ascendant-search-store',
       partialize: (state) => ({
         recentSearches: state.recentSearches
       })

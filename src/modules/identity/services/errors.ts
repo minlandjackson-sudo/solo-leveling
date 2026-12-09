@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Service Errors
+ * Ascendant - Identity Service Errors
  *
  * Domain-specific error types for the identity service layer.
  */

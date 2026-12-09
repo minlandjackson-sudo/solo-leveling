@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Achievement Types
+ * Ascendant - Player Achievement Types
  *
  * Complete type system for the Achievement System.
  * All achievement content is configuration-driven (see

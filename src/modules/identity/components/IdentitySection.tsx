@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - IdentitySection Component
+ * Ascendant - IdentitySection Component
  *
  * Renders a single identity section with its header, metadata,
  * entry cards, empty state, and add button.

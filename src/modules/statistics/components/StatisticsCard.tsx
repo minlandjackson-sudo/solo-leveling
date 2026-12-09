@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - StatisticsCard Component
+ * Ascendant - StatisticsCard Component
  *
  * Displays a single statistic value with label and optional trend.
  */

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Timeline Provider
+ * Ascendant - Player Timeline Provider
  *
  * Contributes player-related events to the timeline system.
  * Converts existing player module events (level ups, rank ups,
@@ -130,7 +130,6 @@ function setupListeners(): void {
     timelineManager.recordEvent(timelineEvent)
 
     if (rankChanged && newRank) {
-      currentRankId = newRank.id
       const rankEvent = toTimelineEvent(
         'rank_up',
         `Promoted to ${newRank.name}`,

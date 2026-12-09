@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - CollectionCategorySection Component
+ * Ascendant - CollectionCategorySection Component
  * Section header + grid for a single collection category.
  */
 import type { FC } from 'react'

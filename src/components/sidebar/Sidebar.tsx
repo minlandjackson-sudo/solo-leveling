@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Main Sidebar Component
+ * Ascendant - Main Sidebar Component
  *
  * The primary navigation sidebar for the application.
  * Features:
@@ -29,6 +29,7 @@
 
 import { useCallback, useMemo, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { AscendantLogo } from '@/components/brand/AscendantLogo'
 import { cn } from '@/utils/cn'
 import { useSidebarStore } from '@/store/sidebar-store'
 import { SidebarSearch } from './SidebarSearch'
@@ -178,8 +179,8 @@ export function Sidebar({
     <motion.aside
       ref={sidebarRef}
       className={cn(
-        'relative flex flex-col overflow-hidden bg-background',
-        'border-r border-border/30',
+        'chrome-surface relative flex flex-col overflow-hidden',
+        'border-r border-border/50',
         'z-50',
         className
       )}
@@ -202,9 +203,7 @@ export function Sidebar({
         {logo ? (
           <div className="flex-shrink-0">{logo}</div>
         ) : (
-          <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary/20">
-            <span className="text-lg font-bold text-primary">SL</span>
-          </div>
+          <AscendantLogo size={32} />
         )}
         {!collapsed && (
           <motion.span
@@ -213,7 +212,7 @@ export function Sidebar({
             exit={{ opacity: 0 }}
             className="truncate text-sm font-semibold text-foreground"
           >
-            {appName ?? 'SOLO LEVELING'}
+            {appName ?? 'Ascendant'}
           </motion.span>
         )}
       </div>

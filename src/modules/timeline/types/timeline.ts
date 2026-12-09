@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Types
+ * Ascendant - Timeline Types
  *
  * Core types for the timeline system.
  * Designed for dynamic event registration by future modules.

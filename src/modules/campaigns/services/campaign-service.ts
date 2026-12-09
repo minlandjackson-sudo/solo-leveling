@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Campaign Service
+ * Ascendant - Campaign Service
  *
  * The core service for the Campaigns System. Responsibilities:
  * - Maintains the in-memory campaign catalog.
@@ -7,7 +7,7 @@
  * - Filters and sorts campaigns by status, difficulty, and search query.
  * - Computes progress summaries (active, paused, completed, archived counts).
  * - Persists campaigns as JSON in the app's userData storage via the
- *   typed IPC bridge (window.soloLeveling.storage).
+ *   typed IPC bridge (window.ascendant.storage).
  * - Loads from SQLite on initialization to keep DB as the source of truth.
  * - Emits change events for the store/hooks/UI to react to.
  *
@@ -121,7 +121,7 @@ export class CampaignService {
     return withErrorHandling(async () => {
       let created: Campaign
       if (this.isDatabaseAvailable()) {
-        created = await window.soloLeveling.database.query<Campaign>('campaign.create', {
+        created = await window.ascendant.database.query<Campaign>('campaign.create', {
           input: {
             title: input.title.trim(),
             description: input.description ?? null,
@@ -165,7 +165,7 @@ export class CampaignService {
     return withErrorHandling(async () => {
       let updated: Campaign
       if (this.isDatabaseAvailable()) {
-        updated = await window.soloLeveling.database.query<Campaign>('campaign.update', {
+        updated = await window.ascendant.database.query<Campaign>('campaign.update', {
           id,
           input: {
             ...input,
@@ -192,7 +192,7 @@ export class CampaignService {
 
     return withErrorHandling(async () => {
       if (this.isDatabaseAvailable()) {
-        await window.soloLeveling.database.query<unknown>('campaign.delete', { id })
+        await window.ascendant.database.query<unknown>('campaign.delete', { id })
       }
       this.removeFromMemory(id)
       this.emit({ type: 'deleted', campaignId: id, at: new Date().toISOString() })
@@ -279,14 +279,14 @@ export class CampaignService {
    * Checks whether the storage IPC bridge is available.
    */
   private isStorageAvailable(): boolean {
-    return typeof window !== 'undefined' && Boolean(window.soloLeveling?.storage)
+    return typeof window !== 'undefined' && Boolean(window.ascendant?.storage)
   }
 
   /**
    * Checks whether the database IPC bridge is available.
    */
   private isDatabaseAvailable(): boolean {
-    return typeof window !== 'undefined' && Boolean(window.soloLeveling?.database)
+    return typeof window !== 'undefined' && Boolean(window.ascendant?.database)
   }
 
   /**
@@ -346,7 +346,7 @@ export class CampaignService {
     }
 
     try {
-      const dbCampaigns = await window.soloLeveling.database.query<Campaign[]>(
+      const dbCampaigns = await window.ascendant.database.query<Campaign[]>(
         'campaign.list',
         { options: { take: 1000 } }
       )
@@ -383,7 +383,7 @@ export class CampaignService {
         campaigns: this.getAll(),
         version: 1
       }
-      await window.soloLeveling.storage.writeJson(
+      await window.ascendant.storage.writeJson(
         STORAGE_NAMESPACE,
         payload,
         'campaigns',
@@ -403,7 +403,7 @@ export class CampaignService {
       const all = this.getAll()
       const ids = all.map((c) => c.id)
       if (ids.length > 0 && this.isDatabaseAvailable()) {
-        await window.soloLeveling.database.query<number>('campaign.deleteMany', { ids })
+        await window.ascendant.database.query<number>('campaign.deleteMany', { ids })
       }
       this.campaigns.clear()
     } catch (error) {

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Inventory Constants
+ * Ascendant - Player Inventory Constants
  *
  * Item slot types, rarity tiers, and item category definitions
  * for the future inventory system.

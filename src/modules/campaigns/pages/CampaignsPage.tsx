@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - CampaignsPage
+ * Ascendant - CampaignsPage
  *
  * Main campaigns page: overview stats, toolbar (search/filter), and
  * campaign list/cards. Hydrates campaigns on mount.

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Settings Control Components
+ * Ascendant - Settings Control Components
  *
  * Reusable form controls for settings pages:
  * - Toggle (switch)
@@ -275,7 +275,7 @@ export function SettingsKeybind({ value, onChange, disabled }: SettingsKeybindPr
 // Button
 // ---------------------------------------------------------------------------
 interface SettingsButtonProps {
-  onClick: () => void
+  onClick?: () => void
   children: React.ReactNode
   variant?: 'default' | 'destructive' | 'outline'
   disabled?: boolean

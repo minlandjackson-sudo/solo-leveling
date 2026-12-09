@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Notification Types
+ * Ascendant - Notification Types
  *
  * Type definitions for the toast notification system.
  * These types are shared between the toast store, the useToast

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Search Recent Searches Component
+ * Ascendant - Search Recent Searches Component
  *
  * Displays a list of recent searches below the search input when
  * no query is active. Each entry can be clicked to re-run the search

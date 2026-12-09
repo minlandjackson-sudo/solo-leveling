@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Sidebar Component Barrel Exports
+ * Ascendant - Sidebar Component Barrel Exports
  *
  * This file re-exports all sidebar components and utilities
  * for convenient imports.

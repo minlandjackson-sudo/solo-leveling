@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - ESLint Configuration
+ * Ascendant - ESLint Configuration
  *
  * Enforces code quality and consistency across the entire codebase.
  * Combines TypeScript, React, and Prettier rules.
@@ -35,12 +35,15 @@ module.exports = {
   },
   rules: {
     'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-    '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    '@typescript-eslint/no-unused-vars': [
+      'error',
+      { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true }
+    ],
     '@typescript-eslint/no-explicit-any': 'warn',
     '@typescript-eslint/consistent-type-imports': 'error',
     'react/prop-types': 'off',
     'react/react-in-jsx-scope': 'off',
-    'no-console': ['warn', { allow: ['warn', 'error'] }]
+    'no-console': ['warn', { allow: ['info', 'warn', 'error'] }]
   },
   ignorePatterns: ['out', 'dist', 'node_modules', '*.config.js', '*.config.ts']
 }

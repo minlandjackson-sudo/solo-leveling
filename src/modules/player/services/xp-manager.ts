@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - XP Manager
+ * Ascendant - XP Manager
  *
  * Centralized XP management system. Other modules award XP through
  * this manager without needing to know about stores or persistence.

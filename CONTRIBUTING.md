@@ -1,18 +1,18 @@
-# Contributing to SOLO LEVELING
+# Contributing to Ascendant
 
 Thanks for your interest in contributing! This guide explains how to get set up and how to submit changes.
 
 ## Getting set up
 
 1. Fork the repository and clone your fork.
-2. Install dependencies and prepare the database:
+2. Install dependencies (this also fetches the SQLite binary for Electron):
 
    ```bash
    npm install
    cp .env.example .env
-   npm run db:generate
-   npm run db:push
    ```
+
+   The database is created and migrated automatically the first time the app starts.
 
 3. Start the app in development mode:
 
@@ -25,7 +25,7 @@ Thanks for your interest in contributing! This guide explains how to get set up 
 - Create a branch from `main` with a descriptive name, such as `feat/quest-rewards` or `fix/sidebar-collapse`.
 - Keep each pull request focused on one change.
 - Follow the existing structure: feature code lives in `src/modules/<feature>/` with its own `components`, `hooks`, `services`, `store`, `types` and `utils` folders.
-- Never commit `.env`, database files or the generated Prisma client.
+- Never commit `.env` or database files.
 
 ## Before you open a pull request
 

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - CollectionToolbar Component
+ * Ascendant - CollectionToolbar Component
  *
  * Toolbar for searching, filtering (category/rarity/status), and sorting
  * the collection grid.

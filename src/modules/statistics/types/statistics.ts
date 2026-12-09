@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Types
+ * Ascendant - Statistics Types
  *
  * Core types for the statistics system.
  * Designed for dynamic registration by future modules.

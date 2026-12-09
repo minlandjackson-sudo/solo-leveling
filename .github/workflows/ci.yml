@@ -7,22 +7,26 @@ on:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Ascendant targets Windows, so CI builds where users run it
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # better-sqlite3 ships prebuilt Windows binaries for Node 22+ only;
+          # older Node would try to compile it and needs Visual Studio
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate Prisma client
-        run: npm run db:generate
-        env:
-          DATABASE_URL: file:./ci.db
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
 
       - name: Build
         run: npm run build

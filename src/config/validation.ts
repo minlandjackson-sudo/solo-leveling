@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Configuration Validation
+ * Ascendant - Configuration Validation
  *
  * Central validation layer for configuration values.
  * Provides a registry of typed validators that can be attached

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Toast Store
+ * Ascendant - Toast Store
  *
  * Zustand store managing the toast notification queue.
  * Unlike the persistent notifications store (bell dropdown), this store is

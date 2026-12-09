@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Top Bar Component Barrel Exports
+ * Ascendant - Top Bar Component Barrel Exports
  *
  * @example
  * ```tsx
@@ -10,8 +10,6 @@
 
 export { TopBar } from './TopBar'
 export { TopBarBreadcrumbs } from './TopBarBreadcrumbs'
-export { TopBarSearch } from './TopBarSearch'
-export { TopBarQuickActions } from './TopBarQuickActions'
 export { TopBarThemeSwitcher } from './TopBarThemeSwitcher'
 export { TopBarCommandPalette } from './TopBarCommandPalette'
 export { TopBarNotifications } from './TopBarNotifications'

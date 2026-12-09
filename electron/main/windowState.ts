@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Window State Manager
+ * Ascendant - Window State Manager
  *
  * Manages window state persistence including size, position, and maximized state.
  * Handles multi-monitor scenarios by validating saved positions against current

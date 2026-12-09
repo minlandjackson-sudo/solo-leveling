@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Notifications Store
+ * Ascendant - Notifications Store
  *
  * Zustand store for managing in-app notifications.
  */
@@ -112,7 +112,7 @@ export const useNotificationsStore = create<NotificationsStore>()(
       }
     }),
     {
-      name: 'solo-leveling-notifications',
+      name: 'ascendant-notifications',
       partialize: (state) => ({
         notifications: state.notifications
       })

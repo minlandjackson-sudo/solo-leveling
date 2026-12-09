@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - IdentityDragHandle Component
+ * Ascendant - IdentityDragHandle Component
  *
  * Visual drag handle for reordering identity cards.
  * Provides up/down buttons for keyboard/touch reordering

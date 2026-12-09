@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Search Provider
+ * Ascendant - Player Search Provider
  *
  * Registers the Player module as a search provider in the global
  * search system, so player profiles, stats, and related items

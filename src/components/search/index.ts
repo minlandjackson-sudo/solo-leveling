@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Search Components Barrel Exports
+ * Ascendant - Search Components Barrel Exports
  */
 
 export { SearchDialog } from './SearchDialog'

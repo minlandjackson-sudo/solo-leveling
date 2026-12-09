@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - TimelineEventCard Component
+ * Ascendant - TimelineEventCard Component
  *
  * Displays a single timeline event with icon, timestamp, title, and description.
  */

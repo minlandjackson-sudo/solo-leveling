@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Module Pages Barrel
+ * Ascendant - Player Module Pages Barrel
  *
  * Central export point for all player-domain route pages.
  * Pages are exported as default exports for React.lazy usage.

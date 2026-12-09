@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useIdentitySearch Hook
+ * Ascendant - useIdentitySearch Hook
  *
  * Composable hook that derives filtered sections from the identity
  * store's search query. Returns filtered sections, the query, and
@@ -24,7 +24,7 @@ export function useIdentitySearch() {
   const searchQuery = useIdentityStore((s) => s.searchQuery)
   const setSearchQuery = useIdentityStore((s) => s.setSearchQuery)
 
-  const sections = document?.sections ?? []
+  const sections = useMemo(() => document?.sections ?? [], [document])
 
   // Filtered sections derived from the query
   const filteredSections = useMemo(

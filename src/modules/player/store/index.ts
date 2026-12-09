@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Module Store Barrel
+ * Ascendant - Player Module Store Barrel
  *
  * Central export point for all player-domain Zustand stores.
  */

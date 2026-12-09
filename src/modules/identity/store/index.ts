@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Module Store Barrel
+ * Ascendant - Identity Module Store Barrel
  *
  * Central export point for all identity-domain Zustand stores.
  */

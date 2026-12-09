@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useToast Hook / Toast API
+ * Ascendant - useToast Hook / Toast API
  *
  * Reusable programmatic API for creating and managing toast notifications.
  * Can be used as a React hook or via the static-style helpers:

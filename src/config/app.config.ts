@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Application Configuration
+ * Ascendant - Application Configuration
  *
  * This module defines static application-level configuration that
  * does not change at runtime. Environment-specific values are in env.ts.
@@ -12,10 +12,10 @@
  * Application metadata
  */
 export const APP_CONFIG = {
-  name: 'SOLO LEVELING',
+  name: 'Ascendant',
   version: '1.0.0',
   description: 'Transform your life into an RPG game where every action earns XP, unlocks skills, and levels up the player.',
-  author: 'SOLO LEVELING',
+  author: 'Ascendant',
   license: 'MIT'
 } as const
 
@@ -35,7 +35,7 @@ export const WINDOW_CONFIG = {
  */
 export const DATABASE_CONFIG = {
   provider: 'sqlite',
-  filename: 'solo-leveling.db'
+  filename: 'ascendant.db'
 } as const
 
 /**
@@ -91,7 +91,7 @@ export const FEATURE_FLAGS = {
  * Storage paths (relative to app userData directory)
  */
 export const STORAGE_PATHS = {
-  database: 'solo-leveling.db',
+  database: 'ascendant.db',
   userData: 'userData',
   cache: 'cache',
   exports: 'exports',

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - IdentityCard Component
+ * Ascendant - IdentityCard Component
  *
  * Reusable card for displaying a single identity entry.
  * Includes title, rich text description, tags, drag handle,

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Campaigns Store
+ * Ascendant - Campaigns Store
  *
  * Zustand store managing the Campaigns System state. Orchestrates
  * the campaign catalog, filter state, progress tracking, and
@@ -226,7 +226,7 @@ export const useCampaignsStore = create<CampaignsStore>()(
       }
     }),
     {
-      name: 'solo-leveling-campaigns-store',
+      name: 'ascendant-campaigns-store',
       partialize: (state) => ({
         searchQuery: state.searchQuery,
         activeStatus: state.activeStatus,

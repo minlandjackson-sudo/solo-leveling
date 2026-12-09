@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Module Barrel
+ * Ascendant - Identity Module Barrel
  *
  * Central export point for the entire Identity module.
  * Consumers can import from this barrel or drill into specific

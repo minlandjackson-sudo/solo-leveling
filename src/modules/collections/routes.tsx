@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Module Routes
+ * Ascendant - Collections Module Routes
  *
  * Defines the route configuration for the Collections module.
  * Pages are lazy-loaded via React.lazy for code splitting.

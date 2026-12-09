@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - ProfileImageUpload Component
+ * Ascendant - ProfileImageUpload Component
  *
  * Reusable image upload field for the player profile form.
  * Supports avatar (circle) and banner (rectangle) shapes,

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - ProfileFieldWrapper Component
+ * Ascendant - ProfileFieldWrapper Component
  *
  * Shared layout wrapper for all profile form fields.
  * Renders a label, optional description, the control,

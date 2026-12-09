@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Services Barrel
+ * Ascendant - Timeline Services Barrel
  *
  * Central export point for all timeline-domain services.
  */

@@ -1,8 +1,8 @@
 /**
- * SOLO LEVELING - Player Leveling Constants
+ * Ascendant - Player Leveling Constants
  *
  * Static configuration for the player leveling system.
- * Level thresholds, rank tiers (E → Divine), and class tiers.
+ * Level thresholds, rank tiers (E → Ascendant), and class tiers.
  *
  * All rank colors are defined in HSL format (without the hsl() wrapper)
  * to match the theme system. Never hardcode UI colors — everything
@@ -13,7 +13,7 @@
  */
 
 import { XP_CONFIG } from '@/config/app.config'
-import type { RankAnimation } from '@/modules/player/types'
+import type { PlayerRank } from '@/modules/player/types'
 
 // -----------------------------------------------------------------------------
 // Leveling
@@ -29,155 +29,155 @@ export const XP_CURVE = XP_CONFIG.xpCurve
 export const BASE_XP = XP_CONFIG.baseXP
 
 // -----------------------------------------------------------------------------
-// Player Ranks (E → Divine inspired by the Solo Leveling universe)
+// Player Ranks (E → Ascendant)
 // -----------------------------------------------------------------------------
 
 /** Rank tiers a player advances through as they level up */
-export const PLAYER_RANKS = [
+export const PLAYER_RANKS: PlayerRank[] = [
   {
     id: 'e-rank',
     name: 'E-Rank',
     minLevel: 1,
-    description: 'The lowest hunter rank. Novices begin their journey here, learning the basics of combat and mana control.',
-    requirements: ['Complete Awakening Ceremony', 'Survive first Gate encounter'],
-    rewards: ['Basic Hunter License', 'Starter Weapon Skin', '100 XP Bonus'],
-    unlocks: ['Daily Quests', 'Hunter Chat Access', 'Basic Inventory'],
+    description: 'Every journey starts here. You are building the habit of showing up — one small win at a time.',
+    requirements: ['Create your profile', 'Complete your first quest'],
+    rewards: ['Starter badge', '100 XP bonus'],
+    unlocks: ['Daily quests', 'Habit tracking', 'Journal'],
     rankColor: '0 0% 65%',
     rankTheme: 'muted',
-    rankAnimation: 'none' as RankAnimation,
+    rankAnimation: 'none',
     badge: { icon: 'shield', label: 'E' }
   },
   {
     id: 'd-rank',
     name: 'D-Rank',
     minLevel: 10,
-    description: 'A recognized hunter capable of handling low-to-mid rank Gates. Reliable and steady.',
-    requirements: ['Complete 10 D-Rank Gates', 'Reach Level 10'],
-    rewards: ['D-Rank Badge', 'Rank Upgrade Title', '500 XP Bonus'],
-    unlocks: ['D-Rank Gate Access', 'Team Formation', 'Basic Crafting'],
+    description: 'Consistency is taking shape. You complete your dailies more often than you skip them.',
+    requirements: ['Reach level 10', 'Hold a 7-day streak'],
+    rewards: ['D-Rank badge', '500 XP bonus'],
+    unlocks: ['Focus timer presets', 'Weekly review'],
     rankColor: '142 71% 45%',
     rankTheme: 'secondary',
-    rankAnimation: 'float' as RankAnimation,
+    rankAnimation: 'float',
     badge: { icon: 'shield', label: 'D' }
   },
   {
     id: 'c-rank',
-    minLevel: 20,
     name: 'C-Rank',
-    description: 'Skilled hunters trusted with mid-tier Gates. Known for tactical prowess and reliability.',
-    requirements: ['Complete 8 C-Rank Gates', 'Reach Level 20'],
-    rewards: ['C-Rank Badge', 'Advanced Skill Slot', '1,500 XP Bonus'],
-    unlocks: ['C-Rank Gate Access', 'Skill Tree Expansion', 'Guild Recruitment'],
+    minLevel: 20,
+    description: 'Reliable and disciplined. Your routines run without much willpower and your focus sessions are getting longer.',
+    requirements: ['Reach level 20', 'Log 20 hours of focus'],
+    rewards: ['C-Rank badge', 'Extra skill point', '1,500 XP bonus'],
+    unlocks: ['Skill tree branches', 'Custom challenges'],
     rankColor: '199 89% 48%',
     rankTheme: 'primary',
-    rankAnimation: 'pulse-border' as RankAnimation,
+    rankAnimation: 'pulse-border',
     badge: { icon: 'shield', label: 'C' }
   },
   {
     id: 'b-rank',
     name: 'B-Rank',
     minLevel: 35,
-    description: 'Elite hunters capable of clearing high-rank Gates solo. Feared by lower-ranked monsters.',
-    requirements: ['Complete 5 B-Rank Gates', 'Reach Level 35'],
-    rewards: ['B-Rank Badge', 'Exclusive B-Rank Title', '3,000 XP Bonus'],
-    unlocks: ['B-Rank Gate Access', 'Hunter Association Requests', 'Elite Dungeons'],
+    description: 'Deep work is your default. You plan your week, protect your time and recover from setbacks quickly.',
+    requirements: ['Reach level 35', 'Clear 10 challenges'],
+    rewards: ['B-Rank badge', 'Exclusive title', '3,000 XP bonus'],
+    unlocks: ['Advanced statistics', 'Rare rewards'],
     rankColor: '262 83% 58%',
     rankTheme: 'accent',
-    rankAnimation: 'shimmer' as RankAnimation,
+    rankAnimation: 'shimmer',
     badge: { icon: 'shield', label: 'B' }
   },
   {
     id: 'a-rank',
     name: 'A-Rank',
     minLevel: 50,
-    description: 'Top-tier hunters who are national assets. A single A-Rank hunter can turn the tide of a major Gate crisis.',
-    requirements: ['Complete 3 A-Rank Gates', 'Reach Level 50'],
-    rewards: ['A-Rank Badge', 'Legendary Title', '10,000 XP Bonus'],
-    unlocks: ['A-Rank Gate Access', 'Association Quests', 'Shadow Army Command'],
+    description: 'Top performer. Your habits compound across every area of life and other people notice the change.',
+    requirements: ['Reach level 50', 'Hold a 30-day streak'],
+    rewards: ['A-Rank badge', 'Legendary title', '10,000 XP bonus'],
+    unlocks: ['Elite challenges', 'Prestige preview'],
     rankColor: '330 81% 60%',
     rankTheme: 'destructive',
-    rankAnimation: 'breathe' as RankAnimation,
+    rankAnimation: 'breathe',
     badge: { icon: 'shield', label: 'A' }
   },
   {
     id: 's-rank',
     name: 'S-Rank',
     minLevel: 65,
-    description: 'The highest rank attainable by mortals. S-Rank hunters are living legends, capable of destroying armies of monsters.',
-    requirements: ['Complete 2 S-Rank Gates', 'Reach Level 65'],
-    rewards: ['S-Rank Badge', 'Mythic Title', '50,000 XP Bonus'],
-    unlocks: ['S-Rank Gate Access', 'National Defense Contracts', 'Shadow Monarch Legacy'],
+    description: 'Rare discipline. Months of consistent effort have turned ambitious goals into everyday routines.',
+    requirements: ['Reach level 65', 'Complete 3 campaigns'],
+    rewards: ['S-Rank badge', 'Mythic title', '50,000 XP bonus'],
+    unlocks: ['Mythic rewards', 'Custom themes'],
     rankColor: '45 93% 47%',
     rankTheme: 'primary',
-    rankAnimation: 'glow-pulse' as RankAnimation,
+    rankAnimation: 'glow-pulse',
     badge: { icon: 'star', label: 'S' }
   },
   {
     id: 'ss-rank',
     name: 'SS-Rank',
     minLevel: 78,
-    description: 'A rank beyond S. Only the most extraordinary hunters reach this level, wielding power that borders on the supernatural.',
-    requirements: ['Complete 1 SS-Rank Gate', 'Reach Level 78'],
-    rewards: ['SS-Rank Badge', 'Transcendent Title', '120,000 XP Bonus'],
-    unlocks: ['SS-Rank Gate Access', 'Monarch-level Contracts', 'Dimension Rift Mastery'],
+    description: 'Beyond excellent. You set the standard others measure themselves against.',
+    requirements: ['Reach level 78', 'Log 500 hours of focus'],
+    rewards: ['SS-Rank badge', 'Transcendent title', '120,000 XP bonus'],
+    unlocks: ['Prestige system', 'Master challenges'],
     rankColor: '25 95% 53%',
     rankTheme: 'accent',
-    rankAnimation: 'float' as RankAnimation,
+    rankAnimation: 'float',
     badge: { icon: 'zap', label: 'SS' }
   },
   {
     id: 'sss-rank',
     name: 'SSS-Rank',
     minLevel: 88,
-    description: 'The peak of mortal achievement. SSS-Rank hunters are considered national treasures and are deployed only in existential threats.',
-    requirements: ['Complete 1 SSS-Rank Gate', 'Reach Level 88'],
-    rewards: ['SSS-Rank Badge', 'Immortal Title', '300,000 XP Bonus'],
-    unlocks: ['SSS-Rank Gate Access', 'Global Defense Council', 'Ancient Power Awakening'],
+    description: 'Elite mastery. Your systems are so strong that progress feels inevitable.',
+    requirements: ['Reach level 88', 'Hold a 100-day streak'],
+    rewards: ['SSS-Rank badge', 'Immortal title', '300,000 XP bonus'],
+    unlocks: ['Hall of fame', 'Exclusive frames'],
     rankColor: '0 84% 60%',
     rankTheme: 'destructive',
-    rankAnimation: 'pulse-border' as RankAnimation,
+    rankAnimation: 'pulse-border',
     badge: { icon: 'flame', label: 'SSS' }
   },
   {
-    id: 'national',
-    name: 'National Level',
+    id: 'paragon',
+    name: 'Paragon',
     minLevel: 94,
-    description: 'Not just a hunter, but a symbol of the nation. National Level hunters possess power that can reshape battlefields.',
-    requirements: ['Defeat a National-Level Threat', 'Reach Level 94'],
-    rewards: ['National Level Certification', 'Nation-wide Influence', '1,000,000 XP Bonus'],
-    unlocks: ['National Level Gates', 'Global Hunter Council Seat', 'Shadow Army General Command'],
+    description: 'A model of balance. Every skill tree is growing and no area of your life is left behind.',
+    requirements: ['Reach level 94', 'Reach level 10 in every skill tree'],
+    rewards: ['Paragon crest', '1,000,000 XP bonus'],
+    unlocks: ['Paragon aura', 'Legacy journal'],
     rankColor: '0 72% 51%',
     rankTheme: 'destructive',
-    rankAnimation: 'shimmer' as RankAnimation,
-    badge: { icon: 'trophy', label: 'NTL' }
+    rankAnimation: 'shimmer',
+    badge: { icon: 'trophy', label: 'PAR' }
   },
   {
-    id: 'monarch',
-    name: 'Monarch',
+    id: 'legend',
+    name: 'Legend',
     minLevel: 98,
-    description: 'A being who has transcended humanity. Monarchs command armies of shadows and possess power rivaling ancient gods.',
-    requirements: ['Defeat a Monarch-level Enemy', 'Reach Level 98'],
-    rewards: ['Monarch Crown', 'Shadow Army Access', '5,000,000 XP Bonus'],
-    unlocks: ['Monarch Gates', 'Shadow Monarch Title', 'Reality Warping'],
+    description: 'Your story inspires others. Years of effort have become a legacy.',
+    requirements: ['Reach level 98', 'Complete 10 campaigns'],
+    rewards: ['Legend crown', '5,000,000 XP bonus'],
+    unlocks: ['Legend title', 'Animated profile'],
     rankColor: '270 95% 60%',
     rankTheme: 'primary',
-    rankAnimation: 'breathe' as RankAnimation,
-    badge: { icon: 'crown', label: 'MON' }
+    rankAnimation: 'breathe',
+    badge: { icon: 'crown', label: 'LGD' }
   },
   {
-    id: 'divine',
-    name: 'Divine',
+    id: 'ascendant',
+    name: 'Ascendant',
     minLevel: 100,
-    description: 'The absolute pinnacle. Divine rank transcends all known limits. A being who has become one with the system itself.',
-    requirements: ['Complete the System Integration', 'Reach Level 100'],
-    rewards: ['Divine Authority', 'System Mastery', 'Unlimited Power'],
-    unlocks: ['All Gates Unlocked', 'System Control Panel', 'Creator Status'],
+    description: 'The summit. You have become the person you set out to be — and you keep climbing.',
+    requirements: ['Reach level 100'],
+    rewards: ['Ascendant authority', 'Every cosmetic unlocked'],
+    unlocks: ['Prestige: start a new ascent'],
     rankColor: '45 100% 70%',
     rankTheme: 'primary',
-    rankAnimation: 'glow-pulse' as RankAnimation,
-    badge: { icon: 'sparkles', label: 'DIV' }
+    rankAnimation: 'glow-pulse',
+    badge: { icon: 'sparkles', label: 'ASC' }
   }
-] as const
+]
 
 // -----------------------------------------------------------------------------
 // Class Tiers (Progression path)
@@ -185,13 +185,13 @@ export const PLAYER_RANKS = [
 
 /** Player class tiers unlocked through progression */
 export const CLASS_TIERS = [
-  { id: 'awakened', name: 'Awakened', minLevel: 1 },
-  { id: 'hunter', name: 'Hunter', minLevel: 15 },
-  { id: 'veteran-hunter', name: 'Veteran Hunter', minLevel: 30 },
+  { id: 'initiate', name: 'Initiate', minLevel: 1 },
+  { id: 'apprentice', name: 'Apprentice', minLevel: 15 },
+  { id: 'adept', name: 'Adept', minLevel: 30 },
   { id: 'elite', name: 'Elite', minLevel: 45 },
   { id: 'master', name: 'Master', minLevel: 60 },
   { id: 'grandmaster', name: 'Grandmaster', minLevel: 80 },
-  { id: 'monarch', name: 'Monarch', minLevel: 95 },
-  { id: 'shadow-monarch', name: 'Shadow Monarch', minLevel: 100 }
+  { id: 'paragon', name: 'Paragon', minLevel: 95 },
+  { id: 'ascendant', name: 'Ascendant', minLevel: 100 }
 ] as const
 

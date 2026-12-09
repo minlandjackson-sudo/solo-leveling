@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Campaigns Module Types
+ * Ascendant - Campaigns Module Types
  *
  * Complete type system for the Campaigns module: campaign lifecycle
  * states, difficulty tiers, filter/sort options, progress tracking,

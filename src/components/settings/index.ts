@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Settings Component Barrel Exports
+ * Ascendant - Settings Component Barrel Exports
  */
 
 export { SettingsDialog } from './SettingsDialog'
@@ -15,7 +15,6 @@ export {
 } from './SettingsControls'
 export {
   GeneralSettings,
-  AppearanceSettings,
   AISettings,
   NotificationsSettings,
   ShortcutsSettings,
@@ -25,3 +24,4 @@ export {
   AdvancedSettings,
   DeveloperSettings
 } from './SettingsPages'
+export { AppearanceSettings } from './AppearanceSettings'

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Hooks
+ * Ascendant - Statistics Hooks
  *
  * React hooks for the statistics module.
  */

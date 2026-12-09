@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - LevelRewards Component
+ * Ascendant - LevelRewards Component
  *
  * Displays available and claimed rewards tied to level progression.
  * Supports claiming rewards and animated reveals.

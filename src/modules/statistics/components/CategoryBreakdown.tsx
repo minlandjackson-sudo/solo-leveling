@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - CategoryBreakdown Component
+ * Ascendant - CategoryBreakdown Component
  *
  * Displays a breakdown of statistics by category.
  */

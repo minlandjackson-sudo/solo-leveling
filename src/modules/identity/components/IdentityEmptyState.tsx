@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - IdentityEmptyState Component
+ * Ascendant - IdentityEmptyState Component
  *
  * Empty state shown when a section has no entries yet.
  * Prompts the user to add their first entry.

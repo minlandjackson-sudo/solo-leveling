@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Store
+ * Ascendant - Player Store
  *
  * Central Zustand store for the Player module.
  * Orchestrates the player profile lifecycle and coordinates
@@ -212,7 +212,7 @@ export const usePlayerStore = create<PlayerStore>()(
       }
     }),
     {
-      name: 'solo-leveling-player-store',
+      name: 'ascendant-player-store',
       partialize: (state) => ({
         profile: state.profile
       })

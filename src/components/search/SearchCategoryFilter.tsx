@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Search Category Filter Component
+ * Ascendant - Search Category Filter Component
  *
  * Horizontal chip row for filtering search results by category.
  * Shows "All" plus any categories present in the current results.

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Module Constants Barrel
+ * Ascendant - Collections Module Constants Barrel
  *
  * Central export point for all collections-domain constants.
  */

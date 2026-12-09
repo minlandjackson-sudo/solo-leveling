@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Config Store (Reactive)
+ * Ascendant - Config Store (Reactive)
  *
  * A lightweight reactive store for configuration values.
  * Unlike the persisted Zustand stores (settings, theme), this store

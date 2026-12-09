@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useInventory Hook
+ * Ascendant - useInventory Hook
  *
  * Composable hook that exposes inventory state and actions
  * from the inventory store.

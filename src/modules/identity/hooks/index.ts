@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Module Hooks Barrel
+ * Ascendant - Identity Module Hooks Barrel
  *
  * Central export point for all identity-domain React hooks.
  */

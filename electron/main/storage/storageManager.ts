@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Storage Manager
+ * Ascendant - Storage Manager
  *
  * Centralized file storage manager for the application.
  * Provides namespaced, safe access to the app's file system.
