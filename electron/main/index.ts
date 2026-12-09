@@ -4,25 +4,10 @@ import { arch, hostname } from 'os'
 import { Ollama } from 'ollama'
 import { windowStateManager } from './windowState'
 import { storageManager } from './storage'
-import {
-  dbInitializer,
-  dbConnection,
-  campaignRepository,
-  xpTransactionRepository,
-  xpPeriodSummaryRepository
-} from '../../src/database'
-import type {
-  CampaignCreateInput,
-  CampaignQueryOptions,
-  CampaignUpdateInput,
-  XPTransactionCreateInput,
-  XPTransactionQueryOptions,
-  XPPeriodSummaryCreateInput,
-  XPPeriodSummaryQueryOptions
-} from '../../src/database'
+import { dbConnection, handleDatabaseQuery } from './database'
 
 /**
- * SOLO LEVELING - Electron Main Process
+ * Ascendant - Electron Main Process
  *
  * This is the entry point for the Electron main process.
  * It creates the application window and manages the app lifecycle.
@@ -76,7 +61,9 @@ function createWindow(): void {
   const maxSize = windowStateManager.getMaxSize()
 
   mainWindow = new BrowserWindow({
-    title: 'SOLO LEVELING',
+    title: 'Ascendant',
+    // Packaged builds get their icon from the executable; dev needs it explicitly
+    ...(app.isPackaged ? {} : { icon: join(__dirname, '../../resources/icon.png') }),
     x: savedState.x,
     y: savedState.y,
     width: savedState.width,
@@ -246,14 +233,18 @@ function registerIpcHandlers(): void {
 
   ipcMain.handle('app:get-info', (): AppInfo => {
     return {
-      name: 'SOLO LEVELING',
-      version: '1.0.0',
+      name: 'Ascendant',
+      version: app.getVersion(),
       platform: process.platform,
       isDev: !app.isPackaged
     }
   })
 
-  ipcMain.handle('app:get-version', (): string => '1.0.0')
+  ipcMain.handle('app:get-version', (): string => app.getVersion())
+
+  ipcMain.handle('app:toggle-devtools', () => {
+    mainWindow?.webContents.toggleDevTools()
+  })
 
   ipcMain.handle('app:relaunch', () => {
     app.relaunch()
@@ -357,79 +348,9 @@ function registerIpcHandlers(): void {
   // Database operations (whitelisted dispatch)
   // ---------------------------------------------------------------------------
 
-  ipcMain.handle('database:query', async (_event, operation: unknown, args: unknown) => {
-    if (typeof operation !== 'string' || operation.length === 0) {
-      throw new Error("Missing required argument: 'operation'")
-    }
-
-    const payload = (args ?? {}) as {
-      id?: string
-      ids?: string[]
-      userId?: string
-      limit?: number
-      options?: CampaignQueryOptions |
-        XPTransactionQueryOptions |
-        XPPeriodSummaryQueryOptions
-      input?: CampaignCreateInput |
-        CampaignUpdateInput |
-        XPTransactionCreateInput |
-        XPPeriodSummaryCreateInput
-    }
-
-    switch (operation) {
-      // --- Campaigns ---
-      case 'campaign.list':
-        return campaignRepository.findCampaigns(payload.options as CampaignQueryOptions ?? {})
-      case 'campaign.get':
-        if (!payload.id) throw new Error("Missing required argument: 'id'")
-        return campaignRepository.findById(payload.id)
-      case 'campaign.create':
-        return campaignRepository.createCampaign(payload.input as CampaignCreateInput)
-      case 'campaign.update':
-        if (!payload.id) throw new Error("Missing required argument: 'id'")
-        return campaignRepository.updateCampaign(payload.id, payload.input as CampaignUpdateInput)
-      case 'campaign.delete':
-        if (!payload.id) throw new Error("Missing required argument: 'id'")
-        return campaignRepository.deleteCampaign(payload.id)
-      case 'campaign.deleteMany':
-        if (!Array.isArray(payload.ids) || payload.ids.length === 0) {
-          throw new Error("Missing required argument: 'ids'")
-        }
-        return campaignRepository.deleteManyCampaigns(payload.ids)
-      case 'campaign.count':
-        return campaignRepository.countCampaigns(payload.options as CampaignQueryOptions ?? {})
-
-      // --- XP Transactions ---
-      case 'xp.list':
-        return xpTransactionRepository.findTransactions(
-          (payload.options as XPTransactionQueryOptions | undefined) ?? {}
-        )
-      case 'xp.recent':
-        if (!payload.userId) throw new Error("Missing required argument: 'userId'")
-        return xpTransactionRepository.findRecentTransactions(payload.userId, payload.limit ?? 50)
-      case 'xp.create':
-        return xpTransactionRepository.createTransaction(payload.input as XPTransactionCreateInput)
-      case 'xp.count':
-        if (!payload.userId) throw new Error("Missing required argument: 'userId'")
-        return xpTransactionRepository.countTransactions(payload.userId)
-      case 'xp.deleteAll':
-        if (!payload.userId) throw new Error("Missing required argument: 'userId'")
-        return xpTransactionRepository.deleteAllForUser(payload.userId)
-
-      // --- XP Period Summaries ---
-      case 'xp.summaries':
-        return xpPeriodSummaryRepository.findSummaries(
-          (payload.options as XPPeriodSummaryQueryOptions | undefined) ?? {}
-        )
-      case 'xp.summary.upsert':
-        return xpPeriodSummaryRepository.upsertSummary(
-          payload.input as XPPeriodSummaryCreateInput
-        )
-
-      default:
-        throw new Error(`Unknown database operation: ${operation}`)
-    }
-  })
+  ipcMain.handle('database:query', (_event, operation: unknown, args: unknown) =>
+    handleDatabaseQuery(operation, args)
+  )
 
   // ---------------------------------------------------------------------------
   // File Storage operations
@@ -603,7 +524,7 @@ app.whenReady().then(async () => {
 
   // Initialize the database (creates file, runs migrations, sets version)
   try {
-    await dbInitializer.initialize()
+    dbConnection.initialize()
   } catch (error) {
     console.error('[Main] Database initialization failed:', error)
     // Continue starting the app - database features will be unavailable
@@ -628,10 +549,7 @@ app.whenReady().then(async () => {
  */
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
-    // Gracefully shutdown the database before quitting
-    dbInitializer.shutdown().finally(() => {
-      app.quit()
-    })
+    app.quit()
   }
 })
 
@@ -640,11 +558,7 @@ app.on('window-all-closed', () => {
  * Ensures the database connection is properly closed.
  */
 app.on('before-quit', () => {
-  if (dbConnection.isConnected()) {
-    dbConnection.disconnect().catch((error) => {
-      console.error('[Main] Database disconnect error:', error)
-    })
-  }
+  dbConnection.close()
 })
 
 // Security: prevent new-window navigation to untrusted origins

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useIdentity Hook
+ * Ascendant - useIdentity Hook
  *
  * Composable hook exposing the identity document and all mutations
  * from the identity store. Automatically hydrates the document on

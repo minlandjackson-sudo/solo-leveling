@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - PlayerStatsGrid Component
+ * Ascendant - PlayerStatsGrid Component
  *
  * Displays the player's core attributes in a grid layout:
  * Strength, Agility, Vitality, Intelligence, Perception.

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Store
+ * Ascendant - Timeline Store
  *
  * Zustand store for the timeline module.
  * Holds filter state, paginated entries, loading state, and search query.
@@ -177,7 +177,7 @@ export const useTimelineStore = create<TimelineStore>()(
       }
     }),
     {
-      name: 'solo-leveling-timeline-store',
+      name: 'ascendant-timeline-store',
       partialize: (state) => ({
         filter: state.filter,
         searchQuery: state.searchQuery

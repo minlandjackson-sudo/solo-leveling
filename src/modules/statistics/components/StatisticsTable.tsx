@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - StatisticsTable Component
+ * Ascendant - StatisticsTable Component
  *
  * Displays a table of statistic entries.
  */

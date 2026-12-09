@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useCollections Hook
+ * Ascendant - useCollections Hook
  *
  * Composable hook exposing the Collections System to React components:
  * catalog items, unlock/favorite state, filters, sorting, search, and
@@ -16,15 +16,7 @@
 
 import { useCallback, useEffect, useMemo } from 'react'
 import { useCollectionsStore } from '../store'
-import type {
-  CollectionCategoryId,
-  CollectionFavorites,
-  CollectionItem,
-  CollectionRarity,
-  CollectionSortKey,
-  CollectionStatus,
-  CollectionUnlocks
-} from '../types'
+import type { CollectionCategoryId, CollectionItem } from '../types'
 import { filterItems, isItemUnlocked, isItemFavorite, canUnlockItem } from '../utils'
 import { sortItems } from '../utils'
 import type { ID } from '@/types'

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Configuration Layer Barrel Exports
+ * Ascendant - Configuration Layer Barrel Exports
  *
  * Central export point for the entire configuration infrastructure.
  * Import from this module rather than from individual files.

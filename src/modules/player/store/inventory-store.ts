@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Inventory Store
+ * Ascendant - Inventory Store
  *
  * Zustand store managing the player's inventory state.
  * Handles item collection, equipping, and organization.
@@ -103,7 +103,7 @@ export const useInventoryStore = create<InventoryStore>()(
       }
     }),
     {
-      name: 'solo-leveling-inventory-store',
+      name: 'ascendant-inventory-store',
       partialize: (state) => ({
         items: state.items
       })

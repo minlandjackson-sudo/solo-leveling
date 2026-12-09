@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - PlayerLevelingPage
+ * Ascendant - PlayerLevelingPage
  *
  * Detailed leveling overview page showing level history, rank
  * progression, class tiers, and XP analytics.

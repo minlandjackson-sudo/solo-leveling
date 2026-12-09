@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - StatisticsChart Component
+ * Ascendant - StatisticsChart Component
  *
  * Chart wrapper using recharts.
  * Accepts chart-ready data points and renders a line/bar/area chart.
@@ -118,12 +118,14 @@ export const StatisticsChart: FC<StatisticsChartProps> = ({
 /**
  * Merges multiple series into a single chart dataset keyed by timestamp.
  */
-function mergeSeriesToChartData(series: StatisticSeries[]): Record<string, unknown>[] {
-  const map = new Map<string, Record<string, unknown>>()
+type ChartRow = { timestamp: string } & Record<string, string | number>
+
+function mergeSeriesToChartData(series: StatisticSeries[]): ChartRow[] {
+  const map = new Map<string, ChartRow>()
 
   for (const s of series) {
     for (const point of s.dataPoints) {
-      const existing = map.get(point.timestamp) ?? { timestamp: point.timestamp }
+      const existing: ChartRow = map.get(point.timestamp) ?? { timestamp: point.timestamp }
       existing[s.id] = point.value
       map.set(point.timestamp, existing)
     }

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collection Inventory Service
+ * Ascendant - Collection Inventory Service
  *
  * The core inventory service for the Collections System.
  *
@@ -25,13 +25,12 @@
  * ```
  */
 
-import type { ID, ISODateString } from '@/types'
+import type { ID } from '@/types'
 import type {
   CollectionCategoryId,
   CollectionFavorites,
   CollectionItem,
   CollectionProgress,
-  CollectionRarity,
   CollectionState,
   CollectionUnlocks,
   CollectionUpdateEvent
@@ -322,7 +321,7 @@ export class CollectionInventoryService {
    * Checks whether the storage IPC bridge is available.
    */
   private isStorageAvailable(): boolean {
-    return typeof window !== 'undefined' && Boolean(window.soloLeveling?.storage)
+    return typeof window !== 'undefined' && Boolean(window.ascendant?.storage)
   }
 
   /**
@@ -336,7 +335,7 @@ export class CollectionInventoryService {
     }
 
     try {
-      const stored = await window.soloLeveling.storage.readJson<Partial<PersistedInventory>>(
+      const stored = await window.ascendant.storage.readJson<Partial<PersistedInventory>>(
         STORAGE_NAMESPACE,
         ...this.getStoragePath()
       )
@@ -381,7 +380,7 @@ export class CollectionInventoryService {
         favorites: this.getFavorites(),
         version: 1
       }
-      await window.soloLeveling.storage.writeJson(
+      await window.ascendant.storage.writeJson(
         STORAGE_NAMESPACE,
         payload,
         ...this.getStoragePath()

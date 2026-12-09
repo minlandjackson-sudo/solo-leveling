@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Global Search System Types
+ * Ascendant - Global Search System Types
  *
  * Type definitions for the extensible global search framework.
  * Provides the foundation for search providers, indexing, and results.

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Module Components Barrel
+ * Ascendant - Identity Module Components Barrel
  *
  * Central export point for all identity-domain UI components.
  */

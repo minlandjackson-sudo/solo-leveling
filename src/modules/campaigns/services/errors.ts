@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Campaigns Domain Errors
+ * Ascendant - Campaigns Domain Errors
  *
  * Domain-specific error classes for the Campaigns module.
  */

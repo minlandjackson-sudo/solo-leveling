@@ -1,12 +1,13 @@
 /**
- * SOLO LEVELING - TimelineList Component
+ * Ascendant - TimelineList Component
  *
  * Infinite-scrolling list of timeline events.
  * Uses IntersectionObserver to load more events when the sentinel
  * element enters the viewport.
  */
 
-import type { FC, useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef, useCallback } from 'react'
+import type { FC } from 'react'
 import type { TimelineEvent } from '../types'
 import { cn } from '@/utils/cn'
 import { TimelineEventCard } from './TimelineEventCard'

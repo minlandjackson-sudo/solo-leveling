@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - AchievementsOverview Component
+ * Ascendant - AchievementsOverview Component
  *
  * Summary header for the achievements page: overall completion, coins
  * earned, XP earned, and recent unlocks. Optionally renders category

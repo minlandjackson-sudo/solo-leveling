@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Achievements Store
+ * Ascendant - Achievements Store
  *
  * Zustand store wrapping the AchievementEngine.
  * Manages the achievement catalog, progress, unlock state, coin wallet,
@@ -18,7 +18,6 @@ import { persist } from 'zustand/middleware'
 import type { ID } from '@/types'
 import type {
   Achievement,
-  AchievementCategoryId,
   AchievementDefinition,
   AchievementEventType,
   AchievementProgress,
@@ -239,7 +238,7 @@ export const useAchievementsStore = create<AchievementsStore>()(
       }
     },
     {
-      name: 'solo-leveling-achievements-store',
+      name: 'ascendant-achievements-store',
       partialize: (state) => ({
         coins: state.coins,
         totalCoinsEarned: state.totalCoinsEarned,

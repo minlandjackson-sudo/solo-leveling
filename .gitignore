@@ -42,14 +42,6 @@ pnpm-debug.log*
 ehthumbs.db
 Thumbs.db
 
-# Prisma
-prisma/migrations/dev.db*
-prisma/*.db
-prisma/*.db-journal
-
-# Generated Prisma client (regenerate with `npm run db:generate`)
-src/database/generated/
-
 # TypeScript
 *.tsbuildinfo
 
@@ -62,3 +54,8 @@ electron-builder.yaml
 # Temporary files
 *.tmp
 *.temp
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+*.db-journal

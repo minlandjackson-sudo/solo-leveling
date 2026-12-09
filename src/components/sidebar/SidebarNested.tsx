@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Sidebar Nested Navigation Component
+ * Ascendant - Sidebar Nested Navigation Component
  *
  * A collapsible nested navigation group that can expand/collapse
  * to reveal child items. Supports smooth animations via framer-motion.

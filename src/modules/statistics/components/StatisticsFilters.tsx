@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - StatisticsFilters Component
+ * Ascendant - StatisticsFilters Component
  *
  * Filter controls for the statistics view.
  * Supports category, date range, and source filtering.

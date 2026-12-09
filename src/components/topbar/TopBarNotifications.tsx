@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Top Bar Notifications Component
+ * Ascendant - Top Bar Notifications Component
  *
  * Notification bell button with dropdown panel showing
  * recent notifications and unread count.

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Leveling Types
+ * Ascendant - Player Leveling Types
  *
  * Level, XP threshold, prestige, milestone, and reward types
  * for the leveling system.

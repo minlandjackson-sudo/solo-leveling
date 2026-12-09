@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - ZIP Codec
+ * Ascendant - ZIP Codec
  *
  * Dependency-free ZIP archive writer/reader built on Node's built-in zlib.
  * - Write: deflate (configurable level) via deflateRawSync, CRC-32 per entry,

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Sidebar Favorites Section
+ * Ascendant - Sidebar Favorites Section
  *
  * Displays a list of favorite navigation items for quick access.
  * Only visible when the sidebar is expanded and there are favorites.

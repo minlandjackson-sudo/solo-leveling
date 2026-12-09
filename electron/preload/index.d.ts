@@ -1,9 +1,9 @@
-import type { SoloLevelingAPI } from './index'
+import type { AscendantAPI } from './index'
 
 /**
- * SOLO LEVELING - Preload Type Declarations
+ * Ascendant - Preload Type Declarations
  *
- * This file declares the global window.soloLeveling type so the
+ * This file declares the global window.ascendant type so the
  * renderer process can use the IPC API with full type safety.
  *
  * The actual implementation is in electron/preload/index.ts and is
@@ -12,7 +12,7 @@ import type { SoloLevelingAPI } from './index'
 
 declare global {
   interface Window {
-    soloLeveling: SoloLevelingAPI
+    ascendant: AscendantAPI
   }
 }
 

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - IdentityRichText Component
+ * Ascendant - IdentityRichText Component
  *
  * Renders sanitized rich text (HTML) with Tailwind typography styling.
  * Used for identity entry descriptions.

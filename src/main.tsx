@@ -5,7 +5,7 @@ import { ThemeProvider } from './providers/ThemeProvider'
 import './styles/globals.css'
 
 /**
- * SOLO LEVELING - React Entry Point
+ * Ascendant - React Entry Point
  *
  * This is the entry point for the React renderer process.
  * It mounts the root App component into the #root div in index.html.

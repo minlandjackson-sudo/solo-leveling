@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Domain Types
+ * Ascendant - Identity Domain Types
  *
  * Core types for the Identity module: self-definition sections,
  * entries (cards), and the overall identity document state.

@@ -26,7 +26,6 @@
       "@contexts/*": ["./src/contexts/*"],
       "@providers/*": ["./src/providers/*"],
       "@services/*": ["./src/services/*"],
-      "@database/*": ["./src/database/*"],
       "@types/*": ["./src/types/*"],
       "@utils/*": ["./src/utils/*"],
       "@config/*": ["./src/config/*"],

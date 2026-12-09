@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Module Services Barrel
+ * Ascendant - Player Module Services Barrel
  *
  * Central export point for all player-domain services.
  */

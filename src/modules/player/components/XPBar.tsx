@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - XPBar Component
+ * Ascendant - XPBar Component
  *
  * Animated XP progress bar showing current XP toward the next level.
  * Displays level progress with animated fill, period summaries,

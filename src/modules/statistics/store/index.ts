@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Store Barrel
+ * Ascendant - Statistics Store Barrel
  *
  * Central export point for all statistics-domain stores.
  */

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Milestones Component
+ * Ascendant - Milestones Component
  *
  * Displays a grid of milestones with unlock status, progress,
  * and rewards. Supports filtering and animated reveals.

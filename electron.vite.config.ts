@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
 
 /**
- * SOLO LEVELING - Electron Vite Configuration
+ * Ascendant - Electron Vite Configuration
  *
  * This unified configuration handles three build targets:
  * 1. Main process  - Node.js environment (Electron main)
@@ -19,21 +19,14 @@ export default defineConfig({
     resolve: {
       alias: {
         '@electron': resolve('electron'),
-        '@shared': resolve('shared'),
-        '@database': resolve('src/database')
+        '@shared': resolve('shared')
       }
     },
     build: {
       rollupOptions: {
         input: {
           index: resolve('electron/main/index.ts')
-        },
-        external: [
-          '@prisma/client',
-          './generated',
-          '../generated',
-          '../../src/database/generated'
-        ]
+        }
       }
     }
   },
@@ -67,7 +60,6 @@ export default defineConfig({
         '@contexts': resolve('src/contexts'),
         '@providers': resolve('src/providers'),
         '@services': resolve('src/services'),
-        '@database': resolve('src/database'),
         '@types': resolve('src/types'),
         '@utils': resolve('src/utils'),
         '@config': resolve('src/config'),

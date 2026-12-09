@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Module Pages Barrel
+ * Ascendant - Identity Module Pages Barrel
  *
  * Central export point for all identity-domain pages.
  */

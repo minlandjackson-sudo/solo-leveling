@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Toast Card Component
+ * Ascendant - Toast Card Component
  *
  * Renders a single toast notification with:
  * - Type-specific icon + accent color

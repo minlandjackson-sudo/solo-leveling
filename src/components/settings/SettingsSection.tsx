@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Settings Section Component
+ * Ascendant - Settings Section Component
  *
  * Reusable section wrapper for settings pages.
  * Provides consistent layout with title, description, and content.

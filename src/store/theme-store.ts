@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Theme Store
+ * Ascendant - Theme Store
  *
  * Zustand store for managing the application theme.
  * Uses the centralized theme definitions from config/themes.
@@ -84,7 +84,7 @@ export const useThemeStore = create<ThemeStore>()(
       }
     }),
     {
-      name: 'solo-leveling-theme',
+      name: 'ascendant-theme',
       partialize: (state) => ({
         theme: state.theme,
         isDark: state.isDark

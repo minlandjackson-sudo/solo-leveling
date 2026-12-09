@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Theme Provider
+ * Ascendant - Theme Provider
  *
  * React context provider that manages theme application.
  * Applies theme CSS variables to the document root element

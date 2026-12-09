@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Module Constants Barrel
+ * Ascendant - Identity Module Constants Barrel
  *
  * Central export point for all identity-domain constants.
  */

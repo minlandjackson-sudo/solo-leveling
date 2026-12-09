@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - ProfileFormField Component
+ * Ascendant - ProfileFormField Component
  *
  * Reusable text input field for the player profile form.
  * Supports labels, descriptions, validation errors, character

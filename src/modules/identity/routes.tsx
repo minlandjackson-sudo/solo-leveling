@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Module Routes
+ * Ascendant - Identity Module Routes
  *
  * Defines the route configuration for the Identity module.
  * Pages are lazy-loaded via React.lazy for code splitting.

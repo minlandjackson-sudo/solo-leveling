@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Cosmetic Types
+ * Ascendant - Cosmetic Types
  *
  * Types for the avatar customization and cosmetic asset system.
  * Designed to support future unlockable cosmetics without hardcoding.

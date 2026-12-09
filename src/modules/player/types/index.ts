@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Module Types Barrel
+ * Ascendant - Player Module Types Barrel
  *
  * Central export point for all player-domain types.
  */
@@ -65,6 +65,7 @@ export type {
   AchievementCategory,
   AchievementDifficulty,
   AchievementDifficultyInfo,
+  AchievementRarity,
   AchievementRarityInfo,
   AchievementEventType,
   AchievementRequirement,

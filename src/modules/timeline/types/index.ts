@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Types Barrel
+ * Ascendant - Timeline Types Barrel
  *
  * Central export point for all timeline-domain types.
  */

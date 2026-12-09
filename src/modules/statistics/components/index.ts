@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Components Barrel
+ * Ascendant - Statistics Components Barrel
  *
  * Central export point for all statistics-domain components.
  */
@@ -11,14 +11,7 @@ export { StatisticsCard } from './StatisticsCard'
 export { StatisticsTable } from './StatisticsTable'
 export { CategoryBreakdown } from './CategoryBreakdown'
 
-export type {
-  StatisticsDashboardProps,
-  StatisticsFiltersProps,
-  StatisticsChartProps,
-  StatisticsCardProps,
-  StatisticsTableProps,
-  CategoryBreakdownProps
-} from './StatisticsDashboard'
+export type { StatisticsDashboardProps } from './StatisticsDashboard'
 export type { StatisticsFiltersProps } from './StatisticsFilters'
 export type { StatisticsChartProps } from './StatisticsChart'
 export type { StatisticsCardProps } from './StatisticsCard'

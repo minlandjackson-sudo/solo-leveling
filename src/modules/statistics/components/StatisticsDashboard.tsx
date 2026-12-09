@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - StatisticsDashboard Component
+ * Ascendant - StatisticsDashboard Component
  *
  * Main dashboard layout for the statistics module.
  * Composes filters, summary cards, chart, breakdown, and table.

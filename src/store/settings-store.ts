@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Settings Store
+ * Ascendant - Settings Store
  *
  * Zustand store for managing all application settings.
  * Automatically saves to localStorage on every change.
@@ -91,7 +91,7 @@ export const useSettingsStore = create<SettingsStore>()(
       }
     }),
     {
-      name: 'solo-leveling-settings',
+      name: 'ascendant-settings',
       partialize: (state) => ({
         settings: state.settings
       })

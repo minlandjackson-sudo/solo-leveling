@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Sidebar Recently Opened Section
+ * Ascendant - Sidebar Recently Opened Section
  *
  * Displays a list of recently opened navigation items for quick access.
  * Only visible when the sidebar is expanded and there are recent items.

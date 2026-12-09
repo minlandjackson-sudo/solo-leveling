@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Top Bar Global Search Component
+ * Ascendant - Top Bar Global Search Component
  *
  * A compact global search input for the top bar.
  * Supports keyboard shortcut (⌘K) to focus.

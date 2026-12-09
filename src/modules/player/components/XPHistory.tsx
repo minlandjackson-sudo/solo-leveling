@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - XPHistory Component
+ * Ascendant - XPHistory Component
  *
  * Displays a scrollable list of XP transactions with period context,
  * source icons, and formatted amounts. Provides filtering by period.

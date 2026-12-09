@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Backup & Restore Domain Types
+ * Ascendant - Backup & Restore Domain Types
  *
  * Pure, dependency-free domain types shared between the main process
  * (electron/main/backup), the preload bridge, and the renderer.
@@ -18,7 +18,7 @@
 // -----------------------------------------------------------------------------
 
 /** Format marker stored inside every backup archive's manifest */
-export const BACKUP_MANIFEST_FORMAT = 'solo-leveling-backup'
+export const BACKUP_MANIFEST_FORMAT = 'ascendant-backup'
 
 /** Current manifest schema version */
 export const BACKUP_MANIFEST_VERSION = 1
@@ -28,9 +28,9 @@ export const BACKUP_FILE_EXTENSION = '.slbackup'
 
 /** Archive entry names */
 export const BACKUP_MANIFEST_NAME = 'manifest.json'
-export const BACKUP_DB_NAME = 'solo-leveling.db'
-export const BACKUP_WAL_NAME = 'solo-leveling.db-wal'
-export const BACKUP_SHM_NAME = 'solo-leveling.db-shm'
+export const BACKUP_DB_NAME = 'ascendant.db'
+export const BACKUP_WAL_NAME = 'ascendant.db-wal'
+export const BACKUP_SHM_NAME = 'ascendant.db-shm'
 export const BACKUP_ATTACHMENTS_PREFIX = 'attachments/'
 
 // -----------------------------------------------------------------------------

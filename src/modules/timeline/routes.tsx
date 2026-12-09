@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Module Routes
+ * Ascendant - Timeline Module Routes
  *
  * Defines the route configuration for the Timeline module.
  * Pages are lazy-loaded via React.lazy for code splitting.

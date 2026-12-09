@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Top Bar Breadcrumbs Component
+ * Ascendant - Top Bar Breadcrumbs Component
  *
  * Displays the current page location as a breadcrumb trail.
  * Each segment can be clicked to navigate to that level.

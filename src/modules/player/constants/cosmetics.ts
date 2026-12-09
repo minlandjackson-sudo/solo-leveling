@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Cosmetic Asset Catalog
+ * Ascendant - Cosmetic Asset Catalog
  *
  * Data-driven registry of all available cosmetic assets.
  * New assets can be added here without touching UI code.
@@ -23,8 +23,8 @@ const BUILTIN_ASSETS: CosmeticAsset[] = [
   {
     id: 'portrait-default',
     slot: 'portrait',
-    name: 'Default Hunter',
-    description: 'Standard hunter portrait',
+    name: 'Default',
+    description: 'Standard portrait',
     rarity: 'common',
     assetType: 'image',
     value: null,
@@ -34,28 +34,28 @@ const BUILTIN_ASSETS: CosmeticAsset[] = [
     createdAt: '2024-01-01T00:00:00Z'
   },
   {
-    id: 'portrait-shadow-monarch',
+    id: 'portrait-crowned',
     slot: 'portrait',
-    name: 'Shadow Monarch',
-    description: 'Jin-Woo\'s iconic shadow monarch form',
+    name: 'Crowned',
+    description: 'A regal portrait for those at the summit',
     rarity: 'legendary',
     assetType: 'image',
     value: null,
     thumbnailUrl: null,
-    tags: ['shadow', 'monarch', 'legendary'],
+    tags: ['crown', 'summit', 'legendary'],
     defaultUnlocked: false,
     createdAt: '2024-01-01T00:00:00Z'
   },
   {
-    id: 'portrait-awakened',
+    id: 'portrait-radiant',
     slot: 'portrait',
-    name: 'Awakened',
-    description: 'Awakened hunter aura portrait',
+    name: 'Radiant',
+    description: 'Portrait with a glowing aura',
     rarity: 'epic',
     assetType: 'image',
     value: null,
     thumbnailUrl: null,
-    tags: ['awakened', 'aura'],
+    tags: ['radiant', 'aura'],
     defaultUnlocked: false,
     createdAt: '2024-01-01T00:00:00Z'
   },
@@ -77,8 +77,8 @@ const BUILTIN_ASSETS: CosmeticAsset[] = [
   {
     id: 'bg-shadow',
     slot: 'background',
-    name: 'Shadow Realm',
-    description: 'Shadow monarch realm gradient',
+    name: 'The Void',
+    description: 'Deep violet void gradient',
     rarity: 'rare',
     assetType: 'gradient',
     value: 'linear-gradient(135deg, #1a0a2e 0%, #0f0f1a 100%)',
@@ -90,13 +90,13 @@ const BUILTIN_ASSETS: CosmeticAsset[] = [
   {
     id: 'bg-arena',
     slot: 'background',
-    name: 'Double Dungeon',
-    description: 'Red alert dungeon background',
+    name: 'Red Alert',
+    description: 'Crimson warning-light background',
     rarity: 'epic',
     assetType: 'gradient',
     value: 'linear-gradient(135deg, #2a0a0a 0%, #1a0a0a 100%)',
     thumbnailUrl: null,
-    tags: ['dungeon', 'red', 'danger'],
+    tags: ['alert', 'red', 'danger'],
     defaultUnlocked: false,
     createdAt: '2024-01-01T00:00:00Z'
   },
@@ -159,8 +159,8 @@ const BUILTIN_ASSETS: CosmeticAsset[] = [
   {
     id: 'acc-glasses',
     slot: 'accessory',
-    name: 'Hunter Glasses',
-    description: 'Cool hunter sunglasses',
+    name: 'Focus Glasses',
+    description: 'Sharp sunglasses for sharp focus',
     rarity: 'uncommon',
     assetType: 'overlay',
     value: 'glasses',
@@ -173,12 +173,12 @@ const BUILTIN_ASSETS: CosmeticAsset[] = [
     id: 'acc-crown',
     slot: 'accessory',
     name: 'Shadow Crown',
-    description: 'Crown of the Shadow Monarch',
+    description: 'A crown of dark iron',
     rarity: 'legendary',
     assetType: 'overlay',
     value: 'crown',
     thumbnailUrl: null,
-    tags: ['crown', 'monarch', 'legendary'],
+    tags: ['crown', 'legendary'],
     defaultUnlocked: false,
     createdAt: '2024-01-01T00:00:00Z'
   },
@@ -241,8 +241,8 @@ const BUILTIN_ASSETS: CosmeticAsset[] = [
   {
     id: 'weapon-dagger',
     slot: 'weapon',
-    name: 'Hunter Dagger',
-    description: 'Standard hunter combat dagger',
+    name: 'Starter Dagger',
+    description: 'A reliable starter blade',
     rarity: 'uncommon',
     assetType: 'overlay',
     value: 'dagger',
@@ -254,8 +254,8 @@ const BUILTIN_ASSETS: CosmeticAsset[] = [
   {
     id: 'weapon-katana',
     slot: 'weapon',
-    name: 'Shadow Katana',
-    description: 'Jin-Woo\'s signature shadow-extended katana',
+    name: 'Night Katana',
+    description: 'A long blade with a midnight edge',
     rarity: 'epic',
     assetType: 'overlay',
     value: 'katana',
@@ -308,15 +308,15 @@ const BUILTIN_ASSETS: CosmeticAsset[] = [
     createdAt: '2024-01-01T00:00:00Z'
   },
   {
-    id: 'title-shadow-monarch',
+    id: 'title-summit',
     slot: 'title',
-    name: 'Shadow Monarch',
-    description: 'Title: Shadow Monarch',
+    name: 'Summit',
+    description: 'Title: Summit',
     rarity: 'legendary',
     assetType: 'badge',
-    value: 'Shadow Monarch',
+    value: 'Summit',
     thumbnailUrl: null,
-    tags: ['shadow', 'monarch', 'legendary'],
+    tags: ['crown', 'summit', 'legendary'],
     defaultUnlocked: false,
     createdAt: '2024-01-01T00:00:00Z'
   },

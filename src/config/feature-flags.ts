@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Feature Flags
+ * Ascendant - Feature Flags
  *
  * Central feature flag registry built from the static FEATURE_FLAGS in
  * app.config.ts, extended with runtime override capability.

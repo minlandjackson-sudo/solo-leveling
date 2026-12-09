@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Hooks
+ * Ascendant - Timeline Hooks
  *
  * React hooks for the timeline module.
  */
@@ -33,6 +33,7 @@ export function useTimeline() {
   const setDateRange = useTimelineStore((s) => s.setDateRange)
   const setSourceFilter = useTimelineStore((s) => s.setSourceFilter)
   const resetFilters = useTimelineStore((s) => s.resetFilters)
+  const loadInitial = useTimelineStore((s) => s.loadInitial)
   const loadMore = useTimelineStore((s) => s.loadMore)
   const clear = useTimelineStore((s) => s.clear)
 
@@ -56,6 +57,7 @@ export function useTimeline() {
     setDateRange,
     setSourceFilter,
     resetFilters,
+    loadInitial,
     loadMore,
     clear,
     categories,

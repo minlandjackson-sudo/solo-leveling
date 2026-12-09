@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Errors
+ * Ascendant - Timeline Errors
  *
  * Domain-specific error classes for the timeline system.
  */

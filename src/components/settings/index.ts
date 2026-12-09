@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Settings Component Barrel Exports
+ * Ascendant - Settings Component Barrel Exports
  */
 
 export { SettingsDialog } from './SettingsDialog'

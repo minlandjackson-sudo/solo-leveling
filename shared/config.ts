@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Shared Configuration Domain Types
+ * Ascendant - Shared Configuration Domain Types
  *
  * Pure, dependency-free domain types shared between the main process
  * (electron/main/config), the preload bridge, and the renderer

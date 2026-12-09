@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Cosmetic Store
+ * Ascendant - Cosmetic Store
  *
  * Zustand store for avatar customization state.
  */
@@ -69,7 +69,7 @@ export const useCosmeticStore = create<CosmeticStore>()(
       toggleUnlockPanel: () => set((state) => ({ isUnlockPanelOpen: !state.isUnlockPanelOpen }))
     }),
     {
-      name: 'solo-leveling-cosmetics',
+      name: 'ascendant-cosmetics',
       partialize: (state) => ({
         loadout: state.loadout,
         unlocks: state.unlocks

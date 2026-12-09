@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useLeveling Hook
+ * Ascendant - useLeveling Hook
  *
  * Composable hook that exposes level, rank, class, prestige, history,
  * milestones, and rewards data from the leveling store.

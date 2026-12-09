@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Service
+ * Ascendant - Identity Service
  *
  * Orchestrates the identity document lifecycle: creation, loading,
  * updating, reordering, and persistence. Persists the identity
@@ -99,7 +99,7 @@ export class IdentityService {
    * Checks whether the storage IPC bridge is available.
    */
   private isStorageAvailable(): boolean {
-    return typeof window !== 'undefined' && Boolean(window.soloLeveling?.storage)
+    return typeof window !== 'undefined' && Boolean(window.ascendant?.storage)
   }
 
   /**
@@ -112,7 +112,7 @@ export class IdentityService {
     }
 
     try {
-      const stored = await window.soloLeveling.storage.readJson<IdentityDocument>(
+      const stored = await window.ascendant.storage.readJson<IdentityDocument>(
         STORAGE_NAMESPACE,
         ...this.getStoragePath()
       )
@@ -149,7 +149,7 @@ export class IdentityService {
       return
     }
     try {
-      await window.soloLeveling.storage.writeJson(
+      await window.ascendant.storage.writeJson(
         STORAGE_NAMESPACE,
         document,
         ...this.getStoragePath()

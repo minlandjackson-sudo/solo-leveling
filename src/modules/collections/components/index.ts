@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Module Components Barrel
+ * Ascendant - Collections Module Components Barrel
  *
  * Central export point for all collections-domain UI components.
  */

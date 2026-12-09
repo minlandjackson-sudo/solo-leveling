@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer } from 'electron'
 
 /**
- * SOLO LEVELING - Electron Preload Script
+ * Ascendant - Electron Preload Script
  *
  * This script runs in an isolated context between the main process
  * and the renderer. It exposes a controlled, typed API to the renderer
@@ -114,7 +114,8 @@ const api = {
   app: {
     getInfo: (): Promise<AppInfo> => ipcRenderer.invoke('app:get-info'),
     getVersion: (): Promise<string> => ipcRenderer.invoke('app:get-version'),
-    relaunch: (): Promise<void> => ipcRenderer.invoke('app:relaunch')
+    relaunch: (): Promise<void> => ipcRenderer.invoke('app:relaunch'),
+    toggleDevTools: (): Promise<void> => ipcRenderer.invoke('app:toggle-devtools')
   },
 
   /**
@@ -296,10 +297,10 @@ const api = {
 // Expose the API to the renderer via contextBridge
 // -----------------------------------------------------------------------------
 
-contextBridge.exposeInMainWorld('soloLeveling', api)
+contextBridge.exposeInMainWorld('ascendant', api)
 
 // -----------------------------------------------------------------------------
 // Type export for the renderer (consumed via typeof)
 // -----------------------------------------------------------------------------
 
-export type SoloLevelingAPI = typeof api
+export type AscendantAPI = typeof api

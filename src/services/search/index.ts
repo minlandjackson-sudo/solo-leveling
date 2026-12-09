@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Search Service Barrel Exports
+ * Ascendant - Search Service Barrel Exports
  *
  * Central export point for the global search system's services layer.
  * Provides the search index, provider registry, and types.

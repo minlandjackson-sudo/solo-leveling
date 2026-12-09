@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Top Bar Window Controls Component
+ * Ascendant - Top Bar Window Controls Component
  *
  * Custom window control buttons for the Electron title bar.
  * Includes minimize, maximize/restore, and close buttons.

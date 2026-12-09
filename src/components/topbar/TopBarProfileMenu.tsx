@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Top Bar Profile Menu Component
+ * Ascendant - Top Bar Profile Menu Component
  *
  * Profile avatar button with dropdown menu for account actions.
  */
@@ -76,24 +76,28 @@ export function TopBarProfileMenu({
       id: 'profile',
       label: 'Profile',
       icon: User,
+      enabled: Boolean(onProfile),
       onClick: () => { onProfile?.(); onClose() }
     },
     {
       id: 'settings',
       label: 'Settings',
       icon: Settings,
+      enabled: Boolean(onSettings),
       onClick: () => { onSettings?.(); onClose() }
     },
     {
       id: 'keyboard',
       label: 'Keyboard Shortcuts',
       icon: Keyboard,
+      enabled: Boolean(onKeyboardShortcuts),
       onClick: () => { onKeyboardShortcuts?.(); onClose() }
     },
     {
       id: 'help',
       label: 'Help & Support',
       icon: HelpCircle,
+      enabled: Boolean(onHelp),
       onClick: () => { onHelp?.(); onClose() }
     },
     {
@@ -101,9 +105,10 @@ export function TopBarProfileMenu({
       label: 'Sign Out',
       icon: LogOut,
       danger: true,
+      enabled: Boolean(onLogout),
       onClick: () => { onLogout?.(); onClose() }
     }
-  ]
+  ].filter((item) => item.enabled)
 
   return (
     <div ref={menuRef} className="relative">

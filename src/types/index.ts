@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Shared Type Definitions
+ * Ascendant - Shared Type Definitions
  *
  * This file contains shared TypeScript types and interfaces used across
  * the renderer process. Domain-specific types will be added in their
@@ -33,7 +33,7 @@ export type Timestamp = number
 export enum Theme {
   Dark = 'dark',
   Light = 'light',
-  ShadowMonarch = 'shadow-monarch',
+  VoidViolet = 'void-violet',
   Cyber = 'cyber',
   Emerald = 'emerald',
   RoyalGold = 'royal-gold',

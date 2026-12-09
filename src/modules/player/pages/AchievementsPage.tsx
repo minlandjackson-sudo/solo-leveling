@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - AchievementsPage
+ * Ascendant - AchievementsPage
  *
  * Main achievements overview page. Initializes the achievement engine
  * on mount and renders the overview stats plus per-category sections.

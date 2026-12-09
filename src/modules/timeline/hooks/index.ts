@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Hooks Barrel
+ * Ascendant - Timeline Hooks Barrel
  *
  * Central export point for all timeline-domain hooks.
  */

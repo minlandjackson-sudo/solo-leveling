@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Page
+ * Ascendant - Timeline Page
  *
  * Main page for the timeline module.
  * Lazy-loaded via React.lazy in the route configuration.

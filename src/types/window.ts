@@ -1,7 +1,7 @@
 import type React from 'react'
 
 /**
- * SOLO LEVELING - Window Layout Types
+ * Ascendant - Window Layout Types
  *
  * Type definitions for the window layout system, including
  * window state, display info, layout configuration, and

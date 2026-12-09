@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Search Provider Interface
+ * Ascendant - Search Provider Interface
  *
  * Defines the extensible provider interface for the global search system.
  * Any module can register a SearchProvider to contribute results to the

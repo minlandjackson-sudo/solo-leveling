@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - AchievementCard Component
+ * Ascendant - AchievementCard Component
  *
  * Displays a single achievement: title, description, category chip,
  * rarity-colored accent, difficulty, XP + coin rewards, progress bar,
@@ -22,7 +22,6 @@ import {
   Flame,
   BookOpen,
   Timer,
-  CalendarCheck,
   Briefcase,
   Wallet,
   Heart,

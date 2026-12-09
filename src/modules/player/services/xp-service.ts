@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - XP Service
+ * Ascendant - XP Service
  *
  * Public API wrapper around the XP Manager.
  * Other modules should import and use xpService to award XP.

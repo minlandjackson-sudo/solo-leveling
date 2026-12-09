@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Settings Dialog Component
+ * Ascendant - Settings Dialog Component
  *
  * Main settings dialog with sidebar navigation and all 10 settings pages.
  * Opens as a modal overlay with smooth animations.
