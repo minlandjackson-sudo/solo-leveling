@@ -104,7 +104,7 @@ export function TopBar({
   return (
     <header
       className={cn(
-        'flex h-14 items-center justify-between border-b border-border/30 bg-background px-4',
+        'chrome-surface flex h-14 shrink-0 items-center justify-between border-b border-border/50 px-4',
         'z-40',
         className
       )}

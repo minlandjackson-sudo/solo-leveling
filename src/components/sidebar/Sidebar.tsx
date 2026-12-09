@@ -179,8 +179,8 @@ export function Sidebar({
     <motion.aside
       ref={sidebarRef}
       className={cn(
-        'relative flex flex-col overflow-hidden bg-background',
-        'border-r border-border/30',
+        'chrome-surface relative flex flex-col overflow-hidden',
+        'border-r border-border/50',
         'z-50',
         className
       )}

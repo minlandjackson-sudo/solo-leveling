@@ -15,7 +15,6 @@ export {
 } from './SettingsControls'
 export {
   GeneralSettings,
-  AppearanceSettings,
   AISettings,
   NotificationsSettings,
   ShortcutsSettings,
@@ -25,3 +24,4 @@ export {
   AdvancedSettings,
   DeveloperSettings
 } from './SettingsPages'
+export { AppearanceSettings } from './AppearanceSettings'

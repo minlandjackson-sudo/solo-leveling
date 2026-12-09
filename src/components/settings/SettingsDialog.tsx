@@ -5,6 +5,7 @@
  * Opens as a modal overlay with smooth animations.
  */
 
+import { AppearanceSettings } from './AppearanceSettings'
 import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -24,7 +25,6 @@ import { cn } from '@/utils/cn'
 import { useSettingsStore } from '@/store/settings-store'
 import {
   GeneralSettings,
-  AppearanceSettings,
   AISettings,
   NotificationsSettings,
   ShortcutsSettings,

@@ -5,6 +5,7 @@ import { Ollama } from 'ollama'
 import { windowStateManager } from './windowState'
 import { storageManager } from './storage'
 import { dbConnection, handleDatabaseQuery } from './database'
+import { registerBackgroundHandlers, registerMediaScheme } from './appearance/background'
 
 /**
  * Ascendant - Electron Main Process
@@ -23,6 +24,9 @@ import { dbConnection, handleDatabaseQuery } from './database'
  */
 
 let mainWindow: BrowserWindow | null = null
+
+// Custom schemes must be registered before the app is ready
+registerMediaScheme()
 
 /**
  * Application info returned to the renderer via `app:get-info`.
@@ -151,6 +155,9 @@ function createWindow(): void {
  * Registers all IPC handlers for window operations.
  */
 function registerIpcHandlers(): void {
+  // Appearance: custom background image picker + ascendant-media:// protocol
+  registerBackgroundHandlers(() => mainWindow)
+
   // Window control operations
   ipcMain.handle('window:minimize', () => {
     mainWindow?.minimize()

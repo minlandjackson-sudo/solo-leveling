@@ -197,3 +197,120 @@
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
+/* -----------------------------------------------------------------------------
+   Appearance: shell surfaces, glass mode, display preferences
+   -----------------------------------------------------------------------------
+   AppearanceEffects sets these on <html>:
+     --chrome-alpha / --chrome-blur   sidebar, top bar, dock
+     --surface-alpha                  cards (see tailwind.config.js)
+     data-glass, data-layout, data-compact, data-motion
+   -------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --chrome-alpha: 1;
+    --chrome-blur: 0px;
+    --surface-alpha: 1;
+    font-size: var(--app-font-size, 16px);
+  }
+
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  /* Sidebar, top bar and dock: solid by default, frosted over a background image */
+  .chrome-surface {
+    background-color: hsl(var(--background) / var(--chrome-alpha));
+    backdrop-filter: blur(var(--chrome-blur)) saturate(140%);
+  }
+
+  /* Premium panel used by dashboard widgets and layout frames */
+  .panel {
+    @apply relative rounded-xl border border-border/60 bg-card;
+    box-shadow:
+      0 1px 0 0 hsl(var(--foreground) / 0.04) inset,
+      0 12px 32px -18px hsl(0 0% 0% / 0.6);
+  }
+
+  .panel-title {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground;
+  }
+
+  /* Thin accent line along the top edge of a panel */
+  .panel-accent::before {
+    content: '';
+    position: absolute;
+    inset: 0 16px auto 16px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.7), transparent);
+  }
+
+  .text-gradient-primary {
+    background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Glass: cards blur what is behind them */
+html[data-glass='true'] [class*='bg-card'] {
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* HUD layout: corner brackets on panels for a command-center feel */
+html[data-layout='hud'] .panel::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(hsl(var(--primary)), hsl(var(--primary))) top left / 14px 1.5px,
+    linear-gradient(hsl(var(--primary)), hsl(var(--primary))) top left / 1.5px 14px,
+    linear-gradient(hsl(var(--primary)), hsl(var(--primary))) bottom right / 14px 1.5px,
+    linear-gradient(hsl(var(--primary)), hsl(var(--primary))) bottom right / 1.5px 14px;
+  background-repeat: no-repeat;
+  opacity: 0.85;
+}
+
+/* Compact mode: tighter spacing in the main content area */
+html[data-compact='true'] .app-content {
+  --content-pad: 1rem;
+}
+
+/* Animations off / reduced */
+html[data-motion='none'] *,
+html[data-motion='none'] *::before,
+html[data-motion='none'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] *::before,
+html[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* Widget header links make room for the edit controls in Customize mode */
+[data-editing] .widget-action {
+  visibility: hidden;
+}
+
+/* Light themes: softer panel shadow */
+html.light .panel {
+  box-shadow:
+    0 1px 2px hsl(222 30% 20% / 0.05),
+    0 10px 28px -18px hsl(222 30% 20% / 0.22);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
