@@ -128,7 +128,7 @@ export const DEFAULT_SETTINGS: Settings = {
   xpMultiplier: 1.0,
 
   // Appearance
-  theme: Theme.Dark,
+  theme: Theme.Obsidian,
   fontSize: 'md',
   animations: 'full',
   sidebarCollapsed: false,

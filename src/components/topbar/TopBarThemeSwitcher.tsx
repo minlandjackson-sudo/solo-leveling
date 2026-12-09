@@ -5,19 +5,20 @@
  * Shows current theme icon and tooltip with next theme name.
  */
 
-import { Sun, Moon, Sparkles, Monitor, Palette } from 'lucide-react'
+import { Sun, Moon, Sparkles, Flame, Leaf, Contrast, Palette } from 'lucide-react'
 import { cn } from '@/utils/cn'
 import { useThemeStore } from '@/store/theme-store'
 import { Theme } from '@/types'
 import { THEME_DEFINITIONS } from '@/config/themes'
 
 const THEME_ICONS: Record<string, typeof Sun> = {
-  [Theme.Dark]: Moon,
-  [Theme.Light]: Sun,
+  [Theme.Obsidian]: Moon,
+  [Theme.Aurum]: Sparkles,
+  [Theme.Crimson]: Flame,
   [Theme.VoidViolet]: Sparkles,
-  [Theme.Cyber]: Monitor,
-  [Theme.Emerald]: Palette,
-  [Theme.RoyalGold]: Palette
+  [Theme.Emerald]: Leaf,
+  [Theme.Monochrome]: Contrast,
+  [Theme.Arctic]: Sun
 }
 
 export function TopBarThemeSwitcher() {

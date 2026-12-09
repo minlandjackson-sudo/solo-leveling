@@ -8,8 +8,8 @@
 
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { Theme } from '@/types'
-import { getThemeDefinition, getThemeList } from '@/config/themes'
+import type { Theme } from '@/types'
+import { DEFAULT_THEME, getThemeDefinition, getThemeList } from '@/config/themes'
 import type { ThemeDefinition } from '@/config/themes'
 
 interface ThemeState {
@@ -39,8 +39,8 @@ type ThemeStore = ThemeState & ThemeActions
 const THEME_CYCLE = getThemeList().map((t) => t.id)
 
 const initialState: ThemeState = {
-  theme: Theme.Dark,
-  definition: getThemeDefinition(Theme.Dark),
+  theme: DEFAULT_THEME,
+  definition: getThemeDefinition(DEFAULT_THEME),
   isDark: true
 }
 
@@ -85,10 +85,23 @@ export const useThemeStore = create<ThemeStore>()(
     }),
     {
       name: 'ascendant-theme',
+      version: 1,
       partialize: (state) => ({
         theme: state.theme,
         isDark: state.isDark
-      })
+      }),
+      // Theme ids changed in v1: map anything unknown to the default preset
+      migrate: (persisted) => {
+        const stored = (persisted ?? {}) as Partial<ThemeState>
+        const theme = THEME_CYCLE.includes(stored.theme as Theme) ? (stored.theme as Theme) : DEFAULT_THEME
+        return { theme, isDark: getThemeDefinition(theme).isDark } as ThemeStore
+      },
+      // Re-derive the full definition after loading from storage
+      onRehydrateStorage: () => (state) => {
+        if (!state) return
+        const theme = THEME_CYCLE.includes(state.theme) ? state.theme : DEFAULT_THEME
+        state.setTheme(theme)
+      }
     }
   )
 )

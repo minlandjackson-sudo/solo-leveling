@@ -39,6 +39,7 @@ import {
 } from './config-store'
 import { validateAgainstEntry } from './validation'
 import { DEFAULT_SETTINGS } from '@/types/settings'
+import { Theme } from '@/types'
 import {
   APP_CONFIG,
   WINDOW_CONFIG,
@@ -555,7 +556,7 @@ function inferEnumValues(key: ConfigKey): unknown[] {
     case 'settings.logLevel':
       return ['error', 'warn', 'info', 'debug', 'trace']
     case 'settings.theme':
-      return ['dark', 'light', 'void-violet', 'cyber', 'emerald', 'royal-gold', 'crimson', 'forest', 'ocean', 'galaxy', 'ice', 'sunset', 'midnight']
+      return Object.values(Theme)
     default:
       return []
   }
