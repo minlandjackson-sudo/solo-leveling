@@ -87,6 +87,9 @@ export const DEFAULT_BACKGROUND: BackgroundSettings = {
 // -----------------------------------------------------------------------------
 
 export type WidgetId =
+  | 'today'
+  | 'habits'
+  | 'focus'
   | 'level'
   | 'rank'
   | 'xp'
@@ -100,6 +103,9 @@ export const DEFAULT_WIDGET_ORDER: WidgetId[] = [
   'level',
   'rank',
   'xp',
+  'today',
+  'habits',
+  'focus',
   'activity',
   'achievements',
   'campaigns',
@@ -130,11 +136,16 @@ interface AppearanceActions {
   resetWidgets: () => void
 }
 
-/** Keep only known widget ids and append any new ones, so updates never lose widgets */
+/**
+ * Keep only known widget ids and add any new ones at their default position,
+ * so updates never lose widgets and new ones show up where they belong.
+ */
 function normalizeOrder(order: WidgetId[] | undefined): WidgetId[] {
-  const known = (order ?? []).filter((id) => DEFAULT_WIDGET_ORDER.includes(id))
-  const missing = DEFAULT_WIDGET_ORDER.filter((id) => !known.includes(id))
-  return [...known, ...missing]
+  const result = (order ?? []).filter((id, i, all) => DEFAULT_WIDGET_ORDER.includes(id) && all.indexOf(id) === i)
+  DEFAULT_WIDGET_ORDER.forEach((id, index) => {
+    if (!result.includes(id)) result.splice(Math.min(index, result.length), 0, id)
+  })
+  return result
 }
 
 export const useAppearanceStore = create<AppearanceState & AppearanceActions>()(

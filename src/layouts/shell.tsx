@@ -6,6 +6,7 @@
  */
 
 import { useState } from 'react'
+import { FocusPill } from '@/components/core/FocusPill'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { APP_ROUTES, type AppRoute } from '@/app/navigation'
@@ -27,6 +28,7 @@ export function ShellActions({ shell, compactSearch = false }: { shell: ShellCon
 
   return (
     <div className="flex items-center gap-1.5">
+      <FocusPill />
       <TopBarCommandPalette onClick={shell.openSearch} iconOnly={compactSearch} />
       <div className="mx-1 h-5 w-px bg-border/40" />
       <TopBarThemeSwitcher />

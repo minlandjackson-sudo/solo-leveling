@@ -12,11 +12,13 @@ import { SettingsDialog } from '@/components/settings'
 import { ToastViewport } from '@/components/toast'
 import { SearchDialog } from '@/components/search'
 import { AppLayout } from '@/layouts/AppLayout'
+import { CoreRuntime } from '@/components/core/CoreRuntime'
 
 function App(): JSX.Element {
   return (
     <HashRouter>
       <AppearanceEffects>
+        <CoreRuntime />
         <AppBackground />
         <AppLayout />
         <SettingsDialog />

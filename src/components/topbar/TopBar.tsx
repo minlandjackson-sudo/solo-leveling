@@ -30,6 +30,7 @@ import { TopBarCommandPalette } from './TopBarCommandPalette'
 import { TopBarNotifications } from './TopBarNotifications'
 import { TopBarProfileMenu } from './TopBarProfileMenu'
 import { TopBarWindowControls } from './TopBarWindowControls'
+import { FocusPill } from '@/components/core/FocusPill'
 import type { BreadcrumbItem } from './TopBarBreadcrumbs'
 
 interface TopBarProps {
@@ -125,6 +126,9 @@ export function TopBar({
 
       {/* Right section: Actions */}
       <div className="flex items-center gap-1.5">
+        {/* Running focus session */}
+        <FocusPill />
+
         {/* Global search (opens the search dialog) */}
         <TopBarCommandPalette onClick={onCommandPalette} />
 

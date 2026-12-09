@@ -17,7 +17,7 @@ import { cn } from '@/utils/cn'
 // Building blocks
 // -----------------------------------------------------------------------------
 
-function WidgetHeader({ title, action }: { title: string; action?: ReactNode }) {
+export function WidgetHeader({ title, action }: { title: string; action?: ReactNode }) {
   return (
     <div className="mb-4 flex items-center justify-between">
       <h3 className="panel-title">{title}</h3>
@@ -26,7 +26,7 @@ function WidgetHeader({ title, action }: { title: string; action?: ReactNode }) 
   )
 }
 
-function OpenLink({ to, label = 'Open' }: { to: string; label?: string }) {
+export function OpenLink({ to, label = 'Open' }: { to: string; label?: string }) {
   const navigate = useNavigate()
   return (
     <button

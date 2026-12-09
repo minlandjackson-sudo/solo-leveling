@@ -8,6 +8,10 @@
 import type { ComponentType, ReactElement } from 'react'
 import {
   BarChart3,
+  BookOpen,
+  Repeat2,
+  Target,
+  Timer,
   BookMarked,
   Brain,
   Gem,
@@ -26,6 +30,10 @@ import { CollectionsPage } from '@/modules/collections/pages'
 import { CampaignsPage } from '@/modules/campaigns/pages'
 import { StatisticsPage } from '@/modules/statistics/pages'
 import { TimelinePage } from '@/modules/timeline/pages'
+import { QuestsPage } from '@/modules/quests/QuestsPage'
+import { HabitsPage } from '@/modules/habits/HabitsPage'
+import { FocusPage } from '@/modules/focus/FocusPage'
+import { JournalPage } from '@/modules/journal/JournalPage'
 import type { SidebarSection } from '@/types/sidebar'
 
 export interface AppRoute {
@@ -35,7 +43,7 @@ export interface AppRoute {
   icon: ComponentType<{ className?: string }>
   element: ReactElement
   /** Sidebar section this route is listed under */
-  section: 'overview' | 'character' | 'journey' | 'upcoming'
+  section: 'today' | 'insights' | 'character' | 'journey' | 'upcoming'
   badge?: string
 }
 
@@ -46,7 +54,39 @@ export const APP_ROUTES: AppRoute[] = [
     path: '/',
     icon: LayoutDashboard,
     element: <DashboardPage />,
-    section: 'overview'
+    section: 'today'
+  },
+  {
+    id: 'quests',
+    label: 'Quests',
+    path: '/quests',
+    icon: Target,
+    element: <QuestsPage />,
+    section: 'today'
+  },
+  {
+    id: 'habits',
+    label: 'Habits',
+    path: '/habits',
+    icon: Repeat2,
+    element: <HabitsPage />,
+    section: 'today'
+  },
+  {
+    id: 'focus',
+    label: 'Focus',
+    path: '/focus',
+    icon: Timer,
+    element: <FocusPage />,
+    section: 'today'
+  },
+  {
+    id: 'journal',
+    label: 'Journal',
+    path: '/journal',
+    icon: BookOpen,
+    element: <JournalPage />,
+    section: 'today'
   },
   {
     id: 'timeline',
@@ -54,7 +94,7 @@ export const APP_ROUTES: AppRoute[] = [
     path: '/timeline',
     icon: ScrollText,
     element: <TimelinePage />,
-    section: 'overview'
+    section: 'insights'
   },
   {
     id: 'statistics',
@@ -62,7 +102,7 @@ export const APP_ROUTES: AppRoute[] = [
     path: '/statistics',
     icon: BarChart3,
     element: <StatisticsPage />,
-    section: 'overview'
+    section: 'insights'
   },
   {
     id: 'player',
@@ -130,7 +170,8 @@ export const APP_ROUTES: AppRoute[] = [
 ]
 
 const SECTION_TITLES: Record<AppRoute['section'], string> = {
-  overview: 'Overview',
+  today: 'Today',
+  insights: 'Insights',
   character: 'Character',
   journey: 'Journey',
   upcoming: 'Coming Soon'
@@ -143,7 +184,7 @@ export function shortcutFor(index: number): string | undefined {
 
 /** Sidebar sections built from the route list */
 export function buildSidebarSections(): SidebarSection[] {
-  const order: AppRoute['section'][] = ['overview', 'character', 'journey', 'upcoming']
+  const order: AppRoute['section'][] = ['today', 'insights', 'character', 'journey', 'upcoming']
   return order
     .map((section) => ({
       id: section,

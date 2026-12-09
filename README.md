@@ -33,8 +33,8 @@ Ascendant is under active development. See the [roadmap](#roadmap).
 | Achievements, collections, identity, timeline, campaigns | ✅ Built |
 | Local SQLite database with versioned migrations | ✅ Built |
 | 7 themes, 4 layouts, custom background, widget dashboard | ✅ Built |
-| Quests, habits, focus timer, journal, penalty quests | 🚧 Next |
-| Skill tree, data-driven challenges, party rewards | 🚧 Planned |
+| Quests, habits, focus timer, journal, penalty quests | ✅ Built |
+| Skill tree, data-driven challenges, party rewards | 🚧 Next |
 | Demo mode, Windows installer | 🚧 Planned |
 | AI mentor (local, via Ollama) | 💤 Later |
 
@@ -81,6 +81,7 @@ The installer is written to `release/`.
 | `npm run build:win` | Build and package the Windows installer |
 | `npm run typecheck` | Type-check the main and renderer code |
 | `npm run lint` / `lint:fix` | Run ESLint |
+| `npm test` / `test:watch` | Run the unit tests (Vitest) |
 | `npm run format` | Format code with Prettier |
 | `npm run icons` | Regenerate `icon.png` / `icon.ico` from `resources/logo.svg` |
 
@@ -90,11 +91,13 @@ The installer is written to `release/`.
 ascendant/
 ├── electron/
 │   ├── main/
+│   │   ├── core/       # Quests, habits, focus sessions, journal, daily rollover
 │   │   ├── database/   # SQLite connection, migrations, repositories, IPC dispatch
 │   │   ├── storage/    # Sandboxed file storage in the app-data folder
 │   │   └── backup/     # Backup archive builder
 │   └── preload/        # Typed window.ascendant API (contextBridge)
-├── shared/             # Types shared by main and renderer (DTOs, config)
+├── shared/             # Types and pure game rules shared by main and renderer
+├── tests/              # Unit tests for the game rules
 ├── resources/          # Logo and app icons
 ├── scripts/            # Build helpers (icon generator)
 └── src/                # React renderer
@@ -111,13 +114,16 @@ ascendant/
 - **Migrations:** each schema change is appended to `electron/main/database/migrations.ts`. Applied migrations are tracked in SQLite's `user_version`.
 - **Navigation:** `src/app/navigation.tsx` is the single source for the sidebar, routes, page titles and `Ctrl+1…9` shortcuts.
 - **Layouts:** `src/layouts/` holds four layouts (Classic, Top Nav, Compact Rail, HUD). They share one `useShell()` hook, so routes, shortcuts and dialogs behave the same in every layout.
+- **Game rules:** `shared/core/rules.ts` holds the pure rules (XP values, proof checks, streaks, penalty planning) with unit tests in `tests/`. The main process applies them in `electron/main/core/`, writing each action and the XP it earns in one SQLite transaction.
+- **Proof:** a quest is completed in the main process, never in the UI. Note-proof quests need a note of at least 10 characters. Timer-proof quests need a finished focus session of the required length, and a session can't be claimed as finished before that much real time has passed.
+- **Penalties:** at startup and when the day changes, a rollover looks at every day since it last ran. A missed daily creates a penalty quest due the next day; an unfinished penalty resets habit streaks. XP is never taken away.
 - **Custom backgrounds:** the chosen image is copied into the app-data folder and served through a private `ascendant-media://` protocol that only reads from that folder. The renderer never sees a file path.
 
 ## Roadmap
 
 1. **Foundation**: working database, zero type and lint errors, rebrand, CI ✅
 2. **Design system**: premium themes, 4 switchable layouts, custom background with blend controls ✅
-3. **Core loop**: quests (with penalty quests), habits, focus timer as proof, journal
+3. **Core loop**: quests (with penalty quests), habits, focus timer as proof, journal ✅
 4. **Progression**: skill tree, challenges generated from your data, party rewards, live statistics
 5. **Showcase**: demo mode, Windows installer, screenshots
 

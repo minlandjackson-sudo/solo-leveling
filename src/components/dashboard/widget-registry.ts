@@ -14,7 +14,7 @@ import {
   RankWidget,
   XPWidget
 } from './widgets'
-
+import { FocusWidget, HabitsWidget, TodayWidget } from './core-widgets'
 
 export interface WidgetDefinition {
   title: string
@@ -24,6 +24,9 @@ export interface WidgetDefinition {
 }
 
 export const WIDGETS: Record<WidgetId, WidgetDefinition> = {
+  today: { title: "Today's quests", span: 2, component: TodayWidget },
+  habits: { title: 'Habits', span: 1, component: HabitsWidget },
+  focus: { title: 'Focus', span: 1, component: FocusWidget },
   level: { title: 'Level', span: 2, component: LevelWidget },
   rank: { title: 'Rank', span: 1, component: RankWidget },
   xp: { title: 'XP earned', span: 1, component: XPWidget },
