@@ -14,7 +14,9 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # better-sqlite3 ships prebuilt Windows binaries for Node 22+ only;
+          # older Node would try to compile it and needs Visual Studio
+          node-version: 24
           cache: npm
 
       - name: Install dependencies

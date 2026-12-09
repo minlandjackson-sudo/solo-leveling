@@ -14,6 +14,9 @@
   "bugs": {
     "url": "https://github.com/minlandjackson-sudo/solo-leveling/issues"
   },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",

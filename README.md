@@ -53,7 +53,7 @@ Ascendant is under active development. See the [roadmap](#roadmap).
 
 ## Getting started
 
-Requires [Node.js](https://nodejs.org/) 20 or later, on Windows.
+Requires [Node.js](https://nodejs.org/) 22 or later, on Windows.
 
 ```bash
 git clone https://github.com/minlandjackson-sudo/solo-leveling.git
