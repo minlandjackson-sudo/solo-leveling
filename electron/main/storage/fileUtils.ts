@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - File Utilities
+ * Ascendant - File Utilities
  *
  * Core low-level file system helpers used by the StorageManager.
  * All functions are promise-based (fs/promises) and wrap errors

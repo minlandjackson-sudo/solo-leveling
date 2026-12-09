@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Search Utilities
+ * Ascendant - Identity Search Utilities
  *
  * Pure functions for filtering identity entries and sections
  * by a search query. Case-insensitive across title, description,

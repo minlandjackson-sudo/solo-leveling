@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Search Provider
+ * Ascendant - Collections Search Provider
  *
  * Registers the Collections module as a search provider in the global
  * search system, so collection items appear in the global search dialog.

@@ -1,9 +1,10 @@
 {
-  "name": "solo-leveling",
+  "name": "ascendant",
+  "productName": "Ascendant",
   "version": "1.0.0",
-  "description": "Transform your life into an RPG game where every action earns XP, unlocks skills, and levels up the player.",
+  "description": "Level up your real life. A local-first desktop RPG where real, proven work earns XP, ranks and rewards.",
   "main": "./out/main/index.js",
-  "author": "SOLO LEVELING",
+  "author": "Abeer",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -26,7 +27,8 @@
     "typecheck:web": "tsc --noEmit -p tsconfig.web.json",
     "typecheck": "npm run typecheck:node && npm run typecheck:web",
     "postinstall": "electron-builder install-app-deps",
-    "lint:fix": "eslint . --ext .ts,.tsx --fix"
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
+    "icons": "electron scripts/generate-icons.cjs"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",

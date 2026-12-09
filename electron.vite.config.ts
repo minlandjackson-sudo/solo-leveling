@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
 
 /**
- * SOLO LEVELING - Electron Vite Configuration
+ * Ascendant - Electron Vite Configuration
  *
  * This unified configuration handles three build targets:
  * 1. Main process  - Node.js environment (Electron main)

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Settings Control Components
+ * Ascendant - Settings Control Components
  *
  * Reusable form controls for settings pages:
  * - Toggle (switch)

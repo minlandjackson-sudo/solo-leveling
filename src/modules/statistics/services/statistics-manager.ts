@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Manager
+ * Ascendant - Statistics Manager
  *
  * Central hub for collecting, aggregating, and querying statistics
  * from registered provider modules.

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Toast Components Barrel Export
+ * Ascendant - Toast Components Barrel Export
  *
  * Central export point for all toast-related components,
  * hooks, utilities, and types.

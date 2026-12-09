@@ -2,7 +2,7 @@ import { type ClassValue, clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 
 /**
- * SOLO LEVELING - Class Name Utility
+ * Ascendant - Class Name Utility
  *
  * This function merges Tailwind CSS classes intelligently, resolving
  * conflicts and combining conditional classes. It is the standard

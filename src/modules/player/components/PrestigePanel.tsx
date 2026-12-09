@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - PrestigePanel Component
+ * Ascendant - PrestigePanel Component
  *
  * Displays prestige information and allows the player to prestige
  * when requirements are met. Shows prestige level, bonuses, and

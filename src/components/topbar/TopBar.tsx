@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Main Top Bar Component
+ * Ascendant - Main Top Bar Component
  *
  * The top navigation bar containing:
  * - Breadcrumbs / Current page title
@@ -16,7 +16,7 @@
  * <TopBar
  *   breadcrumbs={[{ label: 'Dashboard', isCurrent: true }]}
  *   pageTitle="Dashboard"
- *   userName="Shadow Monarch"
+ *   userName="Alex"
  *   onSettingsClick={() => {}}
  * />
  * ```

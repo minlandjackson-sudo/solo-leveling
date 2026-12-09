@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - AvatarPreview Component
+ * Ascendant - AvatarPreview Component
  *
  * Renders the player's avatar with equipped cosmetics:
  * portrait, background, frame, accessories, pet, weapon, mount, title.

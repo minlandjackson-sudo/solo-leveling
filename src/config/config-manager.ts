@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Config Manager (Renderer Central Service)
+ * Ascendant - Config Manager (Renderer Central Service)
  *
  * The central configuration service in the renderer process.
  *
@@ -403,7 +403,7 @@ class ConfigManager {
 
   private getIPC(): ConfigBridge | null {
     if (typeof window === 'undefined') return null
-    const bridge = window.soloLeveling as unknown as { config?: ConfigBridge } | undefined
+    const bridge = window.ascendant as unknown as { config?: ConfigBridge } | undefined
     return bridge?.config ?? null
   }
 
@@ -555,7 +555,7 @@ function inferEnumValues(key: ConfigKey): unknown[] {
     case 'settings.logLevel':
       return ['error', 'warn', 'info', 'debug', 'trace']
     case 'settings.theme':
-      return ['dark', 'light', 'shadow-monarch', 'cyber', 'emerald', 'royal-gold', 'crimson', 'forest', 'ocean', 'galaxy', 'ice', 'sunset', 'midnight']
+      return ['dark', 'light', 'void-violet', 'cyber', 'emerald', 'royal-gold', 'crimson', 'forest', 'ocean', 'galaxy', 'ice', 'sunset', 'midnight']
     default:
       return []
   }

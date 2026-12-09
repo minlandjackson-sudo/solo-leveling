@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - PlayerDashboardPage
+ * Ascendant - PlayerDashboardPage
  *
  * Main player overview page showing profile card, stats grid,
  * level progress, and recent activity. Integrates all the new

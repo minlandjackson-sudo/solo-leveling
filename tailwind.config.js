@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 /**
- * SOLO LEVELING - Tailwind CSS Configuration
+ * Ascendant - Tailwind CSS Configuration
  *
  * Design System Foundation:
  * - Dark mode via class strategy (enables theme switching)

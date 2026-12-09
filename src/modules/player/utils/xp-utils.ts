@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player XP Utilities
+ * Ascendant - Player XP Utilities
  *
  * Pure helper functions for XP math. These contain no business
  * logic or side effects — only deterministic calculations that

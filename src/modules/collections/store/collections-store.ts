@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Store
+ * Ascendant - Collections Store
  *
  * Zustand store managing the Collections System state. Orchestrates
  * the collection catalog, unlock/favorite tracking, progress, and
@@ -276,7 +276,7 @@ export const useCollectionsStore = create<CollectionsStore>()(
       }
     }),
     {
-      name: 'solo-leveling-collections-store',
+      name: 'ascendant-collections-store',
       partialize: (state) => ({
         // Persist UI preferences only — authoritative unlock/favorite
         // state lives in the service's file-backed JSON.

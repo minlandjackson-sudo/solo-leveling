@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Profile Constants
+ * Ascendant - Player Profile Constants
  *
  * Static option lists for the player profile editor:
  * genders, countries, timezones, and languages.

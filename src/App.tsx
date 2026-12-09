@@ -2,9 +2,9 @@ import { useEffect, useCallback } from 'react'
 import { HashRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom'
 
 /**
- * SOLO LEVELING - Root App Component
+ * Ascendant - Root App Component
  *
- * This is the root component for the SOLO LEVELING desktop application.
+ * This is the root component for the Ascendant desktop application.
  * It provides:
  * - Routing (react-router-dom with HashRouter for Electron)
  * - Player module pages (dashboard, leveling)
@@ -280,7 +280,7 @@ function DashboardPage() {
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
         <p className="text-muted-foreground">
-          Welcome back, Hunter. Your journey continues.
+          Welcome back. Keep climbing.
         </p>
       </div>
       <PlayerDashboardPage />
@@ -296,8 +296,8 @@ function AppShell() {
   const { open: openSettings } = useSettingsStore()
 
   useEffect(() => {
-    if (window.soloLeveling) {
-      window.soloLeveling.app.getInfo().catch(console.error)
+    if (window.ascendant) {
+      window.ascendant.app.getInfo().catch(console.error)
     }
   }, [])
 
@@ -350,7 +350,7 @@ function AppShell() {
         onLogoutClick={handleLogoutClick}
         userName={displayName}
         userAvatar={avatar}
-        appName="SOLO LEVELING"
+        appName="Ascendant"
       />
 
       {/* Main Content Area */}
@@ -367,9 +367,9 @@ function AppShell() {
           onCommandPalette={handleCommandPalette}
           onHelpClick={() => console.log('[App] Open help')}
           onKeyboardShortcutsClick={() => console.log('[App] Show keyboard shortcuts')}
-          onWindowMinimize={() => window.soloLeveling?.window.minimize()}
-          onWindowMaximize={() => window.soloLeveling?.window.maximize()}
-          onWindowClose={() => window.soloLeveling?.window.close()}
+          onWindowMinimize={() => window.ascendant?.window.minimize()}
+          onWindowMaximize={() => window.ascendant?.window.maximize()}
+          onWindowClose={() => window.ascendant?.window.close()}
         />
 
         {/* Page Content */}

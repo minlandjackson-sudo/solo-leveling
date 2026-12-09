@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Section Definitions
+ * Ascendant - Identity Section Definitions
  *
  * Static metadata for the 11 identity sections: id, title, description,
  * and Lucide icon name. Also exports an ordered list and a lookup map.

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Top Bar Component Barrel Exports
+ * Ascendant - Top Bar Component Barrel Exports
  *
  * @example
  * ```tsx

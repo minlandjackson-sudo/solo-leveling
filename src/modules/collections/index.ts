@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Module Barrel
+ * Ascendant - Collections Module Barrel
  *
  * Central export point for the entire Collections module.
  * Consumers can import from this barrel or drill into specific

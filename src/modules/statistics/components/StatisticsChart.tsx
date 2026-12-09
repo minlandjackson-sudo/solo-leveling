@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - StatisticsChart Component
+ * Ascendant - StatisticsChart Component
  *
  * Chart wrapper using recharts.
  * Accepts chart-ready data points and renders a line/bar/area chart.

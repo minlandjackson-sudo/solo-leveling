@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Errors
+ * Ascendant - Statistics Errors
  *
  * Domain-specific error classes for the statistics system.
  */

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - PlayerProfileCard Component
+ * Ascendant - PlayerProfileCard Component
  *
  * Orchestration component that toggles between the read-only
  * profile view and the editable profile form. Handles the
@@ -64,9 +64,9 @@ await createProfile('Player', undefined)
         <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
           <Plus className="h-6 w-6 text-primary" />
         </div>
-        <h3 className="text-base font-semibold text-foreground">No Hunter Profile</h3>
+        <h3 className="text-base font-semibold text-foreground">No Profile Yet</h3>
         <p className="mt-1 max-w-sm text-xs text-muted-foreground/70">
-          Create your character profile to begin tracking your Solo Leveling journey.
+          Create your character profile to begin tracking your Ascendant journey.
         </p>
         <button
           type="button"

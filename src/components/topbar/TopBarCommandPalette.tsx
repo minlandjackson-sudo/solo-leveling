@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Top Bar Command Palette Button Component
+ * Ascendant - Top Bar Command Palette Button Component
  *
  * A button that triggers the command palette (⌘K).
  * Can be used to open a command palette modal or search overlay.

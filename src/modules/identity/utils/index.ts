@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Module Utils Barrel
+ * Ascendant - Identity Module Utils Barrel
  *
  * Central export point for all identity-domain pure utilities.
  */

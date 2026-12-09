@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - IdentitySearchBar Component
+ * Ascendant - IdentitySearchBar Component
  *
  * Search bar for filtering identity entries across all sections.
  * Debounced input with clear button and match count indicator.

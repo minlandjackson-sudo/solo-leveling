@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Cosmetic Service
+ * Ascendant - Cosmetic Service
  *
  * Manages avatar loadout and cosmetic unlocks.
  * Persists via the same storage bridge as the player profile.

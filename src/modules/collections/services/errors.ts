@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Service Errors
+ * Ascendant - Collections Service Errors
  *
  * Domain-specific error types for the Collections inventory service.
  */

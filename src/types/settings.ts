@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Settings Types
+ * Ascendant - Settings Types
  *
  * Type definitions for the settings system.
  * Supports all 10 settings categories with typed values.

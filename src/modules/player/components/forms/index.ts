@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Profile Form Components Barrel
+ * Ascendant - Player Profile Form Components Barrel
  *
  * Central export point for all reusable profile form field components.
  */

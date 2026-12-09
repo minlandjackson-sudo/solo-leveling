@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Leveling Utilities
+ * Ascendant - Player Leveling Utilities
  *
  * Pure helpers for rank/class resolution and level-progress math.
  * Used by the leveling service and store to derive display state.

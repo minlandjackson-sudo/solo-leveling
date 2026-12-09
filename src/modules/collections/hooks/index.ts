@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Module Hooks Barrel
+ * Ascendant - Collections Module Hooks Barrel
  *
  * Central export point for all collections-domain React hooks.
  */

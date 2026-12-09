@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Service Errors
+ * Ascendant - Player Service Errors
  *
  * Domain-specific error types for the player service layer.
  */

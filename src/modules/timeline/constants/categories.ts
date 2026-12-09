@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Categories
+ * Ascendant - Timeline Categories
  *
  * All available timeline event categories.
  * Future modules can register additional categories through the TimelineManager.
@@ -25,7 +25,7 @@ export const TIMELINE_CATEGORIES: TimelineCategory[] = [
   {
     id: 'rank_up',
     name: 'Rank Ups',
-    description: 'Hunter rank promotions and tier increases',
+    description: 'Rank promotions and tier increases',
     icon: 'Crown',
     color: '270 95% 60%'
   },

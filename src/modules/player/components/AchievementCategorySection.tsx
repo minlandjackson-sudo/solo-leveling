@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - AchievementCategorySection Component
+ * Ascendant - AchievementCategorySection Component
  *
  * Renders a category header (icon, name, progress count) plus a grid
  * of achievement cards for that category.

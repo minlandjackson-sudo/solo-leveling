@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - TimelineFilters Component
+ * Ascendant - TimelineFilters Component
  *
  * Filter controls for the timeline view.
  * Supports category/type filtering and date range selection.

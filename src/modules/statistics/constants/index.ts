@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Constants Barrel
+ * Ascendant - Statistics Constants Barrel
  *
  * Central export point for all statistics-domain constants.
  */

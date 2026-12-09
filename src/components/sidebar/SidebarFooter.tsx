@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Sidebar Footer Component
+ * Ascendant - Sidebar Footer Component
  *
  * Fixed at the bottom of the sidebar, contains:
  * - Settings shortcut

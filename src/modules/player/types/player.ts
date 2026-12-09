@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Domain Types
+ * Ascendant - Player Domain Types
  *
  * Core player entity types: profile, stats, class, and rank.
  * Reuses shared base types (ID, ISODateString) from '@/types'.
@@ -103,7 +103,7 @@ export interface ProfileOption {
 export interface PlayerProfile {
   /** Unique player identifier */
   id: ID
-  /** Player display name (e.g. 'Shadow Monarch') */
+  /** Player display name (e.g. 'Alex') */
   displayName: string
   /** Player username (unique handle, e.g. '@shadow') */
   username: string

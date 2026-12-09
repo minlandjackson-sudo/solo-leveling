@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Hooks
+ * Ascendant - Timeline Hooks
  *
  * React hooks for the timeline module.
  */

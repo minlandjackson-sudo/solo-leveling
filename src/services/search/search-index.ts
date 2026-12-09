@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Search Index
+ * Ascendant - Search Index
  *
  * In-memory search index that stores tokenized entries and provides
  * instant search with category filtering and highlight position calculation.

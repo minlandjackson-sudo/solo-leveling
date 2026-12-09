@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Store
+ * Ascendant - Statistics Store
  *
  * Zustand store for the statistics module.
  * Holds filter state, query results, and dashboard summary.

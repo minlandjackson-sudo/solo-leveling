@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Components Barrel
+ * Ascendant - Timeline Components Barrel
  *
  * Central export point for all timeline-domain components.
  */

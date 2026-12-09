@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Sidebar Navigation Types
+ * Ascendant - Sidebar Navigation Types
  *
  * This file defines the type system for the sidebar navigation structure.
  * It provides a flexible and extensible way to define navigation items,

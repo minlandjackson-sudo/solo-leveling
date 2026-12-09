@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Manager
+ * Ascendant - Timeline Manager
  *
  * Central hub for collecting, filtering, searching, and paginating
  * timeline events from registered provider modules.

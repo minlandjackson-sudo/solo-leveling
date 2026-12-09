@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useCampaigns Hook
+ * Ascendant - useCampaigns Hook
  *
  * Composable hook exposing the Campaigns System to React components:
  * campaigns list, filters, progress, and all mutations. Automatically

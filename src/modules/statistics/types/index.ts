@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Types Barrel
+ * Ascendant - Statistics Types Barrel
  *
  * Central export point for all statistics-domain types.
  */

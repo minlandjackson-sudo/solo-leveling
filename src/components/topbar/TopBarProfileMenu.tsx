@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Top Bar Profile Menu Component
+ * Ascendant - Top Bar Profile Menu Component
  *
  * Profile avatar button with dropdown menu for account actions.
  */

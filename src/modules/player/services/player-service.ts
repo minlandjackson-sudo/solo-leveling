@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Service
+ * Ascendant - Player Service
  *
  * Orchestrates the player profile lifecycle: creation, loading,
  * updating, and persistence. Persists the profile as a JSON file
@@ -12,7 +12,7 @@
  * ```ts
  * import { playerService } from '@/modules/player/services'
  *
- * const profile = await playerService.createProfile('Shadow Monarch')
+ * const profile = await playerService.createProfile('Alex')
  * ```
  */
 
@@ -66,7 +66,7 @@ export class PlayerService {
    * Checks whether the storage IPC bridge is available.
    */
   private isStorageAvailable(): boolean {
-    return typeof window !== 'undefined' && Boolean(window.soloLeveling?.storage)
+    return typeof window !== 'undefined' && Boolean(window.ascendant?.storage)
   }
 
   /**
@@ -80,7 +80,7 @@ export class PlayerService {
     }
 
     try {
-      const stored = await window.soloLeveling.storage.readJson<PlayerProfile>(
+      const stored = await window.ascendant.storage.readJson<PlayerProfile>(
         STORAGE_NAMESPACE,
         ...this.getStoragePath()
       )
@@ -228,7 +228,7 @@ export class PlayerService {
       return
     }
     try {
-      await window.soloLeveling.storage.writeJson(
+      await window.ascendant.storage.writeJson(
         STORAGE_NAMESPACE,
         profile,
         ...this.getStoragePath()
@@ -249,7 +249,7 @@ export class PlayerService {
     let deleted = false
     if (this.isStorageAvailable()) {
       try {
-        deleted = await window.soloLeveling.storage.delete(
+        deleted = await window.ascendant.storage.delete(
           STORAGE_NAMESPACE,
           ...this.getStoragePath()
         )

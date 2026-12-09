@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Components Barrel
+ * Ascendant - Statistics Components Barrel
  *
  * Central export point for all statistics-domain components.
  */

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Module Barrel
+ * Ascendant - Timeline Module Barrel
  *
  * Central export point for the entire Timeline module.
  * Consumers can import from this barrel or drill into specific

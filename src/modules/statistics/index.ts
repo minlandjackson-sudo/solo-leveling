@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Statistics Module Barrel
+ * Ascendant - Statistics Module Barrel
  *
  * Central export point for the entire Statistics module.
  * Consumers can import from this barrel or drill into specific

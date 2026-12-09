@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Campaigns Validation Utilities
+ * Ascendant - Campaigns Validation Utilities
  *
  * Pure function validators for campaign inputs. No dependencies on
  * React, stores, or services. Used by the CampaignService and form

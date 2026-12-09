@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Campaigns Module Routes
+ * Ascendant - Campaigns Module Routes
  *
  * Defines the route configuration for the Campaigns module.
  * Pages are lazy-loaded via React.lazy for code splitting.

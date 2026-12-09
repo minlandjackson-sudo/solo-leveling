@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Global Search Dialog Component
+ * Ascendant - Global Search Dialog Component
  *
  * Full-screen overlay dialog for the global search system.
  * Features:

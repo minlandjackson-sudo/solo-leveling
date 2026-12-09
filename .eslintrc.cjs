@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - ESLint Configuration
+ * Ascendant - ESLint Configuration
  *
  * Enforces code quality and consistency across the entire codebase.
  * Combines TypeScript, React, and Prettier rules.

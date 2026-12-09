@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Settings Row Component
+ * Ascendant - Settings Row Component
  *
  * Reusable row layout for individual settings with label, description, and control.
  */

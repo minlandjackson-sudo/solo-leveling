@@ -7,7 +7,7 @@ import { storageManager } from './storage'
 import { dbConnection, handleDatabaseQuery } from './database'
 
 /**
- * SOLO LEVELING - Electron Main Process
+ * Ascendant - Electron Main Process
  *
  * This is the entry point for the Electron main process.
  * It creates the application window and manages the app lifecycle.
@@ -61,7 +61,9 @@ function createWindow(): void {
   const maxSize = windowStateManager.getMaxSize()
 
   mainWindow = new BrowserWindow({
-    title: 'SOLO LEVELING',
+    title: 'Ascendant',
+    // Packaged builds get their icon from the executable; dev needs it explicitly
+    ...(app.isPackaged ? {} : { icon: join(__dirname, '../../resources/icon.png') }),
     x: savedState.x,
     y: savedState.y,
     width: savedState.width,
@@ -231,7 +233,7 @@ function registerIpcHandlers(): void {
 
   ipcMain.handle('app:get-info', (): AppInfo => {
     return {
-      name: 'SOLO LEVELING',
+      name: 'Ascendant',
       version: app.getVersion(),
       platform: process.platform,
       isDev: !app.isPackaged

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - ProfileSelect Component
+ * Ascendant - ProfileSelect Component
  *
  * Reusable select dropdown for the player profile form.
  * Supports labels, descriptions, validation errors, and

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Sort Utilities
+ * Ascendant - Collections Sort Utilities
  *
  * Pure functions for sorting collection items by various keys.
  */

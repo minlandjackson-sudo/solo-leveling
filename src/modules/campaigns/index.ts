@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Campaigns Module Barrel
+ * Ascendant - Campaigns Module Barrel
  *
  * Central export point for the entire Campaigns module.
  * Consumers can import from this barrel or drill into specific

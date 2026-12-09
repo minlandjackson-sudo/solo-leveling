@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Settings Pages
+ * Ascendant - Settings Pages
  *
  * All 10 settings category pages using reusable components.
  * Each page reads from and writes to the settings store automatically.

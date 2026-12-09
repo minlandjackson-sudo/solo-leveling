@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useCollections Hook
+ * Ascendant - useCollections Hook
  *
  * Composable hook exposing the Collections System to React components:
  * catalog items, unlock/favorite state, filters, sorting, search, and

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Search Result Item Component
+ * Ascendant - Search Result Item Component
  *
  * Renders a single search result with highlighted match positions,
  * category badge, keyboard focus indicator, and optional shortcut hint.

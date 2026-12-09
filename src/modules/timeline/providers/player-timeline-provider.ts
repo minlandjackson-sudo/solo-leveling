@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Timeline Provider
+ * Ascendant - Player Timeline Provider
  *
  * Contributes player-related events to the timeline system.
  * Converts existing player module events (level ups, rank ups,

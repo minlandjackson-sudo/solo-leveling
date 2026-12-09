@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - TimelineDashboard Component
+ * Ascendant - TimelineDashboard Component
  *
  * Main dashboard layout for the timeline module.
  * Composes search, filters, stats, and the infinite-scrolling event list.

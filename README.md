@@ -1,6 +1,6 @@
 <div align="center">
 
-# SOLO LEVELING
+# Ascendant
 
 **Transform your life into an RPG game where every action earns XP, unlocks skills, and levels up the player.**
 
@@ -54,7 +54,7 @@ A cross-platform, local-first desktop app that turns personal growth into a game
 
 ```bash
 git clone https://github.com/minlandjackson-sudo/solo-leveling.git
-cd solo-leveling
+cd ascendant
 npm install
 cp .env.example .env
 npm run db:generate
@@ -95,7 +95,7 @@ Installers are written to `release/`.
 ## Project structure
 
 ```
-solo-leveling/
+ascendant/
 ├── electron/
 │   ├── main/            # Main process: windows, IPC, storage, backups
 │   └── preload/         # Secure contextBridge API for the renderer

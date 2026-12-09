@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Backup Compressor / Archive Builder
+ * Ascendant - Backup Compressor / Archive Builder
  *
  * Builds and extracts backup archives using the minimal ZIP codec.
  *
@@ -90,7 +90,7 @@ export async function buildBackup(
     emit({ percent: 5, message: 'Gathering metadata...' })
     const timestamp = new Date()
     const timestampStr = timestamp.toISOString().replace(/[:.]/g, '-')
-    const archiveName = `backup-${timestampStr}.solo.bak`
+    const archiveName = `backup-${timestampStr}.ascendant-backup`
     const archivePath = storageManager.resolve('backups', archiveName)
 
     // 2. Get database path and checkpoint
@@ -120,7 +120,7 @@ export async function buildBackup(
     // 4. Build manifest
     emit({ percent: 20, message: 'Creating manifest...' })
     const manifest: BackupManifest = {
-      format: 'solo-leveling-backup',
+      format: 'ascendant-backup',
       version: 1,
       appVersion: '1.0.0',
       schemaVersion: '1.0.0',
@@ -216,7 +216,7 @@ export async function buildBackup(
 
     // Rewrite manifest with correct data
     const manifestFinal = JSON.stringify(manifest, null, 2)
-    const manifestPath = archivePath.replace(/\.solo\.bak$/, '.manifest.json')
+    const manifestPath = archivePath.replace(/\.ascendant-backup$/, '.manifest.json')
     await writeFile(manifestPath, manifestFinal, 'utf-8')
 
     // Write the archive atomically

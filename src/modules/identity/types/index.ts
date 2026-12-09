@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Module Types Barrel
+ * Ascendant - Identity Module Types Barrel
  *
  * Central export point for all identity-domain types.
  */

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Top Bar Theme Switcher Component
+ * Ascendant - Top Bar Theme Switcher Component
  *
  * Theme toggle button that cycles through available themes.
  * Shows current theme icon and tooltip with next theme name.
@@ -14,7 +14,7 @@ import { THEME_DEFINITIONS } from '@/config/themes'
 const THEME_ICONS: Record<string, typeof Sun> = {
   [Theme.Dark]: Moon,
   [Theme.Light]: Sun,
-  [Theme.ShadowMonarch]: Sparkles,
+  [Theme.VoidViolet]: Sparkles,
   [Theme.Cyber]: Monitor,
   [Theme.Emerald]: Palette,
   [Theme.RoyalGold]: Palette

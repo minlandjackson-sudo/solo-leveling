@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useAchievements Hook
+ * Ascendant - useAchievements Hook
  *
  * Composable hook exposing the achievement system to React components:
  * catalog, progress, unlock state, coin wallet, and tracking actions.

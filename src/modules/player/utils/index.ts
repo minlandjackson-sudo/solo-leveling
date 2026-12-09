@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Module Utils Barrel
+ * Ascendant - Player Module Utils Barrel
  *
  * Central export point for all player-domain pure utilities.
  */

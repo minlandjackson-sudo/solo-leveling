@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Identity Validation Utilities
+ * Ascendant - Identity Validation Utilities
  *
  * Pure validators for identity entry inputs.
  * Each function is side-effect free and returns a boolean / error string.

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Top Bar Quick Actions Component
+ * Ascendant - Top Bar Quick Actions Component
  *
  * Quick action buttons for common tasks like adding a quest,
  * starting a focus session, or creating a journal entry.

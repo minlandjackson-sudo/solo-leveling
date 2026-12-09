@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - TimelineList Component
+ * Ascendant - TimelineList Component
  *
  * Infinite-scrolling list of timeline events.
  * Uses IntersectionObserver to load more events when the sentinel

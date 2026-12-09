@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player XP Constants
+ * Ascendant - Player XP Constants
  *
  * Configuration for the XP economy: XP sources, multipliers,
  * and per-source metadata used when awarding XP to the player.

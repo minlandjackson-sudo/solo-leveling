@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Formatting Utilities
+ * Ascendant - Player Formatting Utilities
  *
  * Pure formatting helpers for displaying player data.
  * No business logic — only presentational string conversion.

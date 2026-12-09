@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - File Storage Layer Barrel Exports
+ * Ascendant - File Storage Layer Barrel Exports
  *
  * Central export point for the storage infrastructure.
  *

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - ProfileDatePicker Component
+ * Ascendant - ProfileDatePicker Component
  *
  * Reusable date input for the player profile form.
  * Uses a native date input with label, description, and

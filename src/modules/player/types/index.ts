@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Module Types Barrel
+ * Ascendant - Player Module Types Barrel
  *
  * Central export point for all player-domain types.
  */

@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Collections Module Types Barrel
+ * Ascendant - Collections Module Types Barrel
  *
  * Central export point for all collections-domain types.
  */

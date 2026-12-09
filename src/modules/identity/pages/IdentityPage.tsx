@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - IdentityPage
+ * Ascendant - IdentityPage
  *
  * Main page for the Identity module. Displays all 11 identity sections
  * with search, add/edit/delete/reorder functionality.

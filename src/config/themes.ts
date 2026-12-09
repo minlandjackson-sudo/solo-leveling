@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Theme Configuration
+ * Ascendant - Theme Configuration
  *
  * Centralized theme definitions with all design tokens.
  * Each theme defines its own set of CSS variable values (HSL format).
@@ -144,10 +144,10 @@ export const THEME_DEFINITIONS: Record<string, ThemeDefinition> = {
     }
   },
 
-  [Theme.ShadowMonarch]: {
-    id: Theme.ShadowMonarch,
-    name: 'Shadow Monarch',
-    description: 'Dark purple theme inspired by the Shadow Monarch',
+  [Theme.VoidViolet]: {
+    id: Theme.VoidViolet,
+    name: 'Void Violet',
+    description: 'Deep violet with a glowing edge',
     isDark: true,
     gradient: 'from-purple-700 via-violet-600 to-purple-500',
     glowColor: '270 95% 60%',

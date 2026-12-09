@@ -1,4 +1,4 @@
-# Contributing to SOLO LEVELING
+# Contributing to Ascendant
 
 Thanks for your interest in contributing! This guide explains how to get set up and how to submit changes.
 

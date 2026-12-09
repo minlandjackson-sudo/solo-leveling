@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Toast Viewport Component
+ * Ascendant - Toast Viewport Component
  *
  * Fixed-position container that renders the active toast stack.
  * Supports all six viewport positions and anchors the stack

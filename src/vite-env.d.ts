@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 /**
- * SOLO LEVELING - Vite Environment Type Declarations
+ * Ascendant - Vite Environment Type Declarations
  *
  * This file provides type safety for:
  * 1. Vite's import.meta.env API

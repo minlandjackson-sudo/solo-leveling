@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - useIdentitySearch Hook
+ * Ascendant - useIdentitySearch Hook
  *
  * Composable hook that derives filtered sections from the identity
  * store's search query. Returns filtered sections, the query, and

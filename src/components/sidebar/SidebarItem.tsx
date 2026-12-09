@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Sidebar Navigation Item Component
+ * Ascendant - Sidebar Navigation Item Component
  *
  * A single navigation item with icon, label, active indicator,
  * badge support, and favorite toggle. Supports both link and

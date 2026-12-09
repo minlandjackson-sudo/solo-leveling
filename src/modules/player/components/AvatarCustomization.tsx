@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - AvatarCustomization Component
+ * Ascendant - AvatarCustomization Component
  *
  * Full avatar customization panel with slot selection, asset browser,
  * and preview. Supports future unlockable cosmetics.

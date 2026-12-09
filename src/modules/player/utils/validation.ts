@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Validation Utilities
+ * Ascendant - Player Validation Utilities
  *
  * Pure validators for player-domain inputs.
  * Each function returns a boolean and is side-effect free.

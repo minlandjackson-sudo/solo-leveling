@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Player Module Hooks Barrel
+ * Ascendant - Player Module Hooks Barrel
  *
  * Central export point for all player-domain React hooks.
  */

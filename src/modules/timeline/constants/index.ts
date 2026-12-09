@@ -1,5 +1,5 @@
 /**
- * SOLO LEVELING - Timeline Constants Barrel
+ * Ascendant - Timeline Constants Barrel
  *
  * Central export point for all timeline-domain constants.
  */
