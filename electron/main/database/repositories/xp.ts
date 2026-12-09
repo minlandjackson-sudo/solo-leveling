@@ -101,11 +101,11 @@ export const xpTransactionRepository = {
     if (!input?.userId || !Number.isFinite(input.amount)) {
       throw new ValidationError('XP transaction needs a userId and a numeric amount')
     }
-    const id = randomUUID()
+    const id = input.id ?? randomUUID()
     const createdAt = input.createdAt ?? new Date().toISOString()
     db()
       .prepare(
-        `INSERT INTO xp_transactions
+        `INSERT OR IGNORE INTO xp_transactions
            (id, user_id, amount, source_id, source_name, source_base_xp, reason, multiplier, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
@@ -122,6 +122,20 @@ export const xpTransactionRepository = {
       )
     const row = db().prepare('SELECT * FROM xp_transactions WHERE id = ?').get(id) as TransactionRow
     return toTransaction(row)
+  },
+
+  /** Bulk import (one transaction); existing ids are skipped */
+  importMany(inputs: XPTransactionCreateInput[]): number {
+    const insert = db().transaction((rows: XPTransactionCreateInput[]) => {
+      let added = 0
+      for (const row of rows) {
+        const before = this.count(row.userId)
+        this.create(row)
+        if (this.count(row.userId) > before) added += 1
+      }
+      return added
+    })
+    return insert(inputs)
   },
 
   count(userId: string): number {

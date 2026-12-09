@@ -14,6 +14,19 @@ import type {
   XPTransactionCreateInput,
   XPTransactionQueryOptions
 } from '../../../shared/database'
+import type {
+  FocusStartInput,
+  HabitCreateInput,
+  JournalSaveInput,
+  QuestCreateInput,
+  QuestUpdateInput
+} from '../../../shared/core/types'
+import { LOCAL_USER_ID } from '../../../shared/core/rules'
+import { focusService } from '../core/focus'
+import { habitService } from '../core/habits'
+import { journalService } from '../core/journal'
+import { questService } from '../core/quests'
+import { runRollover } from '../core/rollover'
 import { ValidationError } from './errors'
 import { campaignRepository } from './repositories/campaigns'
 import { xpPeriodSummaryRepository, xpTransactionRepository } from './repositories/xp'
@@ -56,8 +69,44 @@ const OPERATIONS: Record<string, Handler> = {
   'xp.list': (p) => xpTransactionRepository.list((p.options ?? {}) as XPTransactionQueryOptions),
   'xp.recent': (p) => xpTransactionRepository.recent(requireString(p.userId, 'userId'), p.limit),
   'xp.create': (p) => xpTransactionRepository.create(p.input as XPTransactionCreateInput),
+  'xp.importMany': (p) => {
+    if (!Array.isArray(p.input)) throw new ValidationError("Missing required argument: 'input'")
+    return xpTransactionRepository.importMany(p.input as XPTransactionCreateInput[])
+  },
+  'xp.all': () => xpTransactionRepository.list({ userId: LOCAL_USER_ID }),
   'xp.count': (p) => xpTransactionRepository.count(requireString(p.userId, 'userId')),
   'xp.deleteAll': (p) => xpTransactionRepository.deleteAllForUser(requireString(p.userId, 'userId')),
+
+  // Core loop: daily rollover
+  'core.rollover': () => runRollover(),
+
+  // Quests
+  'quest.board': () => questService.board(),
+  'quest.create': (p) => questService.create(p.input as QuestCreateInput),
+  'quest.update': (p) => questService.update(requireString(p.id, 'id'), (p.input ?? {}) as QuestUpdateInput),
+  'quest.archive': (p) => questService.archive(requireString(p.id, 'id')),
+  'quest.delete': (p) => questService.delete(requireString(p.id, 'id')),
+  'quest.complete': (p) => questService.complete(p.input as Parameters<typeof questService.complete>[0]),
+
+  // Habits
+  'habit.list': () => habitService.list(),
+  'habit.create': (p) => habitService.create(p.input as HabitCreateInput),
+  'habit.update': (p) => habitService.update(requireString(p.id, 'id'), (p.input ?? {}) as Partial<HabitCreateInput>),
+  'habit.archive': (p) => habitService.archive(requireString(p.id, 'id')),
+  'habit.delete': (p) => habitService.delete(requireString(p.id, 'id')),
+  'habit.checkIn': (p) => habitService.checkIn(p.input as Parameters<typeof habitService.checkIn>[0]),
+
+  // Focus sessions
+  'focus.start': (p) => focusService.start(p.input as FocusStartInput),
+  'focus.finish': (p) => focusService.finish(p.input as Parameters<typeof focusService.finish>[0]),
+  'focus.abandon': (p) => focusService.abandon(p.input as Parameters<typeof focusService.abandon>[0]),
+  'focus.summary': () => focusService.summary(),
+  'focus.get': (p) => focusService.get(requireString(p.id, 'id')),
+
+  // Journal
+  'journal.list': (p) => journalService.list({ limit: p.limit }),
+  'journal.save': (p) => journalService.save(p.input as JournalSaveInput),
+  'journal.delete': (p) => journalService.delete(requireString(p.id, 'id')),
 
   // XP period summaries
   'xp.summaries': (p) =>

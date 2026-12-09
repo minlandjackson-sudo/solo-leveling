@@ -66,6 +66,89 @@ export const MIGRATIONS: Migration[] = [
         UNIQUE (user_id, period, period_start)
       );
     `
+  },
+  {
+    name: 'core loop: quests, habits, focus sessions, journal',
+    up: `
+      CREATE TABLE quests (
+        id            TEXT PRIMARY KEY,
+        title         TEXT NOT NULL,
+        description   TEXT,
+        kind          TEXT NOT NULL DEFAULT 'normal' CHECK (kind IN ('normal', 'penalty')),
+        cadence       TEXT NOT NULL DEFAULT 'once' CHECK (cadence IN ('once', 'daily')),
+        difficulty    TEXT NOT NULL DEFAULT 'normal' CHECK (difficulty IN ('easy', 'normal', 'hard', 'epic')),
+        proof         TEXT NOT NULL DEFAULT 'note' CHECK (proof IN ('note', 'timer')),
+        focus_minutes INTEGER,
+        xp            INTEGER NOT NULL DEFAULT 0,
+        status        TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'completed', 'failed', 'archived')),
+        due_day       TEXT,
+        created_day   TEXT NOT NULL,
+        archived_day  TEXT,
+        created_at    TEXT NOT NULL,
+        updated_at    TEXT NOT NULL
+      );
+      CREATE INDEX idx_quests_status ON quests (status, cadence);
+
+      CREATE TABLE focus_sessions (
+        id              TEXT PRIMARY KEY,
+        quest_id        TEXT REFERENCES quests (id) ON DELETE SET NULL,
+        label           TEXT NOT NULL,
+        planned_minutes INTEGER NOT NULL,
+        active_seconds  INTEGER NOT NULL DEFAULT 0,
+        status          TEXT NOT NULL DEFAULT 'running' CHECK (status IN ('running', 'completed', 'abandoned')),
+        xp_awarded      INTEGER NOT NULL DEFAULT 0,
+        day             TEXT NOT NULL,
+        started_at      TEXT NOT NULL,
+        ended_at        TEXT
+      );
+      CREATE INDEX idx_focus_day ON focus_sessions (day);
+
+      CREATE TABLE quest_completions (
+        id               TEXT PRIMARY KEY,
+        quest_id         TEXT NOT NULL REFERENCES quests (id) ON DELETE CASCADE,
+        day              TEXT NOT NULL,
+        note             TEXT,
+        focus_session_id TEXT REFERENCES focus_sessions (id) ON DELETE SET NULL,
+        xp_awarded       INTEGER NOT NULL DEFAULT 0,
+        completed_at     TEXT NOT NULL,
+        UNIQUE (quest_id, day)
+      );
+      CREATE INDEX idx_completions_day ON quest_completions (day);
+
+      CREATE TABLE habits (
+        id               TEXT PRIMARY KEY,
+        title            TEXT NOT NULL,
+        description      TEXT,
+        xp               INTEGER NOT NULL DEFAULT 10,
+        streak_floor_day TEXT,
+        created_day      TEXT NOT NULL,
+        archived_day     TEXT,
+        created_at       TEXT NOT NULL,
+        updated_at       TEXT NOT NULL
+      );
+
+      CREATE TABLE habit_checkins (
+        id         TEXT PRIMARY KEY,
+        habit_id   TEXT NOT NULL REFERENCES habits (id) ON DELETE CASCADE,
+        day        TEXT NOT NULL,
+        note       TEXT NOT NULL,
+        xp_awarded INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        UNIQUE (habit_id, day)
+      );
+
+      CREATE TABLE journal_entries (
+        id         TEXT PRIMARY KEY,
+        day        TEXT NOT NULL,
+        title      TEXT NOT NULL DEFAULT '',
+        body       TEXT NOT NULL DEFAULT '',
+        mood       INTEGER CHECK (mood BETWEEN 1 AND 5),
+        xp_awarded INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE INDEX idx_journal_day ON journal_entries (day);
+    `
   }
 ]
 

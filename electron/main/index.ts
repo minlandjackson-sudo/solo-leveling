@@ -26,6 +26,12 @@ import { registerBackgroundHandlers, registerMediaScheme } from './appearance/ba
 let mainWindow: BrowserWindow | null = null
 
 // Custom schemes must be registered before the app is ready
+// A separate data folder (tests, demo data) when ASCENDANT_USER_DATA is set.
+// Must run before anything reads app.getPath('userData').
+if (process.env['ASCENDANT_USER_DATA']) {
+  app.setPath('userData', process.env['ASCENDANT_USER_DATA'])
+}
+
 registerMediaScheme()
 
 /**

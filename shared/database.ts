@@ -54,6 +54,8 @@ export interface XPTransactionDTO {
 }
 
 export interface XPTransactionCreateInput {
+  /** Keep the caller's id (so the renderer and database agree); generated if omitted */
+  id?: string
   userId: string
   amount: number
   sourceId: string
